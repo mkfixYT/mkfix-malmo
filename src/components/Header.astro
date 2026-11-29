@@ -1,12 +1,36 @@
 ---
 // src/components/Header.astro
-const pathname = Astro.url.pathname;
+import {
+  getLangFromUrl,
+  getLocalizedPath,
+  hasEnglishPage,
+  isExcludedFromI18n,
+  LANG_STORAGE_KEY,
+  stripLocalePrefix,
+  useTranslations,
+  type Locale,
+} from "../i18n";
 
-// Helper function to check if a link is active
-// This regex handles trailing slashes perfectly (e.g., /blog vs /blog/)
+interface Props {
+  lang?: Locale;
+}
+
+const lang: Locale = Astro.props.lang ?? getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const pathname = Astro.url.pathname;
+const cleanPathname = stripLocalePrefix(pathname);
+const isExcluded = isExcludedFromI18n(pathname);
+const enExists = hasEnglishPage(pathname);
+const showLangSwitcher = !isExcluded && (enExists || lang === "en");
+
+const l = (path: string) => getLocalizedPath(path, lang);
+const svHref = getLocalizedPath(pathname, "sv");
+const enHref = getLocalizedPath(pathname, "en");
+
+// Helper function to check if a link is active across locales
 const isActive = (path: string) => {
-  if (path === "/" && pathname === "/") return true;
-  if (path !== "/" && pathname.startsWith(path)) return true;
+  if (path === "/" && cleanPathname === "/") return true;
+  if (path !== "/" && cleanPathname.startsWith(path)) return true;
   return false;
 };
 ---
@@ -14,14 +38,14 @@ const isActive = (path: string) => {
 <header>
   <div class="container">
     <nav>
-      <a href="/" class="logo">mkFix</a>
+      <a href={l("/")} class="logo">mkFix</a>
 
       <!-- Move the accessible label to the checkbox input and clean the label -->
       <input
         type="checkbox"
         id="menu-toggle"
         class="menu-toggle"
-        aria-label="Öppna eller stäng meny"
+        aria-label={t("nav.menuAriaLabel")}
       />
       <label for="menu-toggle" class="menu-icon" aria-hidden="true">
         <span></span>
@@ -33,100 +57,188 @@ const isActive = (path: string) => {
 
       <ul class="nav-links">
         <li class="dropdown">
-          <a href="/#tjanster" class="dropbtn"
-            ><span>Tjänster</span> <span class="drop-arrow">▼</span></a
+          <a href={l("/#tjanster")} class="dropbtn"
+            ><span>{t("nav.services")}</span> <span class="drop-arrow">▼</span></a
           >
           <ul class="dropdown-content">
             <li>
-              <a href="/foretag/" style="color: var(--accent); font-weight: 700;"
-                >🏢 Företag &amp; Spelbutiker (Bulk)</a
+              <a href={l("/foretag/")} style="color: var(--accent); font-weight: 700;"
+                >{t("nav.dropdown.b2b")}</a
               >
             </li>
             <li>
               <a
-                href="/vi-koper-kontroller/"
+                href={l("/vi-koper-kontroller/")}
                 style="color: #4ade80; font-weight: 700;"
-                >💰 Vi köper dina kontroller</a
+                >{t("nav.dropdown.buyback")}</a
               >
             </li>
             <li style="border-top: 1px solid var(--border); margin: 5px 0;">
             </li>
             <li>
               <a
-                href="/tjanster/hdmi-port-byte/"
+                href={l("/tjanster/hdmi-port-byte/")}
                 style="color: var(--accent); font-weight: 600;"
-                >🔌 HDMI-port Byte (PS5, PS4, Xbox)</a
+                >{t("nav.dropdown.hdmi")}</a
               >
             </li>
             <li>
               <a
-                href="/tjanster/overhettning/"
+                href={l("/tjanster/overhettning/")}
                 style="color: #ef4444; font-weight: 700;"
-                >🔥 Överhettad Konsol? (PS5, Xbox)</a
+                >{t("nav.dropdown.overheating")}</a
               >
             </li>
-            <li><a href="/tjanster/tmr-sticks/">Vad är TMR Sticks?</a></li>
+            <li><a href={l("/tjanster/tmr-sticks/")}>{t("nav.dropdown.tmr")}</a></li>
             <li>
-              <a href="/tjanster/joycon-reparation/">Joy-Con Drift &amp; TMR</a>
+              <a href={l("/tjanster/joycon-reparation/")}>{t("nav.dropdown.joycon")}</a>
             </li>
             <li>
-              <a href="/tjanster/konsolrengoring/"
-                >Konsolrengöring &amp; Kylpasta</a
-              >
+              <a href={l("/tjanster/konsolrengoring/")}>{t("nav.dropdown.cleaning")}</a>
             </li>
             <li>
-              <a href="/tjanster/custom-mods/">Custom Mods &amp; Triggers</a>
+              <a href={l("/tjanster/custom-mods/")}>{t("nav.dropdown.customMods")}</a>
             </li>
             <li>
-              <a href="/tjanster/cartridge-batteribyte/">Cartridge Batteribyte</a
-              >
+              <a href={l("/tjanster/cartridge-batteribyte/")}>{t("nav.dropdown.cartridge")}</a>
             </li>
             <li>
-              <a href="/tjanster/elektronikreparation/">Elektronikreparation</a>
+              <a href={l("/tjanster/elektronikreparation/")}>{t("nav.dropdown.electronics")}</a>
             </li>
             <li>
-              <a href="/tjanster/ps2-reparation/">PS2 Flex-PCB &amp; Alps Swap</a
-              >
+              <a href={l("/tjanster/ps2-reparation/")}>{t("nav.dropdown.ps2")}</a>
             </li>
-            <li><a href="/tjanster/ps1-ps2-reparation/">PS1/2 Joysticks</a></li>
+            <li><a href={l("/tjanster/ps1-ps2-reparation/")}>{t("nav.dropdown.ps1ps2")}</a></li>
             <li>
-              <a href="/tjanster/xbox-360-hall-effect/">Xbox 360 Hall effect</a>
+              <a href={l("/tjanster/xbox-360-hall-effect/")}>{t("nav.dropdown.xbox360")}</a>
             </li>
-            <li><a href="/tjanster/game-gear/">Game Gear recap</a></li>
-            <li><a href="/tjanster/gamecube-picoboot/">GameCube PicoBoot</a></li>
+            <li><a href={l("/tjanster/game-gear/")}>{t("nav.dropdown.gamegear")}</a></li>
+            <li><a href={l("/tjanster/gamecube-picoboot/")}>{t("nav.dropdown.picoboot")}</a></li>
             <li style="border-top: 1px solid var(--border); margin: 5px 0;">
             </li>
-            <li><a href="/tjanster/skicka-in/" style="color: var(--accent); font-weight: 600;">📦 Skicka in via PostNord (Hela Sverige)</a></li>
-            <li><a href="/#tjanster">Visa alla priser</a></li>
-            <li><a href="/tjanster/gratis-reparation/">Gratis reparation</a></li>
+            <li><a href={l("/tjanster/skicka-in/")} style="color: var(--accent); font-weight: 600;">{t("nav.dropdown.mailIn")}</a></li>
+            <li><a href={l("/#tjanster")}>{t("nav.dropdown.allPrices")}</a></li>
+            <li><a href={l("/tjanster/gratis-reparation/")}>{t("nav.dropdown.freeRepair")}</a></li>
           </ul>
         </li>
         <li>
           <a
-            href="/foretag/"
+            href={l("/foretag/")}
             style={isActive("/foretag")
               ? "color: var(--accent); font-weight: 700;"
-              : ""}>Företag / B2B</a
+              : ""}>{t("nav.b2b")}</a
           >
         </li>
-        <li><a href="/#youtube">YouTube</a></li>
-        <li><a href="/blog/">Blog, Nyheter &amp; Case studies</a></li>
-        <li><a href="/#boka" class="nav-cta">Boka Nu</a></li>
-        <li><a href="/produkter/" class="nav-cta">Butik</a></li>
+        <li><a href={l("/#youtube")}>{t("nav.youtube")}</a></li>
+        <li><a href={l("/blog/")}>{t("nav.blog")}</a></li>
+        <li><a href={l("/#boka")} class="nav-cta">{t("nav.book")}</a></li>
+        <li><a href={l("/produkter/")} class="nav-cta">{t("nav.shop")}</a></li>
       </ul>
 
-      <div class="nav-city-desktop">Malmö | Sverige</div>
+      <div class="nav-right">
+        {showLangSwitcher && (
+          <div class="lang-switcher" role="navigation" aria-label={t("langSwitcher.ariaLabel")}>
+            <a
+              href={svHref}
+              class={`lang-option ${lang === "sv" ? "is-active" : ""}`}
+              data-lang-choice="sv"
+              hreflang="sv"
+              aria-current={lang === "sv" ? "page" : undefined}
+            >SV</a>
+            <span class="lang-sep" aria-hidden="true">|</span>
+            <a
+              href={enHref}
+              class={`lang-option ${lang === "en" ? "is-active" : ""}`}
+              data-lang-choice="en"
+              hreflang="en"
+              aria-current={lang === "en" ? "page" : undefined}
+            >EN</a>
+          </div>
+        )}
+        <div class="nav-city-desktop">{t("nav.location")}</div>
+      </div>
     </nav>
   </div>
 </header>
 
-<script is:inline>
+<style>
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    flex-shrink: 0;
+  }
+
+  .lang-switcher {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 4px 8px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+
+  .lang-option {
+    color: var(--text-dim);
+    text-decoration: none;
+    padding: 2px 4px;
+    border-radius: 4px;
+    transition: color 0.2s, background 0.2s;
+  }
+
+  .lang-option:hover {
+    color: var(--text-main);
+  }
+
+  .lang-option.is-active {
+    color: var(--accent);
+    background: rgba(56, 189, 248, 0.14);
+  }
+
+  .lang-sep {
+    color: var(--border);
+    font-weight: 400;
+    user-select: none;
+  }
+
+  @media (max-width: 850px) {
+    .logo {
+      order: 1;
+    }
+
+    .nav-right {
+      order: 2;
+      margin-left: auto;
+      margin-right: 0.5rem;
+    }
+
+    .menu-icon {
+      order: 3;
+    }
+  }
+</style>
+
+<script is:inline define:vars={{ storageKey: LANG_STORAGE_KEY }}>
   (function () {
     function initMenu() {
       const menuToggle = document.getElementById("menu-toggle");
       const navLinks = document.querySelector(".nav-links");
       const dropdown = document.querySelector(".dropdown");
-      const dropbtn = document.querySelector(".dropbtn");
+
+      document.querySelectorAll("[data-lang-choice]").forEach((el) => {
+        el.addEventListener("click", () => {
+          const chosen = el.getAttribute("data-lang-choice");
+          if (chosen === "sv" || chosen === "en") {
+            try {
+              window.localStorage.setItem(storageKey, chosen);
+            } catch (e) {}
+          }
+        });
+      });
 
       if (!menuToggle) return;
 

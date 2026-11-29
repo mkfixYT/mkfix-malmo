@@ -1,6 +1,17 @@
 ---
 // src/layouts/MainLayout.astro
+import {
+  getLangFromUrl,
+  getLocalizedPath,
+  hasEnglishPage,
+  isExcludedFromI18n,
+  LANG_STORAGE_KEY,
+  useTranslations,
+  type Locale,
+} from "../i18n";
+
 interface Props {
+  lang?: Locale;
   title?: string;
   description?: string;
   canonicalUrl?: string;
@@ -11,20 +22,27 @@ interface Props {
   ogImage?: string;
   noindex?: boolean;
   jsonLd?: object | object[];
+  disableAutoLangRedirect?: boolean;
+  disableHreflang?: boolean;
 }
+
+const lang: Locale = Astro.props.lang ?? getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
 
 // Set default fallback values in case a page forgets to pass them
 const {
-  title = "Laga & Modifiera Kontroller, Konsoler & Elektronik | Malmö | mkFix",
-  description = "Vi lagar och modifierar kontroller, konsoler och elektronik i Malmö & via post i hela Sverige. TMR-sensorer, HDMI-portar, mikrolödning och 6 månaders garanti.",
+  title = t("meta.defaultTitle"),
+  description = t("meta.defaultDescription"),
   canonicalUrl: propCanonicalUrl,
-  keywords = "laga kontroller malmö, laga konsol malmö, elektronikreparation malmö, stick drift repair malmö, TMR sensor upgrade, laga PS5 kontroll malmö, laga xbox malmö, nintendo switch lagning",
-  ogTitle = "mkFix - Laga & Modifiera Kontroller, Konsoler & Elektronik",
-  ogDescription = "Vi lagar och modifierar kontroller, konsoler och elektronik i Malmö eller via post från hela Sverige.",
+  keywords = t("meta.defaultKeywords"),
+  ogTitle = t("meta.defaultOgTitle"),
+  ogDescription = t("meta.defaultOgDescription"),
   ogType = "website",
   ogImage = "https://mkfix.se/assets/og-image.jpg",
   noindex = false,
   jsonLd,
+  disableAutoLangRedirect = false,
+  disableHreflang = false,
 } = Astro.props;
 
 // Ensure canonical URL always has a trailing slash for directory routes
@@ -41,12 +59,23 @@ const canonicalUrl = (() => {
   }
 })();
 
+const isExcluded = isExcludedFromI18n(Astro.url.pathname);
+const enExists = hasEnglishPage(Astro.url.pathname);
+
+const svPath = getLocalizedPath(Astro.url.pathname, "sv");
+const enPath = getLocalizedPath(Astro.url.pathname, "en");
+const svUrl = new URL(svPath, "https://mkfix.se").href;
+const enUrl = new URL(enPath, "https://mkfix.se").href;
+
+const shouldEmitHreflang = !disableHreflang && !noindex && !isExcluded && enExists;
+const shouldAutoRedirect = !disableAutoLangRedirect && !isExcluded && (lang === "en" || enExists);
+
 const defaultSchema = {
   "@context": "https://schema.org",
   "@type": "ElectronicsRepairShop",
-  "name": "mkFix Malmö",
+  "name": t("schema.shopName"),
   "image": ogImage,
-  "url": "https://mkfix.se/",
+  "url": lang === "en" ? "https://mkfix.se/en/" : "https://mkfix.se/",
   "telephone": "+46790320605",
   "priceRange": "SEK",
   "address": {
@@ -65,7 +94,7 @@ const defaultSchema = {
     },
     {
       "@type": "Country",
-      "name": "Sverige"
+      "name": t("schema.countryName")
     }
   ],
   "sameAs": [
@@ -83,10 +112,63 @@ const schemas = jsonLd
 ---
 
 <!DOCTYPE html>
-<html lang="sv">
+<html lang={lang}>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    {shouldAutoRedirect && (
+      <script is:inline define:vars={{ currentLang: lang, storageKey: LANG_STORAGE_KEY, svTarget: svPath, enTarget: enPath }}>
+        (function () {
+          try {
+            var pathname = window.location.pathname || "/";
+            if (pathname.indexOf("/affiliate") === 0 || pathname.indexOf("/tracker") === 0) return;
+
+            var ua = navigator.userAgent || "";
+            if (navigator.webdriver || /(bot|crawl|spider|slurp|googlebot|bingbot|yandex|duckduckbot|baiduspider)/i.test(ua)) {
+              return;
+            }
+
+            var saved = null;
+            try {
+              saved = window.localStorage.getItem(storageKey);
+            } catch (e) {}
+
+            var targetLang = null;
+            if (saved === "sv" || saved === "en") {
+              targetLang = saved;
+            } else {
+              var langs = (navigator.languages && navigator.languages.length)
+                ? navigator.languages
+                : [navigator.language || "sv"];
+
+              for (var i = 0; i < langs.length; i++) {
+                var code = String(langs[i] || "").toLowerCase().split("-")[0];
+                if (code === "sv") {
+                  targetLang = "sv";
+                  break;
+                }
+                if (code === "en") {
+                  targetLang = "en";
+                  break;
+                }
+              }
+
+              if (!targetLang) {
+                targetLang = "en";
+              }
+            }
+
+            if (targetLang === currentLang) return;
+
+            var targetPath = targetLang === "en" ? enTarget : svTarget;
+            if (targetPath && targetPath !== pathname) {
+              window.location.replace(targetPath + window.location.search + window.location.hash);
+            }
+          } catch (e) {}
+        })();
+      </script>
+    )}
 
     <title>{title}</title>
     <meta name="description" content={description}>
@@ -96,6 +178,13 @@ const schemas = jsonLd
       <meta name="robots" content="index, follow" />
     )}
     <link rel="canonical" href={canonicalUrl}>
+    {shouldEmitHreflang && (
+      <>
+        <link rel="alternate" hreflang="sv" href={svUrl} />
+        <link rel="alternate" hreflang="en" href={enUrl} />
+        <link rel="alternate" hreflang="x-default" href={svUrl} />
+      </>
+    )}
 
     <link rel="icon" type="image/png" href="https://mkfix.se/assets/favicon.png">
     <meta name="trustpilot-one-time-domain-verification-id" content="a30096a5-8452-441b-b35b-20d2dc50bdbe" />
@@ -108,7 +197,10 @@ const schemas = jsonLd
     <meta property="og:description" content={ogDescription}>
     <meta property="og:image" content={ogImage}>
     <meta property="og:site_name" content="mkFix">
-    <meta property="og:locale" content="sv_SE">
+    <meta property="og:locale" content={lang === "en" ? "en_US" : "sv_SE"}>
+    {shouldEmitHreflang && (
+      <meta property="og:locale:alternate" content={lang === "en" ? "sv_SE" : "en_US"} />
+    )}
 
     <meta property="twitter:card" content="summary_large_image">
     <meta property="twitter:url" content={canonicalUrl}>

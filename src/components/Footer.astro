@@ -1,51 +1,64 @@
 ---
 // src/components/Footer.astro
+import {
+  getLangFromUrl,
+  getLocalizedPath,
+  useTranslations,
+  type Locale,
+} from "../i18n";
+
+interface Props {
+  lang?: Locale;
+}
+
+const lang: Locale = Astro.props.lang ?? getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const l = (path: string) => getLocalizedPath(path, lang);
 ---
 
 <footer class="site-footer">
     <div class="footer-container">
         <div class="footer-section brand-info">
-            <a href="/" class="footer-logo">mkFix</a>
-            <p>Vi lagar och modifierar kontroller, konsoler och elektronik i Malmö. Vi ger dina favoritprylar ett nytt liv
-                med precision och passion.</p>
-            <div class="footer-city">📍 Malmö | Sverige</div>
+            <a href={l("/")} class="footer-logo">mkFix</a>
+            <p>{t("footer.brandDesc")}</p>
+            <div class="footer-city">{t("footer.city")}</div>
             <div class="footer-hours">
-                <span class="footer-hours-title">🕒 Inlämning &amp; Verkstad</span>
+                <span class="footer-hours-title">{t("footer.hoursTitle")}</span>
                 <div class="footer-hour-row">
                     <span class="hour-icon">📦</span>
                     <div>
-                        <strong>Avlämning:</strong> 08:00 – 22:00
-                        <small>(alla dagar efter överenskommelse)</small>
+                        <strong>{t("footer.dropoffLabel")}</strong> {t("footer.dropoffHours")}
+                        <small>{t("footer.dropoffNote")}</small>
                     </div>
                 </div>
                 <div class="footer-hour-row">
                     <span class="hour-icon">🛠️</span>
                     <div>
-                        <strong>Verkstadsarbete:</strong> Normalt 14:00 – 22:00
+                        <strong>{t("footer.workshopLabel")}</strong> {t("footer.workshopHours")}
                     </div>
                 </div>
             </div>
         </div>
 
         <div class="footer-section footer-links">
-            <h4>Snabblänkar</h4>
+            <h4>{t("footer.quickLinksTitle")}</h4>
             <ul>
-                <li><a href="/#tjanster">Våra tjänster</a></li>
-                <li><a href="/tjanster/skicka-in/" style="color: var(--accent); font-weight: 600;">📦 Skicka in via PostNord</a></li>
-                <li><a href="/tjanster/hdmi-port-byte/">HDMI-port Byte Konsol</a></li>
-                <li><a href="/tjanster/overhettning/" style="color: #ef4444; font-weight: 600;">🔥 Överhettad Konsol?</a></li>
-                <li><a href="/vi-koper-kontroller/">Vi köper dina kontroller</a></li>
-                <li><a href="/foretag/">Företag &amp; Spelbutiker (Bulk)</a></li>
-                <li><a href="/tjanster/gratis-reparation/">Gratis reparation?</a></li>
-                <li><a href="/blog/">Blogg &amp; Case Studies</a></li>
-                <li><a href="/affiliate/">Rekommenderade Verktyg (Affiliate)</a></li>
-                <li><a href="/#boka">Boka reparation</a></li>
+                <li><a href={l("/#tjanster")}>{t("footer.link.services")}</a></li>
+                <li><a href={l("/tjanster/skicka-in/")} style="color: var(--accent); font-weight: 600;">{t("footer.link.mailIn")}</a></li>
+                <li><a href={l("/tjanster/hdmi-port-byte/")}>{t("footer.link.hdmi")}</a></li>
+                <li><a href={l("/tjanster/overhettning/")} style="color: #ef4444; font-weight: 600;">{t("footer.link.overheating")}</a></li>
+                <li><a href={l("/vi-koper-kontroller/")}>{t("footer.link.buyback")}</a></li>
+                <li><a href={l("/foretag/")}>{t("footer.link.b2b")}</a></li>
+                <li><a href={l("/tjanster/gratis-reparation/")}>{t("footer.link.freeRepair")}</a></li>
+                <li><a href={l("/blog/")}>{t("footer.link.blog")}</a></li>
+                <li><a href="/affiliate/">{t("footer.link.affiliate")}</a></li>
+                <li><a href={l("/#boka")}>{t("footer.link.book")}</a></li>
             </ul>
         </div>
 
         <div class="footer-section footer-socials">
-            <h4>Följ verkstan</h4>
-            <p>Se när jag lagar prylar live eller häng i vårt community:</p>
+            <h4>{t("footer.followTitle")}</h4>
+            <p>{t("footer.followDesc")}</p>
             <div class="social-icons">
                 <a href="https://www.youtube.com/@mkFix-pl" target="_blank" aria-label="YouTube"
                     class="social-icon yt">
@@ -89,12 +102,12 @@
                 </a>
             </div>
             <div class="footer-contact">
-                <p>Direktkontakt: <a href="tel:0790320605">079-032 06 05</a></p>
+                <p>{t("footer.directContact")} <a href="tel:0790320605">079-032 06 05</a></p>
             </div>
         </div>
     </div>
 
     <div class="footer-bottom">
-        <p>&copy; 2026 mkFix Sverige. Expert på Stick Drift Repair &amp; Retroservice i Malmö.</p>
+        <p>{t("footer.copyright")}</p>
     </div>
 </footer>
