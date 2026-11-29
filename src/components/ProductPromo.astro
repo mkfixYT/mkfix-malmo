@@ -1,9 +1,16 @@
 ---
 // src/components/ProductPromo.astro
 import { Image } from "astro:assets";
-import { products, type Product } from "../data/products";
+import { getLocalizedProduct, products, type Product } from "../data/products";
+import {
+  getLangFromUrl,
+  getLocalizedPath,
+  useTranslations,
+  type Locale,
+} from "../i18n";
 
 interface Props {
+  lang?: Locale;
   title?: string;
   badge?: string;
   subtitle?: string;
@@ -13,18 +20,31 @@ interface Props {
   ctaLink?: string;
 }
 
+const lang: Locale = Astro.props.lang ?? getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const l = (path: string) => getLocalizedPath(path, lang);
+
 const {
-  title = "Köp våra färdigbyggda kontroller i butiken",
-  badge = "🛒 DIREKT FRÅN BUTIKEN",
-  subtitle = "Orkar du inte vänta på reparation? Vi har färdigmoddade handkontroller med magnetiska TMR-sensorer klara för omgående leverans med 6 månaders garanti.",
+  title = t("promo.defaultTitle"),
+  badge = t("promo.defaultBadge"),
+  subtitle = t("promo.defaultSubtitle"),
   slugs,
   category,
-  ctaText = "KÖP VÅRA MODIFIERADE KONTROLLER HÄR →",
+  ctaText = t("promo.defaultCta"),
   ctaLink = "/produkter/",
 } = Astro.props;
 
+const resolvedCtaLink = l(ctaLink);
+
+const statusLabels: Record<Product["status"], string> = {
+  in_stock: t("common.inStock"),
+  few_left: t("common.fewLeft"),
+  made_to_order: t("common.madeToOrder"),
+  sold_out: t("common.soldOut"),
+};
+
 // Plocka ut specifika produkter baserat på slugs eller kategori
-const promoProducts: Product[] =
+const rawPromoProducts: Product[] =
   slugs && slugs.length > 0
     ? slugs
         .map((slug) => products.find((p) => p.slug === slug))
@@ -32,6 +52,8 @@ const promoProducts: Product[] =
     : category
       ? products.filter((p) => p.category === category).slice(0, 3)
       : products.filter((p) => p.category === "kontroller").slice(0, 3);
+
+const promoProducts = rawPromoProducts.map((p) => getLocalizedProduct(p, lang));
 ---
 
 <section class="product-promo-section">
@@ -45,12 +67,13 @@ const promoProducts: Product[] =
     {
       promoProducts.map((p) => {
         const image = p.images[0] || "/favicon.svg";
+        const productUrl = l(`/produkter/${p.slug}/`);
         return (
           <article class="promo-card">
             <a
-              href={`/produkter/${p.slug}/`}
+              href={productUrl}
               class="promo-img-link"
-              aria-label={`Visa ${p.title}`}
+              aria-label={`${t("promo.viewAriaPrefix")} ${p.title}`}
             >
               <div class="promo-img-wrap">
                 {typeof image === "object" ? (
@@ -64,22 +87,22 @@ const promoProducts: Product[] =
 
             <div class="promo-card-body">
               <div class="promo-card-meta">
-                <span class="meta-warranty">✓ 6 mån garanti</span>
-                <span class="meta-status">I lager</span>
+                <span class="meta-warranty">{t("common.sixMonthWarranty")}</span>
+                <span class="meta-status">{statusLabels[p.status]}</span>
               </div>
 
               <h3 class="promo-card-title">
-                <a href={`/produkter/${p.slug}/`}>{p.title}</a>
+                <a href={productUrl}>{p.title}</a>
               </h3>
 
               <p class="promo-card-desc">{p.shortDescription}</p>
 
               <div class="promo-card-footer">
                 <span class="promo-card-price">
-                  {p.price} <small>kr</small>
+                  {p.price} <small>{t("common.currency")}</small>
                 </span>
-                <a href={`/produkter/${p.slug}/`} class="promo-view-btn">
-                  Köp / Läs mer →
+                <a href={productUrl} class="promo-view-btn">
+                  {t("promo.viewProductBtn")}
                 </a>
               </div>
             </div>
@@ -92,7 +115,7 @@ const promoProducts: Product[] =
   {
     ctaText && (
       <div class="promo-action">
-        <a href={ctaLink} class="promo-main-btn">
+        <a href={resolvedCtaLink} class="promo-main-btn">
           {ctaText}
         </a>
       </div>

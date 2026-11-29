@@ -1,5 +1,6 @@
 // src/data/products.ts
 import type { ImageMetadata } from 'astro';
+import type { Locale } from '../i18n/config';
 import { resolveImage } from '../utils/images';
 
 export const resolveProductImage = resolveImage;
@@ -7,6 +8,17 @@ export const resolveProductImage = resolveImage;
 export interface ProductSpec {
   label: string;
   value: string;
+}
+
+export interface ProductLocalization {
+  title?: string;
+  badge?: string;
+  condition?: string;
+  warranty?: string;
+  shortDescription?: string;
+  description?: string[];
+  features?: string[];
+  specs?: ProductSpec[];
 }
 
 export type ProductCategory = 'kontroller' | 'reservdelar' | 'konsoler' | 'tillbehor';
@@ -28,6 +40,9 @@ export interface Product {
   features: string[];       // Punktlista med egenskaper/vad som ingår
   specs: ProductSpec[];     // Specifikationstabell
   images: (string | ImageMetadata)[];         // Flera bilder stöds! Första bilden visas som huvudbild
+  i18n?: {
+    en?: ProductLocalization;
+  };
 }
 
 const rawProducts: (Omit<Product, 'images'> & { images: (string | ImageMetadata)[] })[] = [
@@ -111,7 +126,38 @@ const rawProducts: (Omit<Product, 'images'> & { images: (string | ImageMetadata)
       '/img/products/171/PXL_20260925_160519071.MP.jpg',
       '/img/products/171/PXL_20260925_160526633.MP.jpg',
       '/img/products/171/PXL_20260925_154715435.MP.jpg'
-    ]
+    ],
+    i18n: {
+      en: {
+        title: 'Xbox Series X/S Wireless Controller (Model 1914) – Carbon Black – TMR (#171)',
+        badge: '🧲 TMR Electromagnetic',
+        condition: 'Professionally refurbished & TMR upgraded',
+        warranty: '6 months full functional warranty from mkFix',
+        shortDescription: 'Latest generation Xbox Series X/S controller (Model 1914) in Carbon Black with USB-C, hybrid D-pad, and installed TMR joysticks. Drift-free forever!',
+        description: [
+          'Microsoft’s modern flagship controller for Xbox Series X|S and PC (Model 1914, #171 in our inventory), upgraded in our Malmö workshop with cutting-edge TMR joysticks.',
+          'Equipped with Microsoft’s praised hybrid D-pad, textured grip on triggers and back case, USB-C charging port, and dedicated Share button.',
+          'With TMR technology, this modern controller becomes a precision tool 100% protected against future stick drift in FPS, racing, and sports games.'
+        ],
+        features: [
+          'Brand-new TMR joysticks installed via micro-soldering',
+          'Model 1914 with USB-C, textured grips, and hybrid D-pad',
+          'Dedicated Share button for quick screenshots and clips',
+          '3.5 mm stereo headset jack',
+          'Bluetooth Low Energy & Xbox Wireless for seamless pairing',
+          '6 months full functional warranty from mkFix'
+        ],
+        specs: [
+          { label: 'Platform', value: 'Xbox Series X/S, Xbox One, Windows PC, Android, iOS' },
+          { label: 'Sensor Technology', value: 'TMR (Tunneling Magnetoresistive)' },
+          { label: 'Model', value: 'Microsoft Model 1914 (#171)' },
+          { label: 'Color', value: 'Carbon Black' },
+          { label: 'Connectivity', value: 'USB-C, Bluetooth & Xbox Wireless' },
+          { label: 'Headset Jack', value: '3.5 mm stereo jack' },
+          { label: 'Condition', value: 'Excellent condition / Newly upgraded with TMR' }
+        ]
+      }
+    }
   },
 
   // // --- 102: PS5 DualSense Cosmic Red #102 ---
@@ -198,7 +244,39 @@ const rawProducts: (Omit<Product, 'images'> & { images: (string | ImageMetadata)
       '/img/products/174/PXL_20260926_185835076.MP.jpg',
       '/img/products/174/PXL_20260926_185029564.jpg',
       '/img/products/174/Screenshot 2026-09-26 205945.png'
-    ]
+    ],
+    i18n: {
+      en: {
+        title: 'Sony PS5 DualSense – Original White – TMR Joysticks & ExtremeRate Clicky Button Mod (#174)',
+        badge: '🧲 TMR Electromagnetic',
+        condition: 'Professionally refurbished & TMR upgraded',
+        warranty: '6 months full functional warranty from mkFix',
+        shortDescription: 'Classic white PS5 DualSense (#174) with electromagnetic TMR sensors, ExtremeRate clicky button mod, and tight calibration (9.4% / 9.6%). Forget stick drift for good!',
+        description: [
+          'Original PlayStation 5 DualSense in classic two-tone white and black (inventory #174).',
+          'Upgraded with K-Silver TMR joysticks for silky-smooth control and guaranteed protection against stick drift. Bench-calibrated to under 10% circularity error on both sticks.',
+          'An ExtremeRate clicky button mod has been installed, giving the face buttons (Cross, Circle, Triangle, Square) and shoulder/trigger buttons (L1, R1, L2, R2) a crisp, mechanical click feel.',
+          'Delivered fully serviced with ideal stick tension and verified performance.'
+        ],
+        features: [
+          'TMR technology for lasting durability and zero stick drift',
+          'Precision calibrated to 9.40% / 9.61% error rate',
+          'ExtremeRate clicky mod on face buttons and triggers',
+          'Full haptics, gyro, and built-in microphone',
+          'Freshly cleaned buttons and grip surfaces',
+          '6 months full functional warranty from mkFix'
+        ],
+        specs: [
+          { label: 'Platform', value: 'PlayStation 5, PC, Mac, iOS, Android' },
+          { label: 'Sensor Technology', value: 'K-Silver TMR (Tunneling Magnetoresistive)' },
+          { label: 'Button Mod', value: 'ExtremeRate Clicky Button Mod' },
+          { label: 'Color', value: 'Original White / Black (#174)' },
+          { label: 'Connectivity', value: 'USB-C & Bluetooth' },
+          { label: 'Calibration', value: '9.40% left / 9.61% right error rate' },
+          { label: 'Condition', value: 'Top condition / TMR customized' }
+        ]
+      }
+    }
   },
 
 
@@ -380,7 +458,44 @@ const rawProducts: (Omit<Product, 'images'> & { images: (string | ImageMetadata)
       '/img/products/208/20261016_193522.jpg',
       '/img/products/208/20261016_180222.jpg',
       '/img/products/208/Screenshot 2026-10-16 194012.png'
-    ]
+    ],
+    i18n: {
+      en: {
+        title: 'Sony PlayStation 4 DualShock 4 – Wave Blue – TMR, USB-C & 2500mAh (#208)',
+        badge: '🧲 TMR & USB-C Mod',
+        condition: 'Professionally rebuilt & TMR upgraded',
+        warranty: '6 months full functional warranty from mkFix',
+        shortDescription: 'Custom-built Sony PlayStation 4 DualShock 4 in Wave Blue (#208). Upgraded with electromagnetic TMR joysticks (4.6% / 4.0% error), modern USB-C charging port, and a new 2500mAh high-capacity battery!',
+        description: [
+          'A unique and heavily upgraded Sony PlayStation 4 DualShock 4 in Wave Blue (#208 in our inventory), custom-built and refined in our Malmö workshop.',
+          'The fragile Micro-USB port has been replaced with a modern USB-C charging port so you can use the same cable as your phone, laptop, or PS5.',
+          'To maximize playtime, the original battery was replaced with a brand-new 2500mAh Li-ion battery (more than double Sony’s original 800–1000mAh capacity).',
+          'Both analog sticks have been upgraded to K-Silver TMR joysticks and bench-calibrated to an impressive 4.6% (left) and 4.0% (right) error rate — completely immune to future stick drift.'
+        ],
+        features: [
+          'Brand-new electromagnetic TMR joysticks installed via micro-soldering',
+          'Completely immune to stick drift and mechanical wear',
+          'Hardware calibrated to 4.6% / 4.0% error rate',
+          'Custom USB-C charging port (replaces Micro-USB)',
+          'New 2500mAh Li-ion high-capacity battery (over 2.5x original capacity)',
+          'Full functionality: touchpad, gyro, 3.5mm audio jack, light bar, and rumble',
+          'Compatible with PlayStation 4, PC, Mac, iOS, and Android',
+          '6 months full functional warranty from mkFix'
+        ],
+        specs: [
+          { label: 'Platform', value: 'PlayStation 4, PC (Steam/Windows), Mac, iOS, Android' },
+          { label: 'Sensor Technology', value: 'K-Silver TMR (Tunneling Magnetoresistive)' },
+          { label: 'Model', value: 'Sony DualShock 4 V2 (#208)' },
+          { label: 'Color', value: 'Wave Blue (Blue / Black)' },
+          { label: 'Charging Port', value: 'USB-C (custom modification)' },
+          { label: 'Battery Capacity', value: '2500mAh Li-ion (new high-capacity battery)' },
+          { label: 'Calibration', value: '4.6% left / 4.0% right error rate' },
+          { label: 'Connectivity', value: 'Bluetooth & USB-C' },
+          { label: 'Headset Jack', value: '3.5 mm stereo jack' },
+          { label: 'Condition', value: 'Excellent condition / Custom modified' }
+        ]
+      }
+    }
   },
 
   // --- 125: PS4 DualShock 4 Jet Black – TMR + USB-C + 2500mAh #125 ---
@@ -1174,4 +1289,22 @@ export function getProductBySlug(slug: string): Product | undefined {
 
 export function getProductsByCategory(category: ProductCategory): Product[] {
   return products.filter((p) => p.category === category);
+}
+
+export function getLocalizedProduct(product: Product, lang: Locale): Product {
+  if (lang === 'en' && product.i18n?.en) {
+    const en = product.i18n.en;
+    return {
+      ...product,
+      title: en.title ?? product.title,
+      badge: en.badge ?? product.badge,
+      condition: en.condition ?? product.condition,
+      warranty: en.warranty ?? product.warranty,
+      shortDescription: en.shortDescription ?? product.shortDescription,
+      description: en.description ?? product.description,
+      features: en.features ?? product.features,
+      specs: en.specs ?? product.specs,
+    };
+  }
+  return product;
 }
