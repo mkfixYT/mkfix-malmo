@@ -1,0 +1,832 @@
+---
+// src/views/ForetagView.astro
+import MainLayout from "../layouts/MainLayout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { getB2BContent } from "../i18n/pages/b2b";
+import { getLocalizedPath, type Locale } from "../i18n/config";
+
+interface Props {
+  lang?: Locale;
+}
+
+const { lang = "sv" } = Astro.props;
+const content = getB2BContent(lang);
+const l = (path: string) => getLocalizedPath(path, lang);
+
+const currentUrl = `https://mkfix.se${l("/foretag/")}`;
+
+const b2bServiceSchema = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": content.meta.serviceName,
+  "description": content.meta.serviceDesc,
+  "provider": {
+    "@type": "ElectronicsRepairShop",
+    "name": "mkFix",
+    "url": "https://mkfix.se",
+    "telephone": "+46790320605",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Malmö",
+      "addressCountry": "SE"
+    }
+  },
+  "areaServed": [
+    { "@type": "City", "name": "Malmö" },
+    { "@type": "Country", "name": lang === "en" ? "Sweden" : "Sverige" }
+  ]
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": content.faq.items.map(item => ({
+    "@type": "Question",
+    "name": item.question,
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": item.answer
+    }
+  }))
+};
+---
+
+<MainLayout
+  lang={lang}
+  title={content.meta.title}
+  description={content.meta.description}
+  keywords={content.meta.keywords}
+  ogTitle={content.meta.ogTitle}
+  ogDescription={content.meta.ogDescription}
+  canonicalUrl={currentUrl}
+  jsonLd={[b2bServiceSchema, faqSchema]}
+>
+  <Header lang={lang} />
+
+  <main class="container">
+    <!-- Hero Section -->
+    <section class="hero b2b-hero">
+      <div class="trust-box">
+        <span class="trust-badge">{content.hero.badge}</span>
+        <span>{content.hero.subBadge}</span>
+      </div>
+
+      <h1 set:html={content.hero.titleHtml} />
+      
+      <p class="b2b-lead" set:html={content.hero.leadHtml} />
+
+      <div class="hero-actions">
+        <a href="#kontakt-form" class="cta-primary">{content.hero.ctaPrimary}</a>
+        <a href="sms:+46790320605" class="cta-secondary">{content.hero.ctaSecondary}</a>
+      </div>
+
+      <!-- Quick Contact Pills -->
+      <div class="quick-contact-bar">
+        <span>{content.hero.quickContactTitle}</span>
+        <a href="sms:+46790320605" class="pill-link">💬 SMS: 079-032 06 05</a>
+        <a href="tel:0790320605" class="pill-link">📞 Ring: 079-032 06 05</a>
+        <a href="mailto:kontakt@mkfix.se" class="pill-link">✉️ kontakt@mkfix.se</a>
+      </div>
+    </section>
+
+    <!-- Value Proposition Grid -->
+    <section class="b2b-benefits-section">
+      <h2 class="section-title">{content.benefits.title}</h2>
+      <p class="section-sub">{content.benefits.subtitle}</p>
+
+      <div class="grid benefits-grid">
+        {content.benefits.items.map((benefit) => (
+          <div class="card benefit-card">
+            <div class="benefit-icon">{benefit.icon}</div>
+            <h3>{benefit.title}</h3>
+            <p>{benefit.desc}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Services Overview Tailored to Stores -->
+    <section class="b2b-services-section">
+      <h2 class="section-title">{content.services.title}</h2>
+      <p class="section-sub">{content.services.subtitle}</p>
+
+      <div class="services-wrapper">
+        {content.services.groups.map((group) => (
+          <div class="platform-group">
+            <div class="platform-header">
+              <div class="platform-icon">{group.icon}</div>
+              <div>
+                <p class="platform-title">{group.title}</p>
+                <p class="platform-subtitle">{group.subtitle}</p>
+              </div>
+            </div>
+            
+            <div class="service-grid">
+              {group.cards.map((card) => (
+                <div class={`service-card ${card.featured ? "featured" : ""}`}>
+                  {card.tags && card.tags.length > 0 && (
+                    <div class="tags-row">
+                      {card.tags.map((tag) => (
+                        <span class={`service-tag ${tag.variant}`}>{tag.text}</span>
+                      ))}
+                    </div>
+                  )}
+                  <p class="service-name">{card.name}</p>
+                  <span class="service-price">
+                    {card.price} {card.priceSub && <small>{card.priceSub}</small>}
+                  </span>
+                  <p class="service-desc">{card.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Step by Step Process for Businesses -->
+    <section class="process-section">
+      <h2 class="section-title">{content.process.title}</h2>
+      <div class="process-steps">
+        {content.process.steps.map((step) => (
+          <div class="process-step">
+            <div class="step-num">{step.num}</div>
+            <h4>{step.title}</h4>
+            <p>{step.desc}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Direct Contact Options Banner -->
+    <section class="direct-contact-banner">
+      <div class="banner-text">
+        <h3>{content.banner.title}</h3>
+        <p>{content.banner.desc}</p>
+      </div>
+      <div class="banner-buttons">
+        <a href="sms:+46790320605" class="banner-btn sms-btn">{content.banner.smsBtn}</a>
+        <a href="tel:0790320605" class="banner-btn call-btn">{content.banner.callBtn}</a>
+      </div>
+    </section>
+
+    <!-- B2B Booking / Inquiry Form -->
+    <section id="kontakt-form" class="contact-card b2b-form-card">
+      <div class="form-header">
+        <span class="trust-badge">{content.form.badge}</span>
+        <h2>{content.form.title}</h2>
+        <p>{content.form.desc}</p>
+      </div>
+
+      <form
+        id="b2b-contact-form"
+        class="contact-form"
+        method="POST"
+        enctype="multipart/form-data"
+        data-redirect={l("/tack/")}
+        data-sending-text={content.form.sendingText}
+        data-error-text={content.form.errorText}
+      >
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="company-name">{content.form.companyLabel}</label>
+            <input type="text" id="company-name" name="fi-company-name" placeholder={content.form.companyPlaceholder} required>
+          </div>
+          <div class="form-group">
+            <label for="contact-person">{content.form.contactPersonLabel}</label>
+            <input type="text" id="contact-person" name="fi-sender-firstName" placeholder={content.form.contactPersonPlaceholder} required>
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="contact-email">{content.form.emailLabel}</label>
+            <input type="email" id="contact-email" name="fi-sender-email" placeholder="namn@foretag.se" required>
+          </div>
+          <div class="form-group">
+            <label for="contact-phone">{content.form.phoneLabel}</label>
+            <input type="tel" id="contact-phone" name="fi-sender-phone" placeholder="070-123 45 67 eller +46..." required>
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="preferred-contact">{content.form.preferredContactLabel}</label>
+            <select id="preferred-contact" name="fi-text-contact-me" required>
+              {content.form.preferredContactOptions.map((opt, i) => (
+                <option value={opt.value} selected={i === 0}>{opt.label}</option>
+              ))}
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="device-type">{content.form.deviceTypeLabel}</label>
+            <select id="device-type" name="fi-text-enhet" required>
+              {content.form.deviceTypeOptions.map((opt, i) => (
+                <option value={opt.value} selected={i === 0}>{opt.label}</option>
+              ))}
+            </select>
+          </div>
+        </div>
+
+        <!-- User request #9: Opened device question -->
+        <div class="form-group">
+          <label for="b2b-opened">{content.form.openedLabel}</label>
+          <select id="b2b-opened" name="fi-text-oppnad" required>
+            <option value="" disabled selected>{content.form.openedPlaceholder}</option>
+            <option value="Ja">{content.form.openedYes}</option>
+            <option value="Nej">{content.form.openedNo}</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="quantity">{content.form.quantityLabel}</label>
+          <select id="quantity" name="fi-text-quantity" required>
+            {content.form.quantityOptions.map((opt, i) => (
+              <option value={opt.value} selected={i === 1}>{opt.label}</option>
+            ))}
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="message">{content.form.messageLabel}</label>
+          <textarea 
+            id="message" 
+            name="fi-text-message" 
+            rows="5" 
+            placeholder={content.form.messagePlaceholder} 
+            required
+          ></textarea>
+        </div>
+
+        <div class="form-group file-upload">
+          <label for="photo">{content.form.fileLabel}</label>
+          <input type="file" id="photo" name="fi-file-photo" accept="image/*,.pdf,.xlsx,.csv">
+        </div>
+
+        <button type="submit" class="submit-btn b2b-submit-btn">{content.form.submitBtn}</button>
+      </form>
+
+      <div id="result" style="margin-top: 1.5rem; color: var(--accent); font-weight: bold; text-align: center;"></div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+      <h2 class="section-title">{content.faq.title}</h2>
+      
+      <div class="faq-grid">
+        {content.faq.items.map((item) => (
+          <div class="faq-item">
+            <h4>{item.question}</h4>
+            <p>{item.answer}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  </main>
+
+  <Footer lang={lang} />
+
+  <!-- Forminit Script for B2B Submissions -->
+  <script src="https://forminit.com/sdk/v1/forminit.js"></script>
+  <script is:inline>
+    function normalizePhone(raw) {
+      if (!raw) return { e164: "", raw: "" };
+      const trimmed = String(raw).trim();
+      if (!trimmed) return { e164: "", raw: "" };
+
+      let cleaned = trimmed;
+      if (cleaned.startsWith("00")) {
+        cleaned = "+" + cleaned.slice(2);
+      }
+      cleaned = cleaned.replace(/^\+46[\s\-\.]*\(?0\)?[\s\-\.]*/, "+46");
+
+      let e164 = "";
+      if (cleaned.startsWith("+")) {
+        const digits = cleaned.slice(1).replace(/\D/g, "");
+        if (digits.length >= 6 && digits.length <= 15) {
+          e164 = "+" + digits;
+        }
+      } else {
+        const digits = cleaned.replace(/\D/g, "");
+        if (digits.startsWith("0")) {
+          if (digits.length >= 7 && digits.length <= 11) {
+            e164 = "+46" + digits.slice(1);
+          }
+        } else if (digits.startsWith("46") && digits.length >= 9 && digits.length <= 13) {
+          if (digits.startsWith("460")) {
+            e164 = "+46" + digits.slice(3);
+          } else {
+            e164 = "+" + digits;
+          }
+        } else if (digits.length === 9 && digits.startsWith("7")) {
+          e164 = "+46" + digits;
+        } else if (digits.length >= 7 && digits.length <= 15) {
+          if (digits.length <= 9) {
+            e164 = "+46" + digits;
+          } else {
+            e164 = "+" + digits;
+          }
+        }
+      }
+
+      const isValidE164 = /^\+[1-9]\d{6,14}$/.test(e164);
+      return {
+        e164: isValidE164 ? e164 : "",
+        raw: trimmed
+      };
+    }
+
+    function initB2BForm() {
+      const forminit = new Forminit();
+      const FORM_ID = "7b7ffs280f3";
+      const formElement = document.getElementById("b2b-contact-form");
+
+      if (formElement) {
+        const redirectUrl = formElement.getAttribute("data-redirect") || "/tack";
+        const sendingText = formElement.getAttribute("data-sending-text") || "Skickar...";
+        const errorPrefix = formElement.getAttribute("data-error-text") || "Något gick fel: ";
+
+        formElement.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const result = document.getElementById("result");
+          if (result) {
+            result.textContent = sendingText;
+            result.style.color = "var(--accent)";
+          }
+
+          const formData = new FormData(e.target);
+
+          const rawPhone = formData.get("fi-sender-phone");
+          if (rawPhone !== null && rawPhone !== undefined && String(rawPhone).trim() !== "") {
+            const { e164, raw } = normalizePhone(rawPhone);
+            if (raw) {
+              formData.set("fi-text-telefon", raw);
+            }
+            if (e164) {
+              formData.set("fi-sender-phone", e164);
+            } else {
+              formData.delete("fi-sender-phone");
+            }
+          }
+
+          let res = await forminit.submit(FORM_ID, formData);
+
+          if (res.error && (res.error.code === "FI_RULES_PHONE_INVALID" || (res.error.message && /phone/i.test(res.error.message)))) {
+            formData.delete("fi-sender-phone");
+            res = await forminit.submit(FORM_ID, formData);
+          }
+
+          if (res.error) {
+            if (result) {
+              result.textContent = errorPrefix + res.error.message;
+              result.style.color = "red";
+            }
+            return;
+          }
+
+          window.location.href = redirectUrl;
+        });
+      }
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initB2BForm);
+    } else {
+      initB2BForm();
+    }
+  </script>
+</MainLayout>
+
+<style>
+  /* Scoped Styling for B2B Subpage */
+  .b2b-hero {
+    padding: 5rem 0 3rem;
+  }
+
+  .b2b-lead {
+    font-size: 1.15rem;
+    line-height: 1.7;
+    color: var(--text-dim);
+    max-width: 820px;
+    margin: 0 auto 2rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+  }
+
+  .cta-primary {
+    background: var(--accent);
+    color: var(--bg);
+    padding: 14px 28px;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 1.05rem;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 20px rgba(56, 189, 248, 0.3);
+  }
+
+  .cta-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(56, 189, 248, 0.4);
+  }
+
+  .cta-secondary {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-main);
+    padding: 14px 28px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 1.05rem;
+    text-decoration: none;
+    border: 1px solid var(--border);
+    transition: background 0.2s, border-color 0.2s;
+  }
+
+  .cta-secondary:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: var(--accent);
+  }
+
+  .quick-contact-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 12px 20px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    max-width: fit-content;
+    margin: 0 auto;
+    font-size: 0.9rem;
+    color: var(--text-dim);
+  }
+
+  .pill-link {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 20px;
+    background: rgba(56, 189, 248, 0.08);
+    transition: background 0.2s;
+  }
+
+  .pill-link:hover {
+    background: rgba(56, 189, 248, 0.2);
+  }
+
+  .section-sub {
+    text-align: center;
+    color: var(--text-dim);
+    max-width: 650px;
+    margin: -1rem auto 2.5rem;
+    font-size: 1.05rem;
+  }
+
+  .benefits-grid {
+    margin-bottom: 4rem;
+  }
+
+  .benefit-card {
+    padding: 2rem;
+  }
+
+  .benefit-icon {
+    font-size: 2.2rem;
+    margin-bottom: 1rem;
+  }
+
+  .benefit-card h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+  }
+
+  /* Services Section */
+  .platform-group {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 2.5rem 2rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .platform-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 2rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .platform-icon {
+    font-size: 2.5rem;
+    line-height: 1;
+  }
+
+  .platform-title {
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin: 0 0 4px;
+    color: #fff;
+  }
+
+  .platform-subtitle {
+    color: var(--text-dim);
+    font-size: 0.95rem;
+    margin: 0;
+  }
+
+  .service-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .service-card {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.75rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+
+  .service-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+  }
+
+  .service-card.featured {
+    border-color: rgba(56, 189, 248, 0.4);
+    background: rgba(56, 189, 248, 0.03);
+  }
+
+  .tags-row {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .service-tag {
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .bundle-tag {
+    background: rgba(245, 158, 11, 0.15);
+    color: #fbbf24;
+    border: 1px solid rgba(245, 158, 11, 0.3);
+  }
+
+  .save-tag {
+    background: rgba(34, 197, 94, 0.15);
+    color: #4ade80;
+    border: 1px solid rgba(34, 197, 94, 0.3);
+  }
+
+  .time {
+    background: rgba(56, 189, 248, 0.15);
+    color: var(--accent);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+  }
+
+  .warning-tag {
+    background: rgba(239, 68, 68, 0.15);
+    color: #f87171;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+  }
+
+  .service-name {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #fff;
+    margin: 0 0 0.5rem;
+  }
+
+  .service-price {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+    display: block;
+  }
+
+  .service-price small {
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    font-weight: 500;
+  }
+
+  .service-desc {
+    color: var(--text-dim);
+    font-size: 0.9rem;
+    line-height: 1.55;
+    margin: 0;
+  }
+
+  /* Process Steps */
+  .process-section {
+    margin: 5rem 0;
+  }
+
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1.5rem;
+    position: relative;
+  }
+
+  .process-step {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.75rem 1.25rem;
+    text-align: center;
+  }
+
+  .step-num {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--bg);
+    font-weight: 900;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+  }
+
+  .process-step h4 {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .process-step p {
+    font-size: 0.88rem;
+    color: var(--text-dim);
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  /* Direct Contact Banner */
+  .direct-contact-banner {
+    background: linear-gradient(135deg, rgba(34, 197, 94, 0.1), rgba(56, 189, 248, 0.1));
+    border: 1px solid rgba(34, 197, 94, 0.3);
+    border-radius: 20px;
+    padding: 2.5rem;
+    margin: 4rem 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+
+  .banner-text h3 {
+    font-size: 1.4rem;
+    margin-bottom: 0.5rem;
+    color: #fff;
+  }
+
+  .banner-text p {
+    color: var(--text-dim);
+    margin: 0;
+    font-size: 1rem;
+  }
+
+  .banner-buttons {
+    display: flex;
+    gap: 1rem;
+    flex-shrink: 0;
+  }
+
+  .banner-btn {
+    text-decoration: none;
+    font-weight: 800;
+    padding: 12px 20px;
+    border-radius: 8px;
+    white-space: nowrap;
+    transition: transform 0.2s, opacity 0.2s;
+  }
+
+  .banner-btn:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+  }
+
+  .sms-btn {
+    background: var(--success);
+    color: var(--bg);
+  }
+
+  .call-btn {
+    background: var(--accent);
+    color: var(--bg);
+  }
+
+  /* B2B Form Card */
+  .b2b-form-card {
+    text-align: left;
+    max-width: 800px;
+    margin: 4rem auto;
+  }
+
+  .b2b-form-card .form-header {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+
+  .b2b-form-card .form-header h2 {
+    font-size: 2.2rem;
+    margin-top: 0.75rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .b2b-form-card .form-header p {
+    color: var(--text-dim);
+  }
+
+  .form-row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: var(--text-main);
+  }
+
+  .b2b-submit-btn {
+    font-size: 1.1rem;
+    padding: 18px;
+    margin-top: 10px;
+  }
+
+  /* FAQ */
+  .faq-section {
+    margin: 5rem 0;
+  }
+
+  .faq-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .faq-item {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.75rem;
+  }
+
+  .faq-item h4 {
+    font-size: 1.15rem;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+  }
+
+  .faq-item p {
+    color: var(--text-dim);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  @media (max-width: 800px) {
+    .direct-contact-banner {
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .banner-buttons {
+      width: 100%;
+      flex-direction: column;
+    }
+
+    .form-row-2 {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

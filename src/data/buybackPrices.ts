@@ -13,16 +13,17 @@ export interface BuybackItem {
   workingPrice: number | string;   // Pris för fullt fungerande kontroll i SEK eller '?'
   tradeInValue: number | string;   // Inbytesvärde i butiken i SEK eller '?'
   notes: string;
+  notesEn?: string;
   popular?: boolean;
 }
 
-export const buybackCategories: { id: BuybackCategory; label: string; icon: string }[] = [
+export const buybackCategories: { id: BuybackCategory; label: string; labelEn?: string; icon: string }[] = [
   { id: 'ps5', label: 'PlayStation 5', icon: '🎮' },
   { id: 'xbox', label: 'Xbox Series & One', icon: '🟢' },
   { id: 'switch', label: 'Nintendo Switch', icon: '🔴' },
   { id: 'ps4', label: 'PlayStation 4', icon: '🟦' },
   { id: 'scuf-aim', label: 'Scuf & Aim', icon: '⚡' },
-  { id: 'retro', label: 'Retro & Klassiker', icon: '🕹️' }
+  { id: 'retro', label: 'Retro & Klassiker', labelEn: 'Retro & Classics', icon: '🕹️' }
 ];
 
 export const buybackItems: BuybackItem[] = [
@@ -283,9 +284,25 @@ export const buybackItems: BuybackItem[] = [
     workingPrice: '?',
     tradeInValue: '?',
     notes: 'Har du en annan handkontroll, konsol eller tillbehör som inte finns med i listan? Hör av dig med bilder och info så diskuterar vi fram ett bra pris tillsammans!',
+    notesEn: 'Have another controller, console, or accessory not on the list? Get in touch with photos and info and we will discuss a fair price!',
     popular: false
   }
 ];
+
+export function getLocalizedBuybackCategories(lang: 'sv' | 'en') {
+  return buybackCategories.map((c) => ({
+    ...c,
+    label: lang === 'en' && c.labelEn ? c.labelEn : c.label,
+  }));
+}
+
+export function getLocalizedBuybackItems(lang: 'sv' | 'en') {
+  if (lang === 'sv') return buybackItems;
+  return buybackItems.map((item) => ({
+    ...item,
+    notes: item.notesEn ?? item.notes,
+  }));
+}
 
 export const buybackFaq = [
   {

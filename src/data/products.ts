@@ -85,7 +85,38 @@ const rawProducts: (Omit<Product, 'images'> & { images: (string | ImageMetadata)
       '/img/products/207/PXL_20261015_164410080.MP.jpg',
       '/img/products/207/PXL_20261015_164415958.MP.jpg',
       '/img/products/207/Screenshot 2026-10-16 160153.png'
-    ]
+    ],
+    i18n: {
+      en: {
+        title: 'Xbox 360 Wireless Controller – Black – Hall Effect (#207)',
+        badge: '⚡ Retro with Hall Effect',
+        condition: 'Professionally refurbished & Hall Effect upgraded',
+        warranty: '6 months full warranty from mkFix',
+        shortDescription: 'Authentic retro feel with modern precision! Classic black wireless Xbox 360 controller (#207) fully refurbished and upgraded with Hall Effect magnetic sticks. Zero stick drift forever.',
+        description: [
+          'Revitalize your Xbox 360 gaming with an authentic original controller that performs even better than when it left the factory! This controller (#207) has had both analog sticks replaced with modern Hall Effect sensors.',
+          'Hall Effect technology relies on magnetic fields instead of physical carbon potentiometers, eliminating mechanical wear and delivering superior precision for classics like Halo 3, Gears of War, and Forza Motorsport.',
+          'Button membranes have been inspected, contacts cleaned, and both joysticks hardware-calibrated on our test bench.'
+        ],
+        features: [
+          'Dual Hall Effect magnetic stick sensors installed',
+          'Motherboard and power rail inspection',
+          'Crisp tactile feel on all buttons, triggers, and D-pad',
+          'Compatible with all Xbox 360 consoles and PC (via wireless adapter)',
+          '6 months full warranty from mkFix'
+        ],
+        specs: [
+          { label: 'Platform', value: 'Xbox 360, PC (requires wireless USB adapter)' },
+          { label: 'Sensor Tech', value: 'Hall Effect (Magnetic)' },
+          { label: 'Model', value: 'Microsoft Xbox 360 Wireless (#207)' },
+          { label: 'Color', value: 'Classic Black' },
+          { label: 'Calibrated', value: '✅ Yes' },
+          { label: 'Battery Compartment', value: 'Original AA battery pack included' },
+          { label: 'Condition', value: 'Refurbished original / Hall Effect upgraded' },
+          { label: 'Warranty', value: '6 months from mkFix' }
+        ]
+      }
+    }
   },
   // --- 171: Xbox Series Wireless Controller (Model 1914) Carbon Black #171 ---
   {
@@ -320,7 +351,39 @@ const rawProducts: (Omit<Product, 'images'> & { images: (string | ImageMetadata)
       '/img/products/205/PXL_20261013_075852365.MP.jpg',
       '/img/products/205/PXL_20261012_192015532.MP.jpg',
       '/img/products/205/Screenshot 2026-10-13 100205.png'
-    ]
+    ],
+    i18n: {
+      en: {
+        title: 'Xbox 360 Wireless Controller – Black – Hall Effect (#205)',
+        badge: '⚡ Retro with Hall Effect',
+        condition: 'Professionally refurbished & Hall Effect upgraded',
+        warranty: '6 months full warranty from mkFix',
+        shortDescription: 'Authentic retro feel with modern precision! Classic black wireless Xbox 360 controller (#205) fully refurbished and upgraded with Hall Effect magnetic sticks. Zero stick drift.',
+        description: [
+          'Revitalize your Xbox 360 gaming with an authentic original controller that performs even better than factory original! Both analog sticks on this controller (#205) have been replaced with modern Hall Effect sensors.',
+          'Hall Effect technology relies on magnetic fields instead of physical carbon tracks, eliminating mechanical wear and delivering superior precision for classics like Halo 3, Gears of War, and Forza Motorsport.',
+          'Button membranes have been inspected, contacts cleaned, and both joysticks hardware-calibrated to exceptional accuracy on our test bench.'
+        ],
+        features: [
+          'Dual Hall Effect magnetic stick sensors installed',
+          'Hardware-calibrated to 9.4% / 11.2% circularity error rate',
+          'Motherboard and power rail inspection',
+          'Crisp tactile feel on all buttons, triggers, and D-pad',
+          'Compatible with all Xbox 360 consoles and PC (via wireless adapter)',
+          '6 months full warranty from mkFix'
+        ],
+        specs: [
+          { label: 'Platform', value: 'Xbox 360, PC (requires wireless USB adapter)' },
+          { label: 'Sensor Tech', value: 'Hall Effect (Magnetic)' },
+          { label: 'Model', value: 'Microsoft Xbox 360 Wireless (#205)' },
+          { label: 'Color', value: 'Classic Black' },
+          { label: 'Calibration', value: '9.4% left / 11.2% right error rate' },
+          { label: 'Battery Compartment', value: 'Original AA battery pack included' },
+          { label: 'Condition', value: 'Refurbished original / Hall Effect upgraded' },
+          { label: 'Warranty', value: '6 months from mkFix' }
+        ]
+      }
+    }
   },
 
   // --- 206: PS2 DualShock 2 Satin Silver #206 ---
@@ -363,7 +426,39 @@ const rawProducts: (Omit<Product, 'images'> & { images: (string | ImageMetadata)
       '/img/products/206/PXL_20261014_195934810.MP.jpg',
       '/img/products/206/PXL_20261014_194827173.MP.jpg',
       '/img/products/206/PXL_20261014_194608228.MP.jpg'
-    ]
+    ],
+    i18n: {
+      en: {
+        title: 'Sony PlayStation 2 DualShock 2 – Satin Silver (#206)',
+        badge: '⚡ Fully Refurbished Classic',
+        condition: 'Professionally restored with brand new components',
+        warranty: '6 months full warranty from mkFix',
+        shortDescription: 'Authentic PlayStation 2 DualShock 2 in sought-after Satin Silver (#206). Fully restored in Malmö with brand-new analog joysticks, new thumbcaps, new flex PCB, and complete internal & external cleaning.',
+        description: [
+          'A classic Sony DualShock 2 in stylish Satin Silver (#206 in our inventory), professionally serviced and restored to mint condition.',
+          'Both analog joysticks have been replaced with brand-new precision modules providing crisp centering and resistance. Worn thumbstick caps have also been replaced with fresh original-profile caps for optimal grip.',
+          'To ensure 100% reliable contact across all pressure-sensitive face buttons, a brand-new Flex PCB circuit board has been installed. The entire controller has been disassembled, cleaned inside and out, and thoroughly tested.'
+        ],
+        features: [
+          'Brand new analog joystick modules installed',
+          'New Flex PCB circuit membrane for reliable button responsiveness',
+          'Fresh new thumbcaps with clean tactile grip',
+          'Complete internal and external ultrasonic cleaning',
+          'Full vibration feedback and analog pressure sensitivity',
+          'Compatible with PlayStation 2 and PlayStation 1',
+          '6 months full warranty from mkFix'
+        ],
+        specs: [
+          { label: 'Platform', value: 'PlayStation 2, PlayStation 1' },
+          { label: 'Model', value: 'Sony DualShock 2 (SCPH-10010, #206)' },
+          { label: 'Color', value: 'Satin Silver' },
+          { label: 'Connection', value: 'Wired (original PS2 connector)' },
+          { label: 'Work Done', value: 'New joysticks, new flex PCB, new thumbcaps, fully cleaned' },
+          { label: 'Condition', value: 'Excellent condition / Fully overhauled mechanics' },
+          { label: 'Warranty', value: '6 months from mkFix' }
+        ]
+      }
+    }
   },
 
   // --- 190: PS4 DualShock 4 Jet Black – TMR #190 ---
@@ -409,7 +504,42 @@ const rawProducts: (Omit<Product, 'images'> & { images: (string | ImageMetadata)
       '/img/products/190/PXL_20261020_170758960.MP.jpg',
       '/img/products/190/PXL_20261020_164659906.MP.jpg',
       '/img/products/190/Screenshot 2026-10-20 190711.png'
-    ]
+    ],
+    i18n: {
+      en: {
+        title: 'Sony PlayStation 4 DualShock 4 V2 – Jet Black – TMR (#190)',
+        badge: '🧲 TMR Electromagnetic',
+        condition: 'Professionally refurbished & TMR upgraded',
+        warranty: '6 months full warranty from mkFix',
+        shortDescription: 'Classic Sony PlayStation 4 DualShock 4 V2 in Jet Black (#190). Upgraded with electromagnetic K-Silver TMR joysticks and hardware-calibrated to an amazing 5.1% / 5.6% error rate. 100% immune to stick drift!',
+        description: [
+          'Original Sony PlayStation 4 DualShock 4 V2 in sleek Jet Black (inventory item #190), professionally inspected and refined in our Malmö workshop.',
+          'Both analog sticks have been replaced with cutting-edge K-Silver TMR joysticks (Tunneling Magnetoresistive). TMR uses contactless magnetic field sensing rather than physical carbon tracks, providing silky smooth accuracy and completely eliminating mechanical wear and stick drift.',
+          'Hardware-calibrated on our test bench to an exceptional 5.1% (left) and 5.6% (right) circularity error rate with perfect center return. Fully serviced, cleaned, and tested.'
+        ],
+        features: [
+          'Brand new K-Silver TMR electromagnetic joysticks installed via micro-soldering',
+          'Completely immune to future stick drift and mechanical wear',
+          'Hardware-calibrated to outstanding 5.1% / 5.6% error rate',
+          'DualShock 4 V2 model (CUH-ZCT2E) with lightbar in the touchpad',
+          'Full functionality: Touchpad, gyro, 3.5mm headset jack, and vibration',
+          'Complete internal and external cleaning and quality check',
+          'Compatible with PlayStation 4, PC (Steam/Windows), Mac, iOS, and Android',
+          '6 months full warranty from mkFix'
+        ],
+        specs: [
+          { label: 'Platform', value: 'PlayStation 4, PC (Steam/Windows), Mac, iOS, Android' },
+          { label: 'Sensor Tech', value: 'K-Silver TMR (Tunneling Magnetoresistive)' },
+          { label: 'Model', value: 'Sony DualShock 4 V2 (CUH-ZCT2E, #190)' },
+          { label: 'Color', value: 'Jet Black' },
+          { label: 'Calibration', value: '5.1% left / 5.6% right error rate' },
+          { label: 'Connection', value: 'Bluetooth & Micro-USB' },
+          { label: 'Headset Jack', value: '3.5 mm stereo audio jack' },
+          { label: 'Condition', value: 'Great condition / Newly upgraded with TMR' },
+          { label: 'Warranty', value: '6 months from mkFix' }
+        ]
+      }
+    }
   },
 
   // --- 208: PS4 DualShock 4 Wave Blue – TMR + USB-C + 2500mAh #208 ---
@@ -545,7 +675,45 @@ const rawProducts: (Omit<Product, 'images'> & { images: (string | ImageMetadata)
       '/img/products/125/Screenshot 2026-11-12 195722.png',
       '/img/products/125/PXL_20261112_185753348.MP.jpg',
       '/img/products/125/PXL_20261112_185809154.MP.jpg'
-    ]
+    ],
+    i18n: {
+      en: {
+        title: 'Sony PlayStation 4 DualShock 4 – Jet Black – TMR, USB-C & 2500mAh (#125)',
+        badge: '🧲 TMR & USB-C Mod',
+        condition: 'Professionally rebuilt & TMR upgraded',
+        warranty: '6 months full warranty from mkFix',
+        shortDescription: 'Custom-built Sony PlayStation 4 DualShock 4 in classic Jet Black (#125). Upgraded with electromagnetic TMR joysticks (12.1% / 10.4% error rate), modern USB-C charging port, and a new 2500mAh high-capacity battery!',
+        description: [
+          'A fully restored and heavily upgraded Sony PlayStation 4 DualShock 4 in classic Jet Black (inventory item #125), custom-tailored in our Malmö workshop.',
+          'The fragile Micro-USB port has been replaced with a modern USB-C charging port, allowing you to charge the controller with the same USB-C cable as your smartphone or PS5.',
+          'To drastically extend battery life, the original battery has been replaced with a brand new 2500mAh Li-ion battery (over 2.5x original Sony battery capacity).',
+          'Both analog sticks have been upgraded to revolutionary K-Silver TMR joysticks, hardware-calibrated to 12.1% (left) and 10.4% (right) error rate — completely immune to stick drift.'
+        ],
+        features: [
+          'Brand new electromagnetic TMR joysticks installed via micro-soldering',
+          'Completely immune to stick drift and mechanical wear',
+          'Hardware-calibrated to 12.1% / 10.4% error rate (see calibration screenshot)',
+          'Custom USB-C charging port (replaces Micro-USB)',
+          'New 2500mAh Li-ion high-capacity battery (over 2.5x original capacity)',
+          'Full functionality: Touchpad, gyro, 3.5mm audio jack, lightbar, and vibration',
+          'Compatible with PlayStation 4, PC, Mac, iOS, and Android',
+          '6 months full warranty from mkFix'
+        ],
+        specs: [
+          { label: 'Platform', value: 'PlayStation 4, PC (Steam/Windows), Mac, iOS, Android' },
+          { label: 'Sensor Tech', value: 'K-Silver TMR (Tunneling Magnetoresistive)' },
+          { label: 'Model', value: 'Sony DualShock 4 CUH-ZCT1E (#125)' },
+          { label: 'Color', value: 'Jet Black' },
+          { label: 'Charging Port', value: 'USB-C (custom mod)' },
+          { label: 'Battery Capacity', value: '2500mAh Li-ion (new high capacity)' },
+          { label: 'Calibration', value: '12.1% left / 10.4% right error rate' },
+          { label: 'Connection', value: 'Bluetooth & USB-C' },
+          { label: 'Headset Jack', value: '3.5 mm stereo audio jack' },
+          { label: 'Condition', value: 'Top condition / Custom modified' },
+          { label: 'Warranty', value: '6 months from mkFix' }
+        ]
+      }
+    }
   },
   {
     slug: 'xbox-360-wireless-green-HE-229',
@@ -556,7 +724,7 @@ const rawProducts: (Omit<Product, 'images'> & { images: (string | ImageMetadata)
     badge: '⚡ Retro med Hall Effect',
     condition: 'Professionellt renoverad & Hall Effect-uppgraderad, nytt skal',
     warranty: '6 månaders full funktionsgaranti från mkFix',
-    shortDescription: 'Äkta retrokänsla med modern precision! Klassisk svart trådlös Xbox 360-kontroll (#229) helrenoverad och uppgraderad med Hall Effect-spakar samt nytt skal. Perfekt cirkuläritet och noll stick drift.',
+    shortDescription: 'Äkta retrokänsla med modern precision! Klassisk trådlös Xbox 360-kontroll (#229) helrenoverad och uppgraderad med Hall Effect-spakar samt nytt genomskinligt grönt skal. Perfekt cirkuläritet och noll stick drift.',
     description: [
       'Ge ditt Xbox 360-spelande nytt liv med en äkta originalkontroll som presterar bättre än när den rullade av fabriksbandet! Denna kontroll (#229) har fått båda sina analogspakar utbytta mot moderna Hall Effect-sensorer samt fått ett nytt, genomskinligt skal.',
       'Hall Effect-tekniken använder magnetfält istället för kolbanor vilket eliminerar slitage och ger överlägsen precision i klassiker som Halo 3, Gears of War och Forza Motorsport.',
@@ -573,7 +741,7 @@ const rawProducts: (Omit<Product, 'images'> & { images: (string | ImageMetadata)
     specs: [
       { label: 'Plattform', value: 'Xbox 360, PC (kräver trådlös USB-adapter)' },
       { label: 'Sensor-teknik', value: 'Hall Effect' },
-      { label: 'Modell', value: 'Microsoft Xbox 360 Wireless (#205)' },
+      { label: 'Modell', value: 'Microsoft Xbox 360 Wireless (#229)' },
       { label: 'Färg', value: 'Genomskinlig grön' },
       { label: 'Skick', value: 'Renoverad originalkontroll / Hall Effect-uppgraderad ' }
     ],
@@ -583,7 +751,37 @@ const rawProducts: (Omit<Product, 'images'> & { images: (string | ImageMetadata)
       '/img/products/229/PXL_20261104_180440993.jpg',
       '/img/products/229/PXL_20261104_180445226.jpg',
       '/img/products/229/PXL_20261104_180450885.jpg',
-    ]
+    ],
+    i18n: {
+      en: {
+        title: 'Xbox 360 Wireless Controller – Translucent Green – Hall Effect (#229)',
+        badge: '⚡ Retro with Hall Effect',
+        condition: 'Professionally refurbished & Hall Effect upgraded, new translucent shell',
+        warranty: '6 months full warranty from mkFix',
+        shortDescription: 'Authentic retro feel with modern precision! Classic wireless Xbox 360 controller (#229) fully overhauled and upgraded with Hall Effect magnetic sticks plus a brand-new translucent green shell. Zero stick drift.',
+        description: [
+          'Revitalize your Xbox 360 gaming with an authentic original controller that looks and plays better than factory new! This unit (#229) has had both analog sticks replaced with modern Hall Effect sensors and has been fitted with a new translucent green shell.',
+          'Hall Effect sensors read stick positions contactless via magnetic fields instead of physical carbon tracks, eliminating mechanical wear and delivering unmatched precision for classics like Halo 3, Gears of War, and Forza Motorsport.',
+          'Button membranes and PCB traces have been thoroughly inspected and calibrated on our hardware test bench.'
+        ],
+        features: [
+          'Dual Hall Effect magnetic stick sensors installed',
+          'Fresh translucent emerald green shell',
+          'Complete PCB and power circuit inspection',
+          'Crisp tactile feel on all buttons, triggers, and D-pad',
+          'Compatible with all Xbox 360 models and PC (via wireless adapter)',
+          '6 months full warranty from mkFix'
+        ],
+        specs: [
+          { label: 'Platform', value: 'Xbox 360, PC (requires wireless USB adapter)' },
+          { label: 'Sensor Tech', value: 'Hall Effect (Magnetic)' },
+          { label: 'Model', value: 'Microsoft Xbox 360 Wireless (#229)' },
+          { label: 'Color', value: 'Translucent Emerald Green' },
+          { label: 'Condition', value: 'Refurbished original / Hall Effect upgraded' },
+          { label: 'Warranty', value: '6 months from mkFix' }
+        ]
+      }
+    }
   },
 
   /**RESERVDELAR VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV */
@@ -620,7 +818,36 @@ const rawProducts: (Omit<Product, 'images'> & { images: (string | ImageMetadata)
     ],
     images: [
       '/img/products/parts/K-silver Playstation 5 TMR joysticks/PXL_20261012_161021252.MP.jpg'
-    ]
+    ],
+    i18n: {
+      en: {
+        title: 'K-Silver TMR Joysticks for PlayStation 5 DualSense (2-pack)',
+        badge: '🧲 TMR Electromagnetic',
+        condition: 'Brand new OEM-grade components',
+        warranty: 'Functional warranty from mkFix',
+        shortDescription: 'One pair (2 pcs) of genuine K-Silver TMR electromagnetic analog joysticks for PS5 DualSense. The permanent and ultimate cure for stick drift.',
+        description: [
+          'Brand new K-Silver TMR (Tunneling Magnetoresistive) joysticks for PlayStation 5 DualSense controllers. TMR technology measures movements via magnetic fields rather than physical carbon tracks, rendering them completely immune to mechanical wear and stick drift.',
+          'TMR is the latest generation in magnetic sensing, offering higher sampling rates, lower power consumption, and superior circularity compared to traditional Hall Effect sensors.',
+          'Fits all DualSense motherboard revisions (BDM-010, BDM-020, BDM-030, BDM-040, and BDM-050). Requires desoldering, micro-soldering, and calibration. Need installation in Malmö? Contact our workshop!'
+        ],
+        features: [
+          '2 pcs (1 pair) genuine K-Silver TMR joystick modules',
+          'Permanent solution against mechanical stick drift',
+          'Optimized spring tension curve for DualSense',
+          'Retains original tactile stick feel and smooth centering',
+          'Compatible with all DualSense BDM revisions',
+          'Installation service available at mkFix in Malmö'
+        ],
+        specs: [
+          { label: 'Quantity', value: '2 pcs (1 pair)' },
+          { label: 'Sensor Tech', value: 'TMR (Tunneling Magnetoresistive)' },
+          { label: 'Brand', value: 'K-Silver' },
+          { label: 'Compatibility', value: 'PS5 DualSense (BDM-010, 020, 030, 040, 050)' },
+          { label: 'Installation', value: 'Requires micro-soldering & calibration' }
+        ]
+      }
+    }
   },
 
   // --- Reservdel 2: K-Silver PS4 TMR Joysticks (2-pack) ---
@@ -655,7 +882,35 @@ const rawProducts: (Omit<Product, 'images'> & { images: (string | ImageMetadata)
     ],
     images: [
       '/img/products/parts/K-silver Playstation 4 TMR joysticks/PXL_20261012_161044263.MP.jpg'
-    ]
+    ],
+    i18n: {
+      en: {
+        title: 'K-Silver TMR Joysticks for PlayStation 4 DualShock 4 (2-pack)',
+        badge: '🧲 TMR Electromagnetic',
+        condition: 'Brand new OEM-grade components',
+        warranty: 'Functional warranty from mkFix',
+        shortDescription: 'One pair (2 pcs) of K-Silver TMR electromagnetic joysticks for Sony DualShock 4 (PS4). Replace worn analog sticks and eliminate drift forever.',
+        description: [
+          'Upgrade your DualShock 4 with the most modern stick technology available! K-Silver TMR (Tunneling Magnetoresistive) replaces fragile carbon potentiometers with frictionless magnetic sensors.',
+          'Delivers exceptional micro-movement accuracy and eliminates jitter, unresponsiveness, or ghost drift.',
+          'Compatible with all revisions of DualShock 4 (V1 and V2). Requires soldering and calibration.'
+        ],
+        features: [
+          '2 pcs (1 pair) K-Silver TMR joysticks for PS4',
+          'Contactless magnetic sensing without mechanical friction',
+          'Fully immune to stick drift',
+          'Fits DualShock 4 V1 and V2 boards',
+          'Firm centering response and crisp L3/R3 clicks'
+        ],
+        specs: [
+          { label: 'Quantity', value: '2 pcs (1 pair)' },
+          { label: 'Sensor Tech', value: 'TMR (Tunneling Magnetoresistive)' },
+          { label: 'Brand', value: 'K-Silver' },
+          { label: 'Compatibility', value: 'Sony DualShock 4 (V1 & V2)' },
+          { label: 'Installation', value: 'Requires micro-soldering & calibration' }
+        ]
+      }
+    }
   },
 
   // --- Reservdel 3: K-Silver Xbox Series & Xbox One TMR Joysticks (2-pack) ---
@@ -690,7 +945,35 @@ const rawProducts: (Omit<Product, 'images'> & { images: (string | ImageMetadata)
     ],
     images: [
       '/img/products/parts/K-silver Xbox One or series TMR joystick/PXL_20261012_161108685.MP.jpg'
-    ]
+    ],
+    i18n: {
+      en: {
+        title: 'K-Silver TMR Joysticks for Xbox Series X/S & Xbox One (2-pack)',
+        badge: '🧲 TMR Electromagnetic',
+        condition: 'Brand new OEM-grade components',
+        warranty: 'Functional warranty from mkFix',
+        shortDescription: 'One pair (2 pcs) of K-Silver TMR electromagnetic analog joysticks for Xbox Series X/S and Xbox One controllers. Free your controller from stick drift forever.',
+        description: [
+          'Genuine K-Silver TMR electromagnetic joysticks tailored for Microsoft Xbox Series X/S and Xbox One wireless controllers. Say goodbye to stick drift once and for all.',
+          'TMR technology measures magnetic resistance changes instead of wearing down physical carbon tracks. The result is incredible longevity, high precision, and minimal dead zones.',
+          'Compatible with Xbox One (Model 1537, 1697, 1708) and Xbox Series X/S (Model 1914). Requires micro-soldering.'
+        ],
+        features: [
+          '2 pcs (1 pair) K-Silver TMR joystick modules',
+          'Specially calibrated for Xbox PCB resistance values',
+          'Permanently cures stick drift',
+          'Tight centering response and durable click switch',
+          'Compatible with Xbox Series and Xbox One controllers'
+        ],
+        specs: [
+          { label: 'Quantity', value: '2 pcs (1 pair)' },
+          { label: 'Sensor Tech', value: 'TMR (Tunneling Magnetoresistive)' },
+          { label: 'Brand', value: 'K-Silver' },
+          { label: 'Compatibility', value: 'Xbox Series X/S (1914), Xbox One (1537, 1697, 1708)' },
+          { label: 'Installation', value: 'Requires micro-soldering & calibration' }
+        ]
+      }
+    }
   },
 
   // --- Reservdel 4: K-Silver TMR Joystick för Nintendo Switch Joy-Con & Lite ---
@@ -726,7 +1009,35 @@ const rawProducts: (Omit<Product, 'images'> & { images: (string | ImageMetadata)
     images: [
       '/img/products/parts/Nintendo switch k-silver TMR joycons/PXL_20261012_161639434.MP.jpg',
       '/img/products/parts/Nintendo switch k-silver TMR joycons/PXL_20261012_161645605.MP.jpg'
-    ]
+    ],
+    i18n: {
+      en: {
+        title: 'K-Silver TMR Joystick Module for Nintendo Switch Joy-Con & Lite',
+        badge: '🧲 TMR Electromagnetic',
+        condition: 'Brand new component',
+        warranty: 'Functional warranty from mkFix',
+        shortDescription: 'Electromagnetic K-Silver TMR joystick module for Nintendo Switch Joy-Con and Switch Lite. Completely solderless installation – the ultimate fix for Joy-Con drift!',
+        description: [
+          'The permanent solution to Nintendo’s most infamous flaw: Joy-Con stick drift! The K-Silver TMR joystick module for Nintendo Switch replaces fragile stock sticks with contactless magnetic TMR technology.',
+          'Because sensing is purely magnetic with zero physical friction, the stick will never drift. It maintains the same soft movement, tactile click, and exact responsiveness as OEM.',
+          'No soldering required! Connects via ribbon cable and screws directly into place. Calibrated easily in the Nintendo Switch system settings.'
+        ],
+        features: [
+          '1 pc K-Silver TMR joystick module with ribbon cable & black rubber cap',
+          'Electromagnetic TMR sensor – 100% immune to Joy-Con drift',
+          'Solderless installation (plug-and-play ribbon connector)',
+          'Fits left and right Joy-Con as well as Switch Lite',
+          'Easy calibration directly in console settings menu'
+        ],
+        specs: [
+          { label: 'Type', value: 'Complete joystick module with cap & ribbon cable' },
+          { label: 'Sensor Tech', value: 'TMR (Tunneling Magnetoresistive)' },
+          { label: 'Brand', value: 'K-Silver' },
+          { label: 'Compatibility', value: 'Nintendo Switch Joy-Con (L/R), Switch Lite' },
+          { label: 'Installation', value: 'Solderless (tri-wing & phillips screwdrivers required)' }
+        ]
+      }
+    }
   },
 
   // --- Reservdel 5: Analoga Joysticks för PlayStation 1, PS2 & Xbox Original (2-pack) ---
