@@ -3,16 +3,21 @@
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import MainLayout from './MainLayout.astro';
+import { getLangFromUrl, getLocalizedPath, type Locale } from '../i18n';
 
 interface Props {
   frontmatter: any;
+  lang?: Locale;
 }
 
-const { frontmatter } = Astro.props;
+const { frontmatter, lang: propLang } = Astro.props;
+const lang: Locale = propLang ?? frontmatter.lang ?? getLangFromUrl(Astro.url);
+const l = (path: string) => getLocalizedPath(path, lang);
 
+const blogSuffix = lang === 'en' ? 'mkFix Blog' : 'mkFix Blogg';
 const pageTitle = frontmatter.title.includes("mkFix")
   ? frontmatter.title
-  : `${frontmatter.title} | mkFix Blogg`;
+  : `${frontmatter.title} | ${blogSuffix}`;
 
 const rawCanonicalUrl = frontmatter.canonicalUrl || Astro.url.href;
 const canonicalUrl = (() => {
@@ -33,7 +38,7 @@ const blogPostingSchema = {
   "headline": frontmatter.title,
   "description": frontmatter.description,
   "url": canonicalUrl,
-  "datePublished": frontmatter.pubDate || "2026-01-01",
+  "datePublished": frontmatter.isoDate || frontmatter.pubDate || "2026-01-01",
   "author": {
     "@type": "Organization",
     "name": "mkFix",
@@ -49,9 +54,19 @@ const blogPostingSchema = {
     "@id": canonicalUrl
   }
 };
+
+const dateLabel = lang === 'en' ? 'Published:' : 'Publicerat:';
+const locationLabel = lang === 'en' ? 'Location: Malmö' : 'Plats: Malmö';
+const ctaTitle = lang === 'en' ? 'Need help with your device?' : 'Behöver du hjälp med din enhet?';
+const ctaDesc = lang === 'en'
+  ? 'We repair controllers, consoles, and electronics in Malmö or via mail-in service across Sweden.'
+  : 'Vi lagar kontroller, konsoler och annan elektronik i Malmö eller via post.';
+const ctaButton = lang === 'en' ? 'BOOK REPAIR HERE' : 'BOKA REPARATION HÄR';
+const ctaSms = lang === 'en' ? 'Or text 079-032 06 05' : 'Eller SMS:a 079-032 06 05';
 ---
 
 <MainLayout
+  lang={lang}
   title={pageTitle}
   canonicalUrl={canonicalUrl}
   keywords={frontmatter.keywords}
@@ -61,36 +76,36 @@ const blogPostingSchema = {
   description={frontmatter.description}
   jsonLd={blogPostingSchema}
 >
-<Header />
+  <Header lang={lang} />
   <main class="container">
     <article style="padding: 4rem 0;">
       <header style="text-align: center; margin-bottom: 3rem; background: transparent; border: none; position: static;">
         <span class="price-badge">{frontmatter.badge || 'Case Study'}</span>
         <h1 style="font-size: 3rem; margin: 1rem 0;">{frontmatter.title}</h1>
         <p style="color: var(--text-dim);">
-          Publicerat: {frontmatter.pubDate || 'Nyligen'} | Plats: Malmö
+          {dateLabel} {frontmatter.displayDate || frontmatter.pubDate || (lang === 'en' ? 'Recently' : 'Nyligen')} | {locationLabel}
         </p>
       </header>
 
       <div style="max-width: 800px; margin: 0 auto;">
         
-        {/* THE MAGIC SLOT: Your compiled markdown text & images are injected here */}
+        {/* THE MAGIC SLOT: Compiled markdown or structured sections are injected here */}
         <div class="blog-content">
           <slot />
         </div>
 
         <div class="contact-card" style="margin-top: 4rem;">
-          <h2>Behöver du hjälp med din enhet?</h2>
-          <p>Vi lagar kontroller, konsoler och annan elektronik i Malmö eller via post.</p>
-          <a href="/#boka" class="submit-btn" style="text-decoration: none; display: inline-block; margin-top: 1rem;">
-            BOKA REPARATION HÄR
+          <h2>{ctaTitle}</h2>
+          <p>{ctaDesc}</p>
+          <a href={l("/#boka")} class="submit-btn" style="text-decoration: none; display: inline-block; margin-top: 1rem;">
+            {ctaButton}
           </a>
-          <p style="margin-top: 1rem; font-size: 0.8rem;">Eller SMS:a 079-032 06 05</p>
+          <p style="margin-top: 1rem; font-size: 0.8rem;">{ctaSms}</p>
         </div>
       </div>
     </article>
   </main>
-  <Footer />
+  <Footer lang={lang} />
 </MainLayout>
 
 <style is:global>

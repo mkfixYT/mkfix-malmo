@@ -1,6 +1,7 @@
 // src/data/posts.ts
 import type { ImageMetadata } from 'astro';
 import { resolveImage } from '../utils/images';
+import { getLocalizedPath, type Locale } from '../i18n/config';
 
 export interface PostImage {
   src: string | ImageMetadata;
@@ -16,11 +17,19 @@ export interface PostSection {
   images?: (string | PostImage)[]; // Image URLs or objects with custom alt text
 }
 
+export interface PostSectionI18n {
+  title?: string;
+  content?: string | string[];
+  expertTip?: string;
+  bullets?: string[];
+}
+
 export interface RawBlogPost {
   slug: string;
   title: string;
   description: string;
   pubDate: string;              // e.g. "05 Maj, 2026"
+  isoDate?: string;             // e.g. "2026-05-05" for ISO sorting & Intl formatting
   badge?: string;               // e.g. "Case study #2", "Guide"
   categories?: string;          // e.g. "case study, guider, tmr uppgradering" (filters: all, tmr, retro, guide, tips)
   isLatest?: boolean;
@@ -30,6 +39,17 @@ export interface RawBlogPost {
   canonicalUrl?: string;
   intro?: string | string[];    // Lead intro text before sections
   sections: PostSection[];
+  i18n?: {
+    en?: {
+      title?: string;
+      description?: string;
+      ogTitle?: string;
+      ogDescription?: string;
+      badge?: string;
+      intro?: string | string[];
+      sections?: PostSectionI18n[];
+    };
+  };
 }
 
 export interface ResolvedPostImage {
@@ -50,6 +70,7 @@ export interface BlogPost extends Omit<RawBlogPost, 'sections' | 'intro'> {
   intro?: string[];
   sections: ResolvedPostSection[];
   heroImage?: ImageMetadata | string;
+  displayDate?: string;
 }
 
 function resolveSectionImages(
@@ -89,6 +110,7 @@ export const rawPosts: RawBlogPost[] = [
     badge: 'Case study #2',
     categories: 'case study, guider, tmr uppgradering',
     pubDate: '05 Maj, 2026',
+    isoDate: '2026-05-05',
     isLatest: false,
     intro: 'Nu har jag inte varit så superbra på att hålla bloggen uppdaterad ofta, men detta har hänt sedan sist!',
     sections: [
@@ -96,7 +118,7 @@ export const rawPosts: RawBlogPost[] = [
         title: '🕹️ TMR-Uppgradering: K-Silver',
         content: 'Vi bytte ut slitna, driftande joysticks till splitternya <strong>K-Silver TMR sticks</strong>. Det här är den ultimata lösningen för dig som vill slippa stick drift permanent! 🧲✨. Som ni ser så var det en del kontroller som blev fixade',
         images: [
-          { src: '/img/2026/0505/tmr 1.jpg', alt: 'Gammla joysticks och nya Malmö' },
+          { src: '/img/2026/0505/tmr 1.jpg', alt: 'Gamla joysticks och nya Malmö' },
           { src: '/img/2026/0505/tmr 2.jpg', alt: 'TMR uppgradering Malmö' },
           { src: '/img/2026/0505/tmr 3.jpg', alt: 'Två lagade playstation 5 kontroller Malmö' },
           { src: '/img/2026/0505/tmr 4.jpg', alt: 'Tre lagade PS5 kontroller Malmö' },
@@ -142,6 +164,42 @@ export const rawPosts: RawBlogPost[] = [
         ],
       },
     ],
+    i18n: {
+      en: {
+        title: 'Case Study: TMR Sticks, Game Gear Recap, GameCube, Mac, Nintendo Switch & Blu-ray | mkFix Malmö',
+        description: 'See our workshop repairs this week! TMR joystick upgrades, Sega Game Gear capacitor recap, GameCube and Switch fixes.',
+        ogTitle: 'Case Study: TMR Sticks, Game Gear, GameCube, Mac & Switch | mkFix Malmö',
+        ogDescription: 'A look inside our Malmö workshop fixing controllers, classic retro handhelds, and electronics.',
+        badge: 'Case Study #2',
+        intro: 'We haven\'t always been the quickest at updating the blog, but here is an exciting look at what\'s been happening in the workshop lately!',
+        sections: [
+          {
+            title: '🕹️ TMR Upgrade: K-Silver',
+            content: 'We replaced worn, drifting potentiometers with brand-new <strong>K-Silver TMR magnetic sticks</strong>. This is the ultimate permanent cure for stick drift! 🧲✨ As you can see, quite a few controllers were treated to this upgrade.',
+          },
+          {
+            title: 'MacBook Air No-Power Repair',
+            content: 'We tackled an older MacBook Air that refused to boot. It turned out to be a shorted trackpad preventing power-on. With that resolved, it is back in daily action.',
+          },
+          {
+            title: 'Forgetful Nintendo GameCube',
+            content: 'This Nintendo GameCube kept forgetting its system time and calendar settings on every shutdown. A fresh tabbed coin battery was soldered in, and now its memory is restored!',
+          },
+          {
+            title: 'Blu-ray Player Tray Fix',
+            content: 'A Blu-ray player that can\'t open its disc drive isn\'t very useful. We fixed it by replacing the aged drive motor belt and applying fresh synthetic grease to the gears.',
+          },
+          {
+            title: '🕹️ Fishy Sega Game Gear!',
+            content: 'This was quite the project. A Sega Game Gear arrived in the shop. The problem? The usual suspect. All surface-mount electrolytic capacitors had ruptured, giving off that telltale fishy smell, and the screen wouldn\'t turn on at all. We desoldered the old cans, washed the PCB clean (luckily no severe trace damage had set in), and soldered in high-grade modern capacitors. Now it plays like factory new!',
+          },
+          {
+            title: '🕹️ Nintendo Switch Not Charging Joy-Cons',
+            content: 'It turned out a blown SMD diode on the rail power delivery circuit was the culprit. We replaced the faulty diode, and because the owner also requested general maintenance, we treated the console to an internal cleaning and fresh thermal paste.',
+          },
+        ],
+      },
+    },
   },
 
   // --- Case Study #1: TMR & Shell Swap ---
@@ -156,6 +214,7 @@ export const rawPosts: RawBlogPost[] = [
     badge: 'Case study #1',
     categories: 'case study',
     pubDate: '01 April, 2026',
+    isoDate: '2026-04-01',
     isLatest: false,
     intro: 'Igår var en produktiv dag i verkstaden! Vi fick in både moderna pro-kontroller och en riktig Nintendo-klassiker för lite välbehövlig kärlek.',
     sections: [
@@ -175,6 +234,26 @@ export const rawPosts: RawBlogPost[] = [
         ],
       },
     ],
+    i18n: {
+      en: {
+        title: 'Case Study: TMR Sticks & Nintendo DS Restoration | mkFix Malmö',
+        description: 'See how we cured stick drift permanently with K-Silver TMR sticks and completed a full shell and screen swap on a classic Nintendo DS!',
+        ogTitle: 'Case Study: From Stick Drift to TMR Precision | mkFix',
+        ogDescription: 'Inside our workshop restoring controllers and vintage handhelds. Check out yesterday\'s TMR upgrade and Nintendo DS project!',
+        badge: 'Case Study #1',
+        intro: 'Yesterday was a busy, productive day in the workshop! We welcomed both modern competitive controllers and a genuine Nintendo classic in need of some TLC.',
+        sections: [
+          {
+            title: '🕹️ TMR Upgrade: K-Silver',
+            content: 'We replaced worn, drifting analog sticks with brand-new <strong>K-Silver TMR sticks</strong>. This is the definitive permanent solution to eliminate stick drift forever! 🧲✨',
+          },
+          {
+            title: '👾 Nintendo DS: Screen Replacement & Shell Swap',
+            content: 'We also gave a beloved classic Nintendo DS a whole new lease on life with a pristine replacement screen and a fresh shell swap. There is nothing more satisfying than seeing an old favorite look factory fresh again. Turned out sharp, don\'t you think? 💎',
+          },
+        ],
+      },
+    },
   },
 
   // --- Guide: Undvik Stick Drift ---
@@ -189,6 +268,7 @@ export const rawPosts: RawBlogPost[] = [
     badge: 'Guide',
     categories: 'guide tips underhåll',
     pubDate: '05 April, 2026',
+    isoDate: '2026-04-05',
     isLatest: false,
     intro: 'Det finns inget mer frustrerande än en joystick som lever sitt eget liv mitt i en intensiv match. <strong>Stick drift</strong> är det vanligaste problemet för moderna kontroller som DualSense och Xbox Elite, men med rätt skötsel kan du faktiskt fördröja (och ibland helt undvika) att problemet uppstår. Här är våra tre bästa tips från verkstaden!',
     sections: [
@@ -208,6 +288,33 @@ export const rawPosts: RawBlogPost[] = [
         expertTip: 'Kom ihåg att rengöring bara är en tillfällig fix om spaken redan börjat drifta. Den enda permanenta lösningen mot mekaniskt slitage är att uppgradera till magnetiska <strong>TMR Sticks</strong>.',
       },
     ],
+    i18n: {
+      en: {
+        title: '3 Tips to Avoid Stick Drift on Your Controllers',
+        description: 'Simple, practical habits that help your gamepad thumbsticks last significantly longer...',
+        ogTitle: 'Stop Stick Drift: 3 Tips That Actually Work | mkFix',
+        ogDescription: 'Expert bench tips from our repair workshop to keep your analog sticks in peak condition.',
+        badge: 'Guide',
+        intro: 'Nothing is more frustrating than a joystick that wanders on its own during a clutch gaming moment. <strong>Stick drift</strong> is the most rampant problem for modern controllers like the PS5 DualSense and Xbox Elite, but with proper handling, you can significantly postpone – and sometimes completely prevent – premature failure. Here are our top three tips straight from the workshop bench!',
+        sections: [
+          {
+            title: '1. Store your controller properly 📦',
+            content: 'Many gamers toss their controllers loosely on the sofa or cram them into packed drawers. When a thumbstick is held under continuous pressure in one direction, the internal centering springs experience mechanical fatigue, preventing the stick from snapping back to neutral center.',
+            expertTip: 'Invest in a <em>hard travel case</em> or a dedicated display stand where joysticks rest completely uncompressed when not in use.',
+          },
+          {
+            title: '2. Keep plastic friction dust away 🧼',
+            content: 'Ever noticed that fine white powdery residue around the neck of the thumbstick shaft? That is plastic shaved off as the stick grinds against the outer ring. This abrasive dust drops straight into the <strong>potentiometer</strong> wiper tracks, causing signal noise and drift.',
+            expertTip: 'Wipe down the thumbstick neck regularly with a clean microfiber cloth. To go one step further, "precision rings" can dampen friction and physically block debris from falling into the sensor housing.',
+          },
+          {
+            title: '3. Skip the kitchen hacks – Use proper chemicals ⚠️',
+            content: 'We frequently see controllers ruined by WD-40, cooking oil, or contact cleaners that dissolve plastics. While they might appear to work for five minutes, they leave sticky residues that destroy internal traces over time. If you want to clean contacts yourself, use only compressed air or 99% electronic-grade Isopropyl Alcohol (IPA).',
+            expertTip: 'Remember that cleaning is only a temporary band-aid if a resistive wiper track is already mechanically ground down. The only permanent solution against friction wear is upgrading to contactless magnetic <strong>TMR Sticks</strong>.',
+          },
+        ],
+      },
+    },
   },
 ];
 
@@ -246,3 +353,71 @@ export function getPostsByCategory(category: string): BlogPost[] {
   return posts.filter((p) => p.categories && p.categories.includes(category));
 }
 
+/**
+ * Returns a localized BlogPost for the given locale (default 'sv').
+ * If lang === 'en', uses the i18n.en translations while falling back gracefully.
+ * Formats the displayed date using Intl.DateTimeFormat based on locale and isoDate.
+ */
+export function getLocalizedPost(post: BlogPost, lang: Locale = 'sv'): BlogPost {
+  let displayDate = post.pubDate;
+  if (post.isoDate) {
+    try {
+      const parsedDate = new Date(`${post.isoDate}T12:00:00Z`);
+      displayDate = new Intl.DateTimeFormat(lang === 'en' ? 'en-US' : 'sv-SE', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
+      }).format(parsedDate);
+    } catch {
+      displayDate = post.pubDate;
+    }
+  }
+
+  if (lang !== 'en' || !post.i18n?.en) {
+    return {
+      ...post,
+      canonicalUrl: `https://mkfix.se${getLocalizedPath(`/blog/${post.slug}/`, lang)}`,
+      displayDate,
+    };
+  }
+
+  const en = post.i18n.en;
+
+  const localizedSections: ResolvedPostSection[] = post.sections.map((sec, idx) => {
+    const enSec = en.sections?.[idx];
+    if (!enSec) return sec;
+
+    const enContent = enSec.content
+      ? Array.isArray(enSec.content)
+        ? enSec.content
+        : [enSec.content]
+      : sec.content;
+
+    return {
+      ...sec,
+      title: enSec.title ?? sec.title,
+      content: enContent,
+      expertTip: enSec.expertTip ?? sec.expertTip,
+      bullets: enSec.bullets ?? sec.bullets,
+    };
+  });
+
+  const enIntro = en.intro
+    ? Array.isArray(en.intro)
+      ? en.intro
+      : [en.intro]
+    : post.intro;
+
+  return {
+    ...post,
+    title: en.title || post.title,
+    description: en.description || post.description,
+    ogTitle: en.ogTitle || post.ogTitle || post.title,
+    ogDescription: en.ogDescription || post.ogDescription || post.description,
+    badge: en.badge || post.badge,
+    intro: enIntro,
+    sections: localizedSections,
+    canonicalUrl: `https://mkfix.se${getLocalizedPath(`/blog/${post.slug}/`, 'en')}`,
+    displayDate,
+  };
+}

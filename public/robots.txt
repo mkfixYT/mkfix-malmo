@@ -1,6 +1,9 @@
 User-agent: *
 Allow: /
-Disallow: /tack
-Disallow: /tracker
+Disallow: /tack/
+Disallow: /en/tack/
+Disallow: /tracker/
+Disallow: /affiliate/
 
+Sitemap: https://mkfix.se/sitemap-index.xml
 Sitemap: https://mkfix.se/sitemap.xml

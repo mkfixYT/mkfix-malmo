@@ -1,0 +1,114 @@
+---
+// src/views/BlogIndexView.astro
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import MainLayout from "../layouts/MainLayout.astro";
+import { posts, getLocalizedPost } from "../data/posts";
+import { getBlogContent } from "../i18n/pages/blog";
+import { getLocalizedPath, type Locale } from "../i18n/config";
+
+interface Props {
+  lang?: Locale;
+}
+
+const { lang = "sv" } = Astro.props;
+const content = getBlogContent(lang);
+const l = (path: string) => getLocalizedPath(path, lang);
+
+const currentUrl = `https://mkfix.se${l("/blog/")}`;
+
+const sortedPosts = [...posts]
+  .map((p) => getLocalizedPost(p, lang))
+  .sort((a, b) => {
+    if (a.isoDate && b.isoDate) {
+      return b.isoDate.localeCompare(a.isoDate);
+    }
+    return Date.parse(b.pubDate || "") - Date.parse(a.pubDate || "");
+  });
+---
+
+<MainLayout
+  lang={lang}
+  title={content.meta.title}
+  description={content.meta.description}
+  ogTitle={content.meta.ogTitle}
+  ogDescription={content.meta.ogDescription}
+  canonicalUrl={currentUrl}
+>
+  <Header lang={lang} />
+  <main class="container">
+    <section class="hero">
+      <h1 set:html={content.hero.titleHtml} />
+      <p>{content.hero.subtitle}</p>
+    </section>
+
+    <div
+      class="filter-container"
+      style="text-align: center; margin-bottom: 3rem;"
+    >
+      <button class="filter-btn active" data-filter="all">{content.filters.all}</button>
+      <button class="filter-btn" data-filter="tmr">{content.filters.tmr}</button>
+      <button class="filter-btn" data-filter="retro">{content.filters.retro}</button>
+      <button class="filter-btn" data-filter="guide">{content.filters.guide}</button>
+      <button class="filter-btn" data-filter="tips">{content.filters.tips}</button>
+    </div>
+
+    <div class="grid" id="blog-grid">
+      {
+        sortedPosts.map((post) => {
+          const postUrl = l(`/blog/${post.slug}/`);
+
+          return (
+            <article class="card post-card" data-category={post.categories || ""}>
+              {post.isLatest && <div class="popular-tag">{content.card.latestTag}</div>}
+
+              <span
+                class="price-badge"
+                style="margin-bottom: 1rem; display: inline-block; width: fit-content"
+              >
+                {post.badge || content.card.defaultBadge}
+              </span>
+
+              <h3>{post.title || content.card.defaultTitle}</h3>
+              <p>{post.description || content.card.defaultDesc}</p>
+              <br />
+
+              <a
+                href={postUrl}
+                class="nav-cta"
+                style="display: inline-block; text-align: center; width: fit-content;"
+              >
+                {content.card.readMore}
+              </a>
+            </article>
+          );
+        })
+      }
+    </div>
+  </main>
+  <Footer lang={lang} />
+</MainLayout>
+
+<script is:inline>
+  const filterButtons = document.querySelectorAll(".filter-btn");
+  const postCards = document.querySelectorAll(".post-card");
+
+  filterButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      filterButtons.forEach((btn) => btn.classList.remove("active"));
+      button.classList.add("active");
+
+      const filterValue = button.getAttribute("data-filter");
+
+      postCards.forEach((card) => {
+        const categories = card.getAttribute("data-category") || "";
+
+        if (filterValue === "all" || categories.includes(filterValue)) {
+          card.style.display = "block";
+        } else {
+          card.style.display = "none";
+        }
+      });
+    });
+  });
+</script>
