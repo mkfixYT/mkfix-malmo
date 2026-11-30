@@ -1,0 +1,392 @@
+---
+// src/views/tjanster/OverhettningView.astro
+import MainLayout from "../../layouts/MainLayout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import ProductPromo from "../../components/ProductPromo.astro";
+import { Image } from "astro:assets";
+import fanBeforeAfterImg from "../../assets/img/overheating-console-fan-before-after.jpg";
+import thermalPasteBeforeAfterImg from "../../assets/img/thermal-paste-before-after.jpg";
+import { getOverhettningContent } from "../../i18n/pages/services/overhettning";
+import { getLocalizedPath, type Locale } from "../../i18n/config";
+
+interface Props {
+  lang?: Locale;
+}
+
+const { lang = "sv" } = Astro.props;
+const content = getOverhettningContent(lang);
+const l = (path: string) => getLocalizedPath(path, lang);
+
+const currentUrl = `https://mkfix.se${l("/tjanster/overhettning/")}`;
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: content.meta.serviceName,
+  provider: {
+    "@type": "ElectronicsRepairShop",
+    name: "mkFix",
+    url: "https://mkfix.se",
+    telephone: "+46790320605",
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Malmö",
+      addressCountry: "SE",
+    },
+  },
+  areaServed: [
+    { "@type": "City", name: "Malmö" },
+    { "@type": "City", name: "Lund" },
+    { "@type": "Country", name: content.meta.countryName },
+  ],
+  description: content.meta.serviceDesc,
+  offers: {
+    "@type": "AggregateOffer",
+    priceCurrency: "SEK",
+    lowPrice: "499",
+    highPrice: "649",
+    offerCount: "5",
+  },
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: content.faqSchema.map((item) => ({
+    "@type": "Question",
+    name: item.question,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: item.answer,
+    },
+  })),
+};
+---
+
+<MainLayout
+  lang={lang}
+  title={content.meta.title}
+  description={content.meta.description}
+  keywords={content.meta.keywords}
+  ogTitle={content.meta.ogTitle}
+  ogDescription={content.meta.ogDescription}
+  canonicalUrl={currentUrl}
+  jsonLd={[serviceSchema, faqSchema]}
+>
+  <Header lang={lang} />
+
+  <main class="container overheating-page">
+    <!-- Hero Section -->
+    <section class="hero overheating-hero">
+      <div class="trust-box">
+        <span class="trust-badge">{content.hero.trustBadge}</span>
+        <span>{content.hero.trustText}</span>
+      </div>
+
+      <h1 set:html={content.hero.titleHtml} />
+      <p class="hero-lead" set:html={content.hero.leadHtml} />
+
+      <div
+        class="hero-actions"
+        style="display: flex; gap: 1rem; justify-content: center; align-items: center; flex-wrap: wrap; margin-top: 1.5rem;"
+      >
+        <a
+          href="#boka"
+          class="contact-method cta-overheating-btn"
+          id="hero-cta-button"
+          style="font-size: 1.15rem; background: #ef4444; color: #fff; display: inline-block; padding: 15px 30px; border-radius: 12px; font-weight: 800; text-decoration: none; box-shadow: 0 10px 25px rgba(239, 68, 68, 0.35); transition: transform 0.2s, background 0.2s;"
+        >
+          {content.hero.ctaPrimary}
+        </a>
+        <a
+          href="tel:0790320605"
+          class="call-quick-btn"
+          style="font-size: 1rem; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.2); color: #fff; display: inline-flex; align-items: center; gap: 8px; padding: 15px 22px; border-radius: 12px; font-weight: 600; text-decoration: none;"
+        >
+          {content.hero.ctaCall}
+        </a>
+      </div>
+
+      <p style="margin-top: 1rem; font-size: 0.95rem; color: var(--text-dim);" set:html={content.hero.dropoffNoteHtml} />
+
+      <!-- Hero Visual Showcase -->
+      <div
+        class="hero-visual-card"
+        style="margin-top: 2.5rem; max-width: 900px; margin-left: auto; margin-right: auto; position: relative; border-radius: 20px; overflow: hidden; border: 1px solid rgba(56, 189, 248, 0.3); box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);"
+      >
+        <Image
+          src={fanBeforeAfterImg}
+          alt="Overheating console fan cleaning before and after"
+          class="hero-img-split"
+          style="width: 100%; height: auto; display: block;"
+        />
+        <div
+          class="hero-img-badge"
+          style="position: absolute; bottom: 15px; left: 50%; transform: translateX(-50%); background: rgba(15, 23, 42, 0.92); border: 1px solid var(--accent); color: #fff; padding: 10px 20px; border-radius: 30px; font-weight: 700; font-size: 0.95rem; white-space: nowrap; box-shadow: 0 8px 20px rgba(0,0,0,0.5);"
+        >
+          {content.hero.imgBadge}
+        </div>
+      </div>
+    </section>
+
+    <!-- Warning Signs Section -->
+    <section class="warning-section" style="margin: 4rem 0;">
+      <h2 style="text-align: center; font-size: 2rem; margin-bottom: 0.5rem;" set:html={content.warning.titleHtml} />
+      <p style="text-align: center; color: var(--text-dim); max-width: 700px; margin: 0 auto 2.5rem;">
+        {content.warning.subtitle}
+      </p>
+
+      <div
+        class="grid"
+        style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;"
+      >
+        {content.warning.cards.map((c) => (
+          <div class="card warning-card">
+            <div style="font-size: 2.2rem; margin-bottom: 0.75rem;">{c.icon}</div>
+            <h3 style={`color: ${c.color || 'var(--accent)'}; margin-bottom: 0.5rem;`}>
+              {c.title}
+            </h3>
+            <p>{c.desc}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Före / Efter Galleri & Teknisk Förklaring -->
+    <section
+      class="before-after-section"
+      style="background: rgba(15, 23, 42, 0.7); border: 1px solid var(--border); border-radius: 24px; padding: 3rem 2rem; margin: 4rem 0;"
+    >
+      <h2 style="text-align: center; font-size: 2.2rem; margin-bottom: 0.8rem;" set:html={content.beforeAfter.titleHtml} />
+      <p style="text-align: center; color: var(--text-dim); max-width: 750px; margin: 0 auto 3rem;">
+        {content.beforeAfter.subtitle}
+      </p>
+
+      <div
+        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2.5rem; align-items: start;"
+      >
+        <div
+          style="background: rgba(30, 41, 59, 0.6); border: 1px solid rgba(255,255,255,0.1); border-radius: 18px; overflow: hidden; padding: 1.5rem;"
+        >
+          <Image
+            src={fanBeforeAfterImg}
+            alt="Fan cleaning before and after"
+            style="width: 100%; height: auto; border-radius: 12px; margin-bottom: 1.2rem; border: 1px solid rgba(255,255,255,0.1);"
+          />
+          <h3 style="color: var(--accent); margin-bottom: 0.5rem;">
+            {content.beforeAfter.card1.title}
+          </h3>
+          <p style="font-size: 0.95rem; line-height: 1.6; color: var(--text-dim);" set:html={content.beforeAfter.card1.descHtml} />
+        </div>
+
+        <div
+          style="background: rgba(30, 41, 59, 0.6); border: 1px solid rgba(255,255,255,0.1); border-radius: 18px; overflow: hidden; padding: 1.5rem;"
+        >
+          <Image
+            src={thermalPasteBeforeAfterImg}
+            alt="Thermal paste and Liquid metal replacement before and after"
+            style="width: 100%; height: auto; border-radius: 12px; margin-bottom: 1.2rem; border: 1px solid rgba(255,255,255,0.1);"
+          />
+          <h3 style="color: var(--accent); margin-bottom: 0.5rem;">
+            {content.beforeAfter.card2.title}
+          </h3>
+          <p style="font-size: 0.95rem; line-height: 1.6; color: var(--text-dim);" set:html={content.beforeAfter.card2.descHtml} />
+        </div>
+      </div>
+    </section>
+
+    <!-- Pristabell & Tjänster -->
+    <section class="pricing-section" style="margin: 4rem 0;">
+      <h2 style="text-align: center; font-size: 2rem; margin-bottom: 0.5rem;" set:html={content.pricing.titleHtml} />
+      <p style="text-align: center; color: var(--text-dim); margin-bottom: 2.5rem;" set:html={content.pricing.subtitle} />
+
+      <div
+        class="grid"
+        style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;"
+      >
+        {content.pricing.cards.map((card) => (
+          <div
+            class="card"
+            style={card.borderAccent ? 'border: 2px solid var(--accent); position: relative;' : 'border: 1px solid rgba(255,255,255,0.15);'}
+          >
+            {card.popularTag && (
+              <div
+                style="position: absolute; top: -12px; right: 15px; background: var(--accent); color: var(--bg); font-size: 0.75rem; font-weight: 800; padding: 3px 10px; border-radius: 20px;"
+              >
+                {card.popularTag}
+              </div>
+            )}
+            <span
+              style={`font-size: 0.8rem; font-weight: bold; color: ${card.tagColor || 'var(--accent)'}; text-transform: uppercase;`}
+            >
+              {card.tag}
+            </span>
+            <h3>{card.title}</h3>
+            <p style="font-size: 0.92rem; color: var(--text-dim); margin-bottom: 1rem;" set:html={card.descHtml} />
+            <div style="font-size: 1.8rem; font-weight: 800; color: #fff; margin-bottom: 1rem;">
+              {card.price} <small style="font-size: 1rem; font-weight: 400;">{card.unit}</small>
+            </div>
+            <a
+              href="#boka"
+              class="service-tag save-tag"
+              style="display: block; text-align: center; padding: 10px; text-decoration: none; font-weight: 700;"
+            >
+              {card.ctaText}
+            </a>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Lokala förtroendesignaler (Malmö & Lund Fokus) -->
+    <section
+      class="local-trust-section"
+      style="background: linear-gradient(135deg, rgba(30, 41, 59, 0.8), rgba(15, 23, 42, 0.95)); border: 1px solid var(--accent); border-radius: 24px; padding: 3rem 2rem; margin: 4rem 0;"
+    >
+      <div style="text-align: center; max-width: 800px; margin: 0 auto 2.5rem;">
+        <span
+          class="trust-badge"
+          style="background: rgba(56, 189, 248, 0.15); color: var(--accent); font-weight: 700; padding: 6px 14px; border-radius: 20px;"
+        >
+          {content.localTrust.badge}
+        </span>
+        <h2 style="font-size: 2.2rem; margin-top: 1rem; margin-bottom: 0.8rem;">
+          {content.localTrust.title}
+        </h2>
+        <p style="color: var(--text-dim); font-size: 1.05rem; line-height: 1.6;" set:html={content.localTrust.descHtml} />
+      </div>
+
+      <div
+        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; align-items: stretch; margin-bottom: 3rem;"
+      >
+        {content.localTrust.cards.map((c) => (
+          <div
+            style="background: rgba(15, 23, 42, 0.6); padding: 1.8rem; border-radius: 18px; border: 1px solid rgba(255,255,255,0.08);"
+          >
+            <h3 style="color: var(--accent); margin-bottom: 0.4rem; font-size: 1.2rem;">
+              {c.title}
+            </h3>
+            <p style="font-size: 0.95rem; color: var(--text-dim); margin: 0; line-height: 1.6;">
+              {c.desc}
+            </p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Expert FAQ Section -->
+    <section class="expert-faq-section" style="margin: 5rem 0;">
+      <div style="text-align: center; max-width: 800px; margin: 0 auto 3rem;">
+        <span
+          class="trust-badge"
+          style="background: rgba(34, 197, 94, 0.15); color: #22c55e; font-weight: 700; padding: 6px 14px; border-radius: 20px;"
+        >
+          {content.expertFaq.badge}
+        </span>
+        <h2 style="font-size: 2.2rem; margin-top: 1rem; margin-bottom: 0.8rem;">
+          {content.expertFaq.title}
+        </h2>
+        <p style="color: var(--text-dim); font-size: 1rem;">
+          {content.expertFaq.subtitle}
+        </p>
+      </div>
+
+      <div
+        style="max-width: 850px; margin: 0 auto; display: flex; flex-direction: column; gap: 1.5rem;"
+      >
+        {content.expertFaq.items.map((item) => (
+          <div
+            class="faq-item"
+            style="background: rgba(30, 41, 59, 0.5); border: 1px solid var(--border); border-radius: 16px; padding: 1.8rem;"
+          >
+            <h3 style="color: var(--accent); margin-top: 0; font-size: 1.25rem; margin-bottom: 0.6rem;">
+              {item.q}
+            </h3>
+            <p style="line-height: 1.7; color: var(--text); margin: 0;" set:html={item.aHtml} />
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Bokningskort / CTA Anchor -->
+    <section
+      id="boka"
+      class="contact-card"
+      style="margin: 4rem auto; max-width: 800px; text-align: center; background: linear-gradient(145deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.98)); border: 2px solid var(--accent); border-radius: 24px; padding: 3.5rem 2rem; box-shadow: 0 15px 45px rgba(0,0,0,0.5);"
+    >
+      <span
+        class="trust-badge"
+        style="background: #ef4444; color: #fff; font-weight: 800; padding: 6px 16px; border-radius: 20px; font-size: 0.85rem;"
+      >
+        {content.boka.badge}
+      </span>
+      <h2 style="font-size: 2.3rem; margin-top: 1.2rem; margin-bottom: 0.8rem;">
+        {content.boka.title}
+      </h2>
+      <p style="color: var(--text-dim); max-width: 600px; margin: 0 auto 2rem; font-size: 1.05rem;">
+        {content.boka.desc}
+      </p>
+
+      <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+        <a
+          href={l("/#boka")}
+          class="submit-btn"
+          id="final-booking-cta"
+          style="font-size: 1.15rem; background: #ef4444; color: #fff; text-decoration: none; padding: 16px 36px; border-radius: 12px; font-weight: 800; display: inline-block; box-shadow: 0 10px 30px rgba(239, 68, 68, 0.4);"
+        >
+          {content.boka.bookBtn}
+        </a>
+        <a
+          href={`sms:+46790320605?body=${encodeURIComponent(content.boka.smsBody)}`}
+          class="submit-btn"
+          style="font-size: 1.15rem; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2); color: #fff; text-decoration: none; padding: 16px 28px; border-radius: 12px; font-weight: 700; display: inline-block;"
+        >
+          {content.boka.smsBtn}
+        </a>
+      </div>
+
+      <div
+        style="margin-top: 2rem; border-top: 1px solid var(--border); padding-top: 1.5rem; font-size: 0.95rem; color: var(--text-dim);"
+        set:html={content.boka.urgentNoteHtml}
+      />
+    </section>
+
+    <!-- Webbutik Service Beställning Direkt -->
+    <ProductPromo
+      lang={lang}
+      badge={content.promo.badge}
+      title={content.promo.title}
+      subtitle={content.promo.subtitle}
+      slugs={[
+        "service-rengoring-ps5-liquid-metal",
+        "service-rengoring-kylarpastabyte-xbox-series",
+      ]}
+      ctaText={content.promo.ctaText}
+      ctaLink={l("/produkter/")}
+    />
+  </main>
+
+  <Footer lang={lang} />
+</MainLayout>
+
+<style>
+  .overheating-page h1 span {
+    color: #ef4444;
+  }
+  .cta-overheating-btn:hover {
+    transform: translateY(-2px);
+    background: #dc2626 !important;
+  }
+  .warning-card {
+    background: rgba(30, 41, 59, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition:
+      transform 0.2s ease,
+      border-color 0.2s ease;
+  }
+  .warning-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(239, 68, 68, 0.4);
+  }
+</style>

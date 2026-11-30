@@ -1,0 +1,112 @@
+---
+// src/views/tjanster/KonsolrengoringView.astro
+import MainLayout from "../../layouts/MainLayout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import ProductPromo from "../../components/ProductPromo.astro";
+import { getKonsolrengoringContent } from "../../i18n/pages/services/konsolrengoring";
+import { getLocalizedPath, type Locale } from "../../i18n/config";
+
+interface Props {
+  lang?: Locale;
+}
+
+const { lang = "sv" } = Astro.props;
+const content = getKonsolrengoringContent(lang);
+const l = (path: string) => getLocalizedPath(path, lang);
+
+const currentUrl = `https://mkfix.se${l("/tjanster/konsolrengoring/")}`;
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": content.meta.serviceName,
+  "provider": {
+    "@type": "ElectronicsRepairShop",
+    "name": "mkFix",
+    "url": "https://mkfix.se"
+  },
+  "areaServed": "Malmö",
+  "description": content.meta.serviceDesc,
+  "offers": {
+    "@type": "Offer",
+    "price": "499",
+    "priceCurrency": "SEK"
+  }
+};
+
+const leadHtml = content.hero.leadHtml.replace('{overheatingLink}', l('/tjanster/overhettning/'));
+---
+
+<MainLayout
+  lang={lang}
+  title={content.meta.title}
+  description={content.meta.description}
+  keywords={content.meta.keywords}
+  ogTitle={content.meta.ogTitle}
+  ogDescription={content.meta.ogDescription}
+  canonicalUrl={currentUrl}
+  jsonLd={serviceSchema}
+>
+  <Header lang={lang} />
+  <main class="container">
+    <section class="hero">
+      <div class="trust-box">
+        <span class="trust-badge">{content.hero.trustBadge}</span>
+        <span>{content.hero.trustText}</span>
+      </div>
+      <h1 set:html={content.hero.titleHtml} />
+      <p set:html={leadHtml} />
+    </section>
+
+    <section style="background: rgba(56, 189, 248, 0.05); padding: 2rem; border-radius: 15px; margin: 2rem 0;">
+      <h2 style="color: var(--accent); margin-top: 0;">{content.benefits.title}</h2>
+      <ul style="list-style: none; padding: 0;">
+        {content.benefits.items.map((item) => (
+          <li style="margin-bottom: 1rem;" set:html={item} />
+        ))}
+      </ul>
+    </section>
+
+    <section class="hero">
+      <h2>{content.whatIncluded.title}</h2>
+      <p>{content.whatIncluded.text}</p>
+    </section>
+
+    <div class="grid" style="margin: 2rem 0;">
+      {content.cards.map((card) => (
+        <div class="card" style={card.borderAccent ? 'border: 2px solid var(--accent);' : ''}>
+          <div style={`${card.tagStyle} font-size: 0.8rem; font-weight: bold; padding: 0.25rem 0.6rem; border-radius: 6px; display: inline-block; margin-bottom: 0.8rem;`}>
+            {card.tag}
+          </div>
+          <h3>{card.title}</h3>
+          <p set:html={card.descHtml} />
+          <span class="service-price" style="color: var(--accent); font-size: 1.3rem; font-weight: bold; display: block; margin-top: 1rem;">
+            {card.price}
+          </span>
+        </div>
+      ))}
+    </div>
+
+    <div style="text-align: center; margin: 3rem 0;">
+      <a href={l("/#boka")} class="submit-btn" style="text-decoration: none; display: inline-block;">
+        {content.ctaBtn}
+      </a>
+    </div>
+
+    <!-- Produktexponering för beställning av konsolservice online -->
+    <ProductPromo
+      lang={lang}
+      badge={content.promo.badge}
+      title={content.promo.title}
+      subtitle={content.promo.subtitle}
+      slugs={[
+        "service-rengoring-ps5-liquid-metal",
+        "service-rengoring-kylarpastabyte-xbox-series"
+      ]}
+      ctaText={content.promo.ctaText}
+      ctaLink={l("/produkter/")}
+    />
+  </main>
+  <Footer lang={lang} />
+</MainLayout>

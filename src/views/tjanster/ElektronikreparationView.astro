@@ -1,0 +1,71 @@
+---
+// src/views/tjanster/ElektronikreparationView.astro
+import MainLayout from "../../layouts/MainLayout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import { getElektronikContent } from "../../i18n/pages/services/elektronik";
+import { getLocalizedPath, type Locale } from "../../i18n/config";
+
+interface Props {
+  lang?: Locale;
+}
+
+const { lang = "sv" } = Astro.props;
+const content = getElektronikContent(lang);
+const l = (path: string) => getLocalizedPath(path, lang);
+
+const currentUrl = `https://mkfix.se${l("/tjanster/elektronikreparation/")}`;
+---
+
+<MainLayout
+  lang={lang}
+  title={content.meta.title}
+  description={content.meta.description}
+  keywords={content.meta.keywords}
+  ogTitle={content.meta.ogTitle}
+  ogDescription={content.meta.ogDescription}
+  canonicalUrl={currentUrl}
+>
+  <Header lang={lang} />
+  <main class="container">
+    <section class="hero">
+      <div class="trust-box">
+        <span class="trust-badge">{content.hero.trustBadge}</span>
+        <span>{content.hero.trustText}</span>
+      </div>
+      <h1 set:html={content.hero.titleHtml} />
+      <p set:html={content.hero.p1Html} />
+      <p set:html={content.hero.p2Html} />
+    </section>
+
+    <div class="grid">
+      {content.cards.map((c) => (
+        <div class="card">
+          <div style="font-size: 2rem; margin-bottom: 1rem;">{c.icon}</div>
+          <h3>{c.title}</h3>
+          <p>{c.desc}</p>
+        </div>
+      ))}
+    </div>
+
+    <section style="background: rgba(56, 189, 248, 0.05); padding: 2rem; border-radius: 15px; margin: 3rem 0; border: 1px solid rgba(56, 189, 248, 0.1);">
+      <h2 style="color: var(--accent); margin-top: 0;">{content.whyUs.title}</h2>
+      <p set:html={content.whyUs.introHtml} />
+      <ul style="list-style: none; padding: 0;">
+        {content.whyUs.items.map((item) => (
+          <li style="margin-bottom: 1rem;" set:html={item} />
+        ))}
+      </ul>
+    </section>
+
+    <section style="text-align: center; padding: 2rem 0;">
+      <h2>{content.bottom.title}</h2>
+      <p>{content.bottom.desc}</p>
+      <br />
+      <a href={l("/#boka")} class="submit-btn" style="text-decoration: none; display: inline-block;">
+        {content.bottom.ctaBtn}
+      </a>
+    </section>
+  </main>
+  <Footer lang={lang} />
+</MainLayout>

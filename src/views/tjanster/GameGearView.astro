@@ -1,0 +1,99 @@
+---
+// src/views/tjanster/GameGearView.astro
+import MainLayout from "../../layouts/MainLayout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import { Image } from "astro:assets";
+import leak1Img from "../../assets/img/2026/0423/game-gear-läckt-kondensator-1.png";
+import leak2Img from "../../assets/img/2026/0423/game-gear-läckt-kondensator-2.png";
+import { getGameGearContent } from "../../i18n/pages/services/gameGear";
+import { getLocalizedPath, type Locale } from "../../i18n/config";
+
+interface Props {
+  lang?: Locale;
+}
+
+const { lang = "sv" } = Astro.props;
+const content = getGameGearContent(lang);
+const l = (path: string) => getLocalizedPath(path, lang);
+
+const currentUrl = `https://mkfix.se${l("/tjanster/game-gear/")}`;
+---
+
+<MainLayout
+  lang={lang}
+  title={content.meta.title}
+  description={content.meta.description}
+  keywords={content.meta.keywords}
+  ogTitle={content.meta.ogTitle}
+  ogDescription={content.meta.ogDescription}
+  canonicalUrl={currentUrl}
+>
+  <Header lang={lang} />
+  <main class="container">
+    <section class="hero">
+      <h1 set:html={content.hero.titleHtml} />
+      <p set:html={content.hero.p1Html} />
+      <h2>{content.hero.h2}</h2>
+      <p>{content.hero.p2}</p>
+    </section>
+
+    <section style="background: rgba(56, 189, 248, 0.05); padding: 2rem; border-radius: 15px; margin: 0 0 2rem;">
+      <h2 style="color: var(--accent); margin-top: 0;">{content.symptoms.title}</h2>
+      <ul style="list-style: none; padding: 0;">
+        {content.symptoms.items.map((item) => (
+          <li style="margin-bottom: 1rem;" set:html={item} />
+        ))}
+      </ul>
+    </section>
+
+    <section class="hero">
+      <h2>{content.process.title}</h2>
+      <p set:html={content.process.textHtml} />
+    </section>
+
+    <section style="background: rgba(56, 189, 248, 0.05); padding: 2rem; border-radius: 15px; margin: 0 0 2rem;">
+      <h2 style="color: var(--accent); margin-top: 0;">{content.packageSection.title}</h2>
+      <p style="margin-bottom: 4px">{content.packageSection.intro}</p>
+      <ul style="list-style: none; padding: 0;">
+        {content.packageSection.items.map((item) => (
+          <li style="margin-bottom: 1rem;" set:html={item} />
+        ))}
+      </ul>
+    </section>
+
+    <div style="text-align: center; margin: 3rem 0;">
+      <a href={l("/#boka")} class="submit-btn" style="text-decoration: none; display: inline-block;">
+        {content.ctaBtn}
+      </a>
+    </div>
+
+    <div class="grid" style="margin-bottom: 3rem;">
+      <div class="card">
+        <h3>{content.cards.card1.title}</h3>
+        <p>{content.cards.card1.desc}</p>
+        <div
+          style="background: var(--border); aspect-ratio: 1; border-radius: 10px; display: flex; align-items: center; justify-content: center;">
+          <Image
+            style="width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 10px;"
+            src={leak1Img}
+            alt={content.cards.card1.alt}
+          />
+        </div>
+      </div>
+      <div class="card" style="border: 2px solid var(--accent);">
+        <h3>{content.cards.card2.title}</h3>
+        <p>{content.cards.card2.desc}</p>
+        <div
+          style="background: var(--border); aspect-ratio: 1; border-radius: 10px; display: flex; align-items: center; justify-content: center;">
+          <Image
+            style="width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 10px;"
+            src={leak2Img}
+            alt={content.cards.card2.alt}
+          />
+        </div>
+      </div>
+    </div>
+  </main>
+  <Footer lang={lang} />
+</MainLayout>

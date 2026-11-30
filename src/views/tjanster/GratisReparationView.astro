@@ -1,0 +1,172 @@
+---
+// src/views/tjanster/GratisReparationView.astro
+import MainLayout from "../../layouts/MainLayout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import { getGratisReparationContent } from "../../i18n/pages/services/gratisReparation";
+import { getLocalizedPath, type Locale } from "../../i18n/config";
+
+interface Props {
+  lang?: Locale;
+}
+
+const { lang = "sv" } = Astro.props;
+const content = getGratisReparationContent(lang);
+const l = (path: string) => getLocalizedPath(path, lang);
+
+const currentUrl = `https://mkfix.se${l("/tjanster/gratis-reparation/")}`;
+---
+
+<MainLayout
+  lang={lang}
+  title={content.meta.title}
+  description={content.meta.description}
+  keywords={content.meta.keywords}
+  ogTitle={content.meta.ogTitle}
+  ogDescription={content.meta.ogDescription}
+  canonicalUrl={currentUrl}
+>
+  <Header lang={lang} />
+  <main class="container">
+    <section class="hero">
+      <h1 set:html={content.hero.titleHtml} />
+      <p set:html={content.hero.leadHtml} />
+    </section>
+
+    <section
+      style="background: rgba(56, 189, 248, 0.1); padding: 2rem; border-radius: 15px; border: 1px solid var(--accent); margin-bottom: 3rem;"
+    >
+      <h2 style="color: var(--accent); margin-top: 0;">{content.howItWorks.title}</h2>
+      <ul style="list-style: none; padding: 0;">
+        {content.howItWorks.items.map((item) => (
+          <li style="margin-bottom: 1rem;" set:html={item} />
+        ))}
+      </ul>
+    </section>
+
+    <h2>{content.lookingFor.title}</h2>
+    <div class="grid">
+      {content.lookingFor.cards.map((c) => (
+        <div class="card">
+          <h3>{c.title}</h3>
+          <p>{c.desc}</p>
+        </div>
+      ))}
+    </div>
+
+    <section id="gratis-form" style="margin-top: 4rem;">
+      <h2>{content.form.title}</h2>
+      <p>{content.form.subtitle}</p>
+
+      <form
+        id="contact-form"
+        class="contact-form"
+        data-redirect={l("/tack/")}
+        data-sending-text={content.form.sendingText}
+        data-error-text={content.form.errorText}
+      >
+        <div class="form-group">
+          <input
+            type="text"
+            name="fi-sender-firstName"
+            placeholder={content.form.namePlaceholder}
+            required
+          />
+        </div>
+        <div class="form-group">
+          <input
+            type="email"
+            name="fi-sender-email"
+            placeholder={content.form.emailPlaceholder}
+            required
+          />
+        </div>
+        <div class="form-group">
+          <select name="fi-text-kategori" required>
+            <option value="" disabled selected>{content.form.categoryPlaceholder}</option>
+            {content.form.categoryOptions.map((opt) => (
+              <option value={opt.value}>{opt.label}</option>
+            ))}
+          </select>
+        </div>
+        <div class="form-group">
+          <select
+            name="fi-text-oppnad"
+            aria-label={content.form.openedPlaceholder}
+            required
+          >
+            <option value="" disabled selected>{content.form.openedPlaceholder}</option>
+            <option value="Ja">{content.form.openedYes}</option>
+            <option value="Nej">{content.form.openedNo}</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <textarea
+            name="fi-text-message"
+            placeholder={content.form.messagePlaceholder}
+            rows="6"
+            required
+          ></textarea>
+        </div>
+        <div
+          class="form-group"
+          style="display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,0.05); padding: 10px; border-radius: 8px;"
+        >
+          <input
+            type="checkbox"
+            id="stream-ok"
+            name="fi-check-streaming"
+            required
+            style="width: auto;"
+          />
+          <label for="stream-ok" style="font-size: 0.9rem;">
+            {content.form.streamingLabel}
+          </label>
+        </div>
+        <div class="form-group file-upload">
+          <label for="photo">{content.form.photoLabel}</label>
+          <input type="file" id="photo" name="fi-file-photo" accept="image/*" />
+        </div>
+
+        <button type="submit" class="submit-btn">{content.form.submitBtn}</button>
+      </form>
+      <div id="result" style="margin-top: 1rem; color: var(--accent); font-weight: bold;"></div>
+    </section>
+  </main>
+
+  <Footer lang={lang} />
+
+  <script src="https://forminit.com/sdk/v1/forminit.js"></script>
+  <script is:inline>
+    const forminit = new Forminit();
+    const FORM_ID = "7b7ffs280f3";
+    const formElement = document.getElementById("contact-form");
+
+    if (formElement) {
+      formElement.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const result = document.getElementById("result");
+        const sendingText = formElement.getAttribute("data-sending-text") || "Skickar ditt förslag...";
+        const errorPrefix = formElement.getAttribute("data-error-text") || "Något gick fel: ";
+        const redirectUrl = formElement.getAttribute("data-redirect") || "/tack";
+
+        if (result) {
+          result.textContent = sendingText;
+          result.style.color = "var(--accent)";
+        }
+
+        const formData = new FormData(e.target);
+        const { data, error } = await forminit.submit(FORM_ID, formData);
+
+        if (error) {
+          if (result) {
+            result.textContent = errorPrefix + error.message;
+            result.style.color = "red";
+          }
+          return;
+        }
+        window.location.href = redirectUrl;
+      });
+    }
+  </script>
+</MainLayout>

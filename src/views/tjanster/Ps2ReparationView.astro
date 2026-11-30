@@ -1,0 +1,108 @@
+---
+// src/views/tjanster/Ps2ReparationView.astro
+import MainLayout from "../../layouts/MainLayout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import ProductPromo from "../../components/ProductPromo.astro";
+import { getPs2Content } from "../../i18n/pages/services/ps2";
+import { getLocalizedPath, type Locale } from "../../i18n/config";
+
+interface Props {
+  lang?: Locale;
+}
+
+const { lang = "sv" } = Astro.props;
+const content = getPs2Content(lang);
+const l = (path: string) => getLocalizedPath(path, lang);
+
+const currentUrl = `https://mkfix.se${l("/tjanster/ps2-reparation/")}`;
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": content.meta.serviceName,
+  "provider": {
+    "@type": "ElectronicsRepairShop",
+    "name": "mkFix",
+    "url": "https://mkfix.se"
+  },
+  "areaServed": "Malmö",
+  "description": content.meta.serviceDesc,
+  "offers": {
+    "@type": "Offer",
+    "price": "199",
+    "priceCurrency": "SEK"
+  }
+};
+---
+
+<MainLayout
+  lang={lang}
+  title={content.meta.title}
+  description={content.meta.description}
+  keywords={content.meta.keywords}
+  ogTitle={content.meta.ogTitle}
+  ogDescription={content.meta.ogDescription}
+  canonicalUrl={currentUrl}
+  jsonLd={serviceSchema}
+>
+  <Header lang={lang} />
+  <main class="container">
+    <section class="hero">
+      <div class="trust-box">
+        <span class="trust-badge">{content.hero.trustBadge}</span>
+        <span>{content.hero.trustText}</span>
+      </div>
+      <h1 set:html={content.hero.titleHtml} />
+      <p set:html={content.hero.leadHtml} />
+    </section>
+
+    <section style="background: rgba(56, 189, 248, 0.05); padding: 2rem; border-radius: 15px; margin: 2rem 0;">
+      <h2 style="color: var(--accent); margin-top: 0;">{content.benefits.title}</h2>
+      <ul style="list-style: none; padding: 0;">
+        {content.benefits.items.map((item) => (
+          <li style="margin-bottom: 1rem;" set:html={item} />
+        ))}
+      </ul>
+    </section>
+
+    <div class="grid" style="margin: 2rem 0;">
+      {content.cards.map((card) => (
+        <div class="card" style={card.borderAccent ? 'border: 2px solid var(--accent);' : ''}>
+          {card.tag && (
+            <div class="tags-row">
+              <span class={card.tagClass || 'service-tag'}>{card.tag}</span>
+            </div>
+          )}
+          <h3>{card.title}</h3>
+          <p>{card.desc}</p>
+          <span class="service-price" style="color: var(--accent); font-size: 1.3rem; font-weight: bold; display: block; margin-top: 1rem;">
+            {card.price}
+          </span>
+        </div>
+      ))}
+    </div>
+
+    <div style="text-align: center; margin: 3rem 0;">
+      <a href={l("/#boka")} class="submit-btn" style="text-decoration: none; display: inline-block;">
+        {content.ctaBtn}
+      </a>
+    </div>
+
+    <!-- Specifik produktsektion för PS2 -->
+    <ProductPromo
+      lang={lang}
+      badge={content.promo.badge}
+      title={content.promo.title}
+      subtitle={content.promo.subtitle}
+      slugs={[
+        "ps2-dualshock-2-satin-silver-206",
+        "retro-joysticks-ps1-ps2-xbox-original",
+        "thumbcaps-ps1-ps2"
+      ]}
+      ctaText={content.promo.ctaText}
+      ctaLink={l("/produkter/ps2-dualshock-2-satin-silver-206/")}
+    />
+  </main>
+  <Footer lang={lang} />
+</MainLayout>

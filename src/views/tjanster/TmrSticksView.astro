@@ -1,0 +1,111 @@
+---
+// src/views/tjanster/TmrSticksView.astro
+import MainLayout from "../../layouts/MainLayout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import ProductPromo from "../../components/ProductPromo.astro";
+import { getTmrSticksContent } from "../../i18n/pages/services/tmrSticks";
+import { getLocalizedPath, type Locale } from "../../i18n/config";
+
+interface Props {
+  lang?: Locale;
+}
+
+const { lang = "sv" } = Astro.props;
+const content = getTmrSticksContent(lang);
+const l = (path: string) => getLocalizedPath(path, lang);
+
+const currentUrl = `https://mkfix.se${l("/tjanster/tmr-sticks/")}`;
+---
+
+<MainLayout
+  lang={lang}
+  title={content.meta.title}
+  description={content.meta.description}
+  keywords={content.meta.keywords}
+  ogTitle={content.meta.ogTitle}
+  ogDescription={content.meta.ogDescription}
+  canonicalUrl={currentUrl}
+>
+  <Header lang={lang} />
+  <main class="container">
+    <section class="hero">
+      <h1 set:html={content.hero.titleHtml} />
+      <p set:html={content.hero.p1Html} />
+      <h2>{content.hero.h2}</h2>
+      <p>{content.hero.p2}</p>
+    </section>
+
+    <section style="background: rgba(56, 189, 248, 0.05); padding: 2rem; border-radius: 15px; margin: 0 0 2rem;">
+      <h2 style="color: var(--accent); margin-top: 0;">{content.benefits.title}</h2>
+      <ul style="list-style: none; padding: 0;">
+        {content.benefits.items.map((item) => (
+          <li style="margin-bottom: 1rem;" set:html={item} />
+        ))}
+      </ul>
+    </section>
+
+    <section class="hero" style="padding-top: 2rem;">
+      <h2>{content.vsHall.title}</h2>
+      <p set:html={content.vsHall.textHtml} />
+    </section>
+
+    <section style="background: rgba(56, 189, 248, 0.05); padding: 2rem; border-radius: 15px; margin: 0 0 2rem;">
+      <h2 style="color: var(--accent); margin-top: 0;">{content.when.title}</h2>
+      <p style="margin-bottom: 4px">{content.when.intro}</p>
+      <ul style="list-style: none; padding: 0;">
+        {content.when.items.map((item) => (
+          <li style="margin-bottom: 1rem;" set:html={item} />
+        ))}
+      </ul>
+    </section>
+
+    <h2 style="margin-top: 32px; text-align: center;">{content.video.title}</h2>
+    <div
+      style="aspect-ratio: 16/9; margin: 2rem 0; border-radius: 20px; overflow: hidden; border: 1px solid var(--accent);">
+      <iframe
+        width="100%"
+        height="100%"
+        src="https://www.youtube.com/embed/PsdnZ-OYln8?si=ID-RhhDyY1S80n9b"
+        title="YouTube video player"
+        frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen
+      ></iframe>
+    </div>
+
+    <div class="grid" style="margin-bottom: 3rem;">
+      <div class="card">
+        <h3>{content.video.alpsTitle}</h3>
+        <p>{content.video.alpsDesc}</p>
+      </div>
+      <div class="card" style="border: 2px solid var(--accent);">
+        <h3>{content.video.tmrTitle}</h3>
+        <p>{content.video.tmrDesc}</p>
+      </div>
+    </div>
+
+    <div style="text-align: center; margin-bottom: 4rem;">
+      <a href={l("/#boka")} class="submit-btn" style="text-decoration: none; display: inline-block;">
+        {content.ctaBtn}
+      </a>
+    </div>
+
+    <!-- Specifik produktexponering för TMR & Stick Drift -->
+    <ProductPromo
+      lang={lang}
+      badge={content.promo.badge}
+      title={content.promo.title}
+      subtitle={content.promo.subtitle}
+      slugs={[
+        "ps5-dualsense-white-tmr-clicky-mod-174",
+        "xbox-series-controller-carbon-black-tmr-171",
+        "k-silver-ps5-tmr-joysticks"
+      ]}
+      ctaText={content.promo.ctaText}
+      ctaLink={l("/produkter/")}
+    />
+  </main>
+  <Footer lang={lang} />
+</MainLayout>

@@ -1,0 +1,69 @@
+---
+// src/views/tjanster/Ps1Ps2ReparationView.astro
+import MainLayout from "../../layouts/MainLayout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import { getPs1Ps2Content } from "../../i18n/pages/services/ps1ps2";
+import { getLocalizedPath, type Locale } from "../../i18n/config";
+
+interface Props {
+  lang?: Locale;
+}
+
+const { lang = "sv" } = Astro.props;
+const content = getPs1Ps2Content(lang);
+const l = (path: string) => getLocalizedPath(path, lang);
+
+const currentUrl = `https://mkfix.se${l("/tjanster/ps1-ps2-reparation/")}`;
+---
+
+<MainLayout
+  lang={lang}
+  title={content.meta.title}
+  description={content.meta.description}
+  keywords={content.meta.keywords}
+  ogTitle={content.meta.ogTitle}
+  ogDescription={content.meta.ogDescription}
+  canonicalUrl={currentUrl}
+>
+  <Header lang={lang} />
+  <main class="container">
+    <section class="hero">
+      <h1 set:html={content.hero.titleHtml} />
+      <p set:html={content.hero.p1Html} />
+      <h2>{content.hero.h2}</h2>
+      <p>{content.hero.p2}</p>
+    </section>
+
+    <section style="background: rgba(56, 189, 248, 0.05); padding: 2rem; border-radius: 15px; margin: 0 0 2rem;">
+      <h2 style="color: var(--accent); margin-top: 0;">{content.benefits.title}</h2>
+      <ul style="list-style: none; padding: 0;">
+        {content.benefits.items.map((item) => (
+          <li style="margin-bottom: 1rem;" set:html={item} />
+        ))}
+      </ul>
+    </section>
+
+    <section class="hero" style="padding-top: 2rem;">
+      <h2>{content.howOccurs.title}</h2>
+      <p>{content.howOccurs.text}</p>
+    </section>
+
+    <section style="background: rgba(56, 189, 248, 0.05); padding: 2rem; border-radius: 15px; margin: 0 0 2rem;">
+      <h2 style="color: var(--accent); margin-top: 0;">{content.when.title}</h2>
+      <p style="margin-bottom: 4px">{content.when.intro}</p>
+      <ul style="list-style: none; padding: 0;">
+        {content.when.items.map((item) => (
+          <li style="margin-bottom: 1rem;" set:html={item} />
+        ))}
+      </ul>
+    </section>
+
+    <div style="text-align: center; margin: 3rem 0;">
+      <a href={l("/#boka")} class="submit-btn" style="text-decoration: none; display: inline-block;">
+        {content.ctaBtn}
+      </a>
+    </div>
+  </main>
+  <Footer lang={lang} />
+</MainLayout>
