@@ -108,7 +108,10 @@ const faqSchema = {
         </a>
       </div>
 
-      <p style="margin-top: 1rem; font-size: 0.95rem; color: var(--text-dim);" set:html={content.hero.dropoffNoteHtml} />
+      <p
+        style="margin-top: 1rem; font-size: 0.95rem; color: var(--text-dim);"
+        set:html={content.hero.dropoffNoteHtml}
+      />
 
       <!-- Hero Visual Showcase -->
       <div
@@ -132,7 +135,10 @@ const faqSchema = {
 
     <!-- Warning Signs Section -->
     <section class="warning-section" style="margin: 4rem 0;">
-      <h2 style="text-align: center; font-size: 2rem; margin-bottom: 0.5rem;" set:html={content.warning.titleHtml} />
+      <h2
+        style="text-align: center; font-size: 2rem; margin-bottom: 0.5rem;"
+        set:html={content.warning.titleHtml}
+      />
       <p style="text-align: center; color: var(--text-dim); max-width: 700px; margin: 0 auto 2.5rem;">
         {content.warning.subtitle}
       </p>
@@ -143,8 +149,12 @@ const faqSchema = {
       >
         {content.warning.cards.map((c) => (
           <div class="card warning-card">
-            <div style="font-size: 2.2rem; margin-bottom: 0.75rem;">{c.icon}</div>
-            <h3 style={`color: ${c.color || 'var(--accent)'}; margin-bottom: 0.5rem;`}>
+            <div style="font-size: 2.2rem; margin-bottom: 0.75rem;">
+              {c.icon}
+            </div>
+            <h3
+              style={`color: ${c.color || "var(--accent)"}; margin-bottom: 0.5rem;`}
+            >
               {c.title}
             </h3>
             <p>{c.desc}</p>
@@ -158,17 +168,16 @@ const faqSchema = {
       class="before-after-section"
       style="background: rgba(15, 23, 42, 0.7); border: 1px solid var(--border); border-radius: 24px; padding: 3rem 2rem; margin: 4rem 0;"
     >
-      <h2 style="text-align: center; font-size: 2.2rem; margin-bottom: 0.8rem;" set:html={content.beforeAfter.titleHtml} />
+      <h2
+        style="text-align: center; font-size: 2.2rem; margin-bottom: 0.8rem;"
+        set:html={content.beforeAfter.titleHtml}
+      />
       <p style="text-align: center; color: var(--text-dim); max-width: 750px; margin: 0 auto 3rem;">
         {content.beforeAfter.subtitle}
       </p>
 
-      <div
-        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2.5rem; align-items: start;"
-      >
-        <div
-          style="background: rgba(30, 41, 59, 0.6); border: 1px solid rgba(255,255,255,0.1); border-radius: 18px; overflow: hidden; padding: 1.5rem;"
-        >
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2.5rem; align-items: start;">
+        <div style="background: rgba(30, 41, 59, 0.6); border: 1px solid rgba(255,255,255,0.1); border-radius: 18px; overflow: hidden; padding: 1.5rem;">
           <Image
             src={fanBeforeAfterImg}
             alt="Fan cleaning before and after"
@@ -177,12 +186,13 @@ const faqSchema = {
           <h3 style="color: var(--accent); margin-bottom: 0.5rem;">
             {content.beforeAfter.card1.title}
           </h3>
-          <p style="font-size: 0.95rem; line-height: 1.6; color: var(--text-dim);" set:html={content.beforeAfter.card1.descHtml} />
+          <p
+            style="font-size: 0.95rem; line-height: 1.6; color: var(--text-dim);"
+            set:html={content.beforeAfter.card1.descHtml}
+          />
         </div>
 
-        <div
-          style="background: rgba(30, 41, 59, 0.6); border: 1px solid rgba(255,255,255,0.1); border-radius: 18px; overflow: hidden; padding: 1.5rem;"
-        >
+        <div style="background: rgba(30, 41, 59, 0.6); border: 1px solid rgba(255,255,255,0.1); border-radius: 18px; overflow: hidden; padding: 1.5rem;">
           <Image
             src={thermalPasteBeforeAfterImg}
             alt="Thermal paste and Liquid metal replacement before and after"
@@ -191,15 +201,24 @@ const faqSchema = {
           <h3 style="color: var(--accent); margin-bottom: 0.5rem;">
             {content.beforeAfter.card2.title}
           </h3>
-          <p style="font-size: 0.95rem; line-height: 1.6; color: var(--text-dim);" set:html={content.beforeAfter.card2.descHtml} />
+          <p
+            style="font-size: 0.95rem; line-height: 1.6; color: var(--text-dim);"
+            set:html={content.beforeAfter.card2.descHtml}
+          />
         </div>
       </div>
     </section>
 
     <!-- Pristabell & Tjänster -->
     <section class="pricing-section" style="margin: 4rem 0;">
-      <h2 style="text-align: center; font-size: 2rem; margin-bottom: 0.5rem;" set:html={content.pricing.titleHtml} />
-      <p style="text-align: center; color: var(--text-dim); margin-bottom: 2.5rem;" set:html={content.pricing.subtitle} />
+      <h2
+        style="text-align: center; font-size: 2rem; margin-bottom: 0.5rem;"
+        set:html={content.pricing.titleHtml}
+      />
+      <p
+        style="text-align: center; color: var(--text-dim); margin-bottom: 2.5rem;"
+        set:html={content.pricing.subtitle}
+      />
 
       <div
         class="grid"
@@ -208,24 +227,32 @@ const faqSchema = {
         {content.pricing.cards.map((card) => (
           <div
             class="card"
-            style={card.borderAccent ? 'border: 2px solid var(--accent); position: relative;' : 'border: 1px solid rgba(255,255,255,0.15);'}
+            style={
+              card.borderAccent
+                ? "border: 2px solid var(--accent); position: relative;"
+                : "border: 1px solid rgba(255,255,255,0.15);"
+            }
           >
             {card.popularTag && (
-              <div
-                style="position: absolute; top: -12px; right: 15px; background: var(--accent); color: var(--bg); font-size: 0.75rem; font-weight: 800; padding: 3px 10px; border-radius: 20px;"
-              >
+              <div style="position: absolute; top: -12px; right: 15px; background: var(--accent); color: var(--bg); font-size: 0.75rem; font-weight: 800; padding: 3px 10px; border-radius: 20px;">
                 {card.popularTag}
               </div>
             )}
             <span
-              style={`font-size: 0.8rem; font-weight: bold; color: ${card.tagColor || 'var(--accent)'}; text-transform: uppercase;`}
+              style={`font-size: 0.8rem; font-weight: bold; color: ${card.tagColor || "var(--accent)"}; text-transform: uppercase;`}
             >
               {card.tag}
             </span>
             <h3>{card.title}</h3>
-            <p style="font-size: 0.92rem; color: var(--text-dim); margin-bottom: 1rem;" set:html={card.descHtml} />
+            <p
+              style="font-size: 0.92rem; color: var(--text-dim); margin-bottom: 1rem;"
+              set:html={card.descHtml}
+            />
             <div style="font-size: 1.8rem; font-weight: 800; color: #fff; margin-bottom: 1rem;">
-              {card.price} <small style="font-size: 1rem; font-weight: 400;">{card.unit}</small>
+              {card.price}{" "}
+              <small style="font-size: 1rem; font-weight: 400;">
+                {card.unit}
+              </small>
             </div>
             <a
               href="#boka"
@@ -254,16 +281,15 @@ const faqSchema = {
         <h2 style="font-size: 2.2rem; margin-top: 1rem; margin-bottom: 0.8rem;">
           {content.localTrust.title}
         </h2>
-        <p style="color: var(--text-dim); font-size: 1.05rem; line-height: 1.6;" set:html={content.localTrust.descHtml} />
+        <p
+          style="color: var(--text-dim); font-size: 1.05rem; line-height: 1.6;"
+          set:html={content.localTrust.descHtml}
+        />
       </div>
 
-      <div
-        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; align-items: stretch; margin-bottom: 3rem;"
-      >
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; align-items: stretch; margin-bottom: 3rem;">
         {content.localTrust.cards.map((c) => (
-          <div
-            style="background: rgba(15, 23, 42, 0.6); padding: 1.8rem; border-radius: 18px; border: 1px solid rgba(255,255,255,0.08);"
-          >
+          <div style="background: rgba(15, 23, 42, 0.6); padding: 1.8rem; border-radius: 18px; border: 1px solid rgba(255,255,255,0.08);">
             <h3 style="color: var(--accent); margin-bottom: 0.4rem; font-size: 1.2rem;">
               {c.title}
             </h3>
@@ -292,9 +318,7 @@ const faqSchema = {
         </p>
       </div>
 
-      <div
-        style="max-width: 850px; margin: 0 auto; display: flex; flex-direction: column; gap: 1.5rem;"
-      >
+      <div style="max-width: 850px; margin: 0 auto; display: flex; flex-direction: column; gap: 1.5rem;">
         {content.expertFaq.items.map((item) => (
           <div
             class="faq-item"
@@ -303,7 +327,10 @@ const faqSchema = {
             <h3 style="color: var(--accent); margin-top: 0; font-size: 1.25rem; margin-bottom: 0.6rem;">
               {item.q}
             </h3>
-            <p style="line-height: 1.7; color: var(--text); margin: 0;" set:html={item.aHtml} />
+            <p
+              style="line-height: 1.7; color: var(--text); margin: 0;"
+              set:html={item.aHtml}
+            />
           </div>
         ))}
       </div>
