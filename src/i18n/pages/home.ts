@@ -87,6 +87,12 @@ export interface HomePageContent {
     dropoffTextHtml: string;
     workshopLabel: string;
     workshopText: string;
+    expeditedBadge: string;
+    expeditedNote: string;
+    expeditedTitle: string;
+    expeditedPrice: string;
+    expeditedDesc: string;
+    expeditedCheckboxValue: string;
     namePlaceholder: string;
     nameAria: string;
     emailPlaceholder: string;
@@ -110,12 +116,21 @@ export interface HomePageContent {
     directContactLead: string;
     directHoursNote: string;
   };
+  expeditedBanner: {
+    badge: string;
+    title: string;
+    price: string;
+    desc: string;
+    cta: string;
+  };
   discord: {
     title: string;
     desc: string;
   };
   faq: {
     title: string;
+    qTurnaround: string;
+    aTurnaround: string;
     q1: string;
     a1: string;
     q2: string;
@@ -156,6 +171,11 @@ export function getHomeContent(lang: Locale): HomePageContent {
         websiteDescription:
           "Repair, mods, and upgrades for controllers, consoles, and electronics in Malmö and across Sweden via PostNord.",
         faqSchemaItems: [
+          {
+            question: "How fast is turnaround, and can I get priority / expedited service?",
+            answer:
+              "Repairs are typically completed within 24–48 hours. If you're in a rush or need it ready for a specific deadline, select Expedited / Priority Service (+149 SEK) in the booking form to jump to the front of the workbench queue.",
+          },
           {
             question: "How can I be sure the repair was done properly?",
             answer:
@@ -700,6 +720,12 @@ export function getHomeContent(lang: Locale): HomePageContent {
         dropoffTextHtml: "08:00 – 22:00 <small>(by appointment)</small>",
         workshopLabel: "Workshop hours:",
         workshopText: "Usually between 14:00 – 22:00",
+        expeditedBadge: "In a rush?",
+        expeditedNote: "Select Priority (+149 SEK) in the booking form to jump to the front of the queue.",
+        expeditedTitle: "Expedited / Priority Service",
+        expeditedPrice: "+149 SEK",
+        expeditedDesc: "In a hurry or need your device ready by a specific time? Your repair will be prioritized directly on the workbench ahead of the standard queue.",
+        expeditedCheckboxValue: "Yes, priority (+149 SEK)",
         namePlaceholder: "Your name*",
         nameAria: "Your name",
         emailPlaceholder: "Your email*",
@@ -744,12 +770,21 @@ export function getHomeContent(lang: Locale): HomePageContent {
         directHoursNote:
           "Drop-off available 08:00 – 22:00 (every day by appointment). Workshop repairs are normally done 14:00 – 22:00.",
       },
+      expeditedBanner: {
+        badge: "⚡ Add-on Service",
+        title: "Expedited & Priority Service",
+        price: "+149 SEK",
+        desc: "Need your gear fixed urgently for a tournament, tonight's gaming session, or the weekend? Add priority service to jump the queue and have your repair prioritized on the workbench.",
+        cta: "Book with priority",
+      },
       discord: {
         title: "JOIN OUR DISCORD",
         desc: "We talk tech, mods, and crack bad jokes. Also a great way to reach me directly. Everyone's welcome!",
       },
       faq: {
         title: "FAQ & Warranty",
+        qTurnaround: "How fast is turnaround, and can I get priority / expedited service?",
+        aTurnaround: "Repairs are typically completed within 24–48 hours. If you're in a rush or need it ready for a specific deadline, select Expedited / Priority Service (+149 SEK) in the booking form to jump to the front of the workbench queue.",
         q1: "How can I be sure the work was done properly?",
         a1: "I record all of my repairs or livestream them. The customer always gets a link to the repair video if they want to watch it. Documenting the work gives everyone peace of mind!",
         q2: "Why use TMR sticks and what are they?",
@@ -843,6 +878,11 @@ export function getHomeContent(lang: Locale): HomePageContent {
       websiteDescription:
         "Reparation, moddar och uppgradering av kontroller, konsoler och elektronik i Malmö och hela Sverige via PostNord.",
       faqSchemaItems: [
+        {
+          question: "Hur snabbt blir min reparation klar, och kan jag få förtur?",
+          answer:
+            "Normalt är reparationer klara inom 24–48 timmar. Har du bråttom eller behöver enheten klar till en specifik tidpunkt kan du välja till Förtur / Expresshantering (+149 kr) i bokningsformuläret så prioriteras din enhet direkt före den ordinarie kön på arbetsbänken.",
+        },
         {
           question: "Hur kan jag vara säker på att jobbet blivit utfört korrekt?",
           answer:
@@ -1387,6 +1427,12 @@ export function getHomeContent(lang: Locale): HomePageContent {
       dropoffTextHtml: "Kl. 08:00 – 22:00 <small>(efter överenskommelse)</small>",
       workshopLabel: "Verkstadsarbete:",
       workshopText: "Utförs normalt mellan kl. 14:00 – 22:00",
+      expeditedBadge: "Har du bråttom?",
+      expeditedNote: "Välj Förtur (+149 kr) i bokningsformuläret så prioriteras din enhet direkt i kön.",
+      expeditedTitle: "Önskar Förtur / Expresshantering",
+      expeditedPrice: "+149 kr",
+      expeditedDesc: "Har du bråttom eller vill ha enheten klar till en specifik tid? Med förtur prioriteras din reparation direkt på arbetsbänken före den vanliga kön.",
+      expeditedCheckboxValue: "Ja, förtur (+149 kr)",
       namePlaceholder: "Ditt namn*",
       nameAria: "Ditt namn",
       emailPlaceholder: "Din e-post*",
@@ -1431,12 +1477,21 @@ export function getHomeContent(lang: Locale): HomePageContent {
       directHoursNote:
         "Avlämning kan ske kl. 08:00 – 22:00 (alla dagar efter överenskommelse). Verkstadsarbete utförs normalt kl. 14:00 – 22:00.",
     },
+    expeditedBanner: {
+      badge: "⚡ Tilläggstjänst",
+      title: "Förtur & Expresshantering",
+      price: "+149 kr",
+      desc: "Behöver du din handkontroll eller konsol akut inför kvällens gaming, en turnering eller helgen? Välj till förtur så prioriteras din reparation direkt på arbetsbänken framför ordinarie kö.",
+      cta: "Boka med förtur",
+    },
     discord: {
       title: "GÅ MED I DISCORD",
       desc: "Här snackar vi teknik, mods och drar dåliga skämt. Också ett bra ställe att kontakta mig direkt. Högt i tak!",
     },
     faq: {
       title: "Vanliga frågor & Garanti",
+      qTurnaround: "Hur snabbt blir min reparation klar, och kan jag få förtur?",
+      aTurnaround: "Normalt är reparationer klara inom 24–48 timmar. Har du bråttom eller behöver enheten klar till en specifik tidpunkt kan du välja till Förtur / Expresshantering (+149 kr) i formuläret så prioriteras din enhet direkt före den ordinarie kön på arbetsbänken.",
       q1: "Hur kan jag vara säker på att jobbet blivit utfört korrekt?",
       a1: "jag spelar in alla mina reparationer eller så livestreamar jag dem. Kunden får alltid en länk på reparationen om dem vill se den. Att dokumentera vad man gör är bra för allas trygghet!",
       q2: "Varför används TMR sticks och vad är det?",

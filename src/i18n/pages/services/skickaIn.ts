@@ -89,6 +89,10 @@ export interface SkickaInContent {
     openedPlaceholder: string;
     openedYes: string;
     openedNo: string;
+    expeditedTitle: string;
+    expeditedPrice: string;
+    expeditedDesc: string;
+    expeditedCheckboxValue: string;
     messagePlaceholder: string;
     contactPrefPlaceholder: string;
     contactPrefOptions: { value: string; label: string }[];
@@ -323,6 +327,10 @@ const contentSv: SkickaInContent = {
     openedPlaceholder: 'Har du öppnat upp enheten själv eller en annan reparatör?*',
     openedYes: 'Ja',
     openedNo: 'Nej',
+    expeditedTitle: 'Önskar Förtur / Expresshantering',
+    expeditedPrice: '+149 kr',
+    expeditedDesc: 'Har du bråttom eller vill ha enheten lagad och återsänd omgående? Med förtur prioriteras din reparation direkt på arbetsbänken före ordinarie kö.',
+    expeditedCheckboxValue: 'Ja, förtur (+149 kr)',
     messagePlaceholder: 'Beskriv problemet och varifrån du skickar (t.ex. \'PS5 DualSense med stick drift, skickar från Stockholm\')',
     contactPrefPlaceholder: 'Kontakta mig helst genom',
     contactPrefOptions: [
@@ -561,6 +569,10 @@ const contentEn: SkickaInContent = {
     openedPlaceholder: 'Have you or another repairer opened the device?*',
     openedYes: 'Yes',
     openedNo: 'No',
+    expeditedTitle: 'Expedited / Priority Service',
+    expeditedPrice: '+149 SEK',
+    expeditedDesc: 'In a hurry or need your device repaired and returned right away? With priority, your repair is serviced directly on the workbench ahead of the standard queue.',
+    expeditedCheckboxValue: 'Yes, priority (+149 SEK)',
     messagePlaceholder: 'Describe the issue and where you are sending from (e.g. \'PS5 DualSense with stick drift, shipping from Stockholm\')',
     contactPrefPlaceholder: 'Preferred contact method',
     contactPrefOptions: [

@@ -705,7 +705,7 @@ body.menu-open {
     gap: 15px;
 }
 
-.form-group input,
+.form-group input:not([type="checkbox"]):not([type="radio"]),
 .form-group select,
 .form-group textarea {
     width: 100%;
@@ -718,7 +718,7 @@ body.menu-open {
     outline: none;
 }
 
-.form-group input:focus,
+.form-group input:not([type="checkbox"]):not([type="radio"]):focus,
 .form-group select:focus,
 .form-group textarea:focus {
     border-color: var(--accent);
@@ -1446,5 +1446,179 @@ body.menu-open {
     }
     .hours-divider {
         display: none;
+    }
+}
+
+/* Expedited / Priority Service Styles */
+.hours-expedited-note {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    margin-top: 0.6rem;
+    margin-bottom: 1.5rem;
+    font-size: 0.88rem;
+    color: #cbd5e1;
+    flex-wrap: wrap;
+    text-align: center;
+}
+
+.hours-expedited-badge {
+    background: rgba(245, 158, 11, 0.15);
+    border: 1px solid rgba(245, 158, 11, 0.45);
+    color: #fbbf24;
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    font-weight: 700;
+}
+
+.expedited-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.08) 0%, rgba(15, 23, 42, 0.8) 100%);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    border-radius: 16px;
+    padding: 1.35rem 2rem;
+    margin: 2rem auto 2.5rem;
+    max-width: 900px;
+}
+
+.expedited-banner-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    text-align: left;
+}
+
+.expedited-banner-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.expedited-banner-header h3 {
+    margin: 0;
+    font-size: 1.15rem;
+    color: #ffffff;
+}
+
+.expedited-banner-desc {
+    margin: 0;
+    font-size: 0.92rem;
+    color: #94a3b8;
+    line-height: 1.5;
+}
+
+.expedited-banner-cta {
+    background: rgba(245, 158, 11, 0.15);
+    border: 1px solid rgba(245, 158, 11, 0.5);
+    color: #fbbf24;
+    padding: 0.65rem 1.3rem;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+}
+
+.expedited-banner-cta:hover {
+    background: rgba(245, 158, 11, 0.3);
+    color: #ffffff;
+    box-shadow: 0 0 15px rgba(245, 158, 11, 0.3);
+}
+
+/* Expedited Form Option */
+.form-group.expedited-group,
+.expedited-group {
+    margin: 0.5rem 0 0.8rem;
+}
+
+.expedited-label {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    background: rgba(245, 158, 11, 0.07);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    text-align: left;
+    user-select: none;
+}
+
+.expedited-label:hover {
+    border-color: rgba(245, 158, 11, 0.6);
+    background: rgba(245, 158, 11, 0.12);
+}
+
+/* Explicitly reset the checkbox element so .form-group input doesn't blow it up */
+.form-group input.expedited-checkbox,
+.form-group input[type="checkbox"].expedited-checkbox,
+.expedited-checkbox {
+    width: 18px !important;
+    height: 18px !important;
+    min-width: 18px !important;
+    max-width: 18px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 4px;
+    accent-color: #f59e0b;
+    cursor: pointer;
+    flex-shrink: 0;
+    align-self: center;
+}
+
+.expedited-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    flex: 1;
+}
+
+.expedited-title {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    line-height: 1.3;
+}
+
+.expedited-price-badge {
+    background: rgba(245, 158, 11, 0.2);
+    border: 1px solid rgba(245, 158, 11, 0.5);
+    color: #fbbf24;
+    padding: 1px 7px;
+    border-radius: 5px;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.expedited-desc {
+    font-size: 0.8rem;
+    color: #94a3b8;
+    line-height: 1.35;
+}
+
+@media (max-width: 640px) {
+    .expedited-banner {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 1.2rem;
+        gap: 1rem;
+    }
+    .expedited-banner-cta {
+        width: 100%;
+        text-align: center;
     }
 }

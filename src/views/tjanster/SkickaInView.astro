@@ -417,6 +417,25 @@ const faqSchema = {
           <input type="file" id="photo" name="fi-file-photo" accept="image/*" />
         </div>
 
+        <div class="form-group expedited-group">
+          <label class="expedited-label" for="contact-express">
+            <input
+              type="checkbox"
+              name="fi-text-express"
+              id="contact-express"
+              value={content.form.expeditedCheckboxValue}
+              class="expedited-checkbox"
+            />
+            <div class="expedited-content">
+              <span class="expedited-title">
+                ⚡ {content.form.expeditedTitle}
+                <span class="expedited-price-badge">{content.form.expeditedPrice}</span>
+              </span>
+              <span class="expedited-desc">{content.form.expeditedDesc}</span>
+            </div>
+          </label>
+        </div>
+
         <button
           type="submit"
           class="submit-btn"

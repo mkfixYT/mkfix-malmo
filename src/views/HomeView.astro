@@ -132,6 +132,19 @@ const faqSchema = {
       ))}
     </div>
 
+    <!-- ===== Tillägg: Förtur & Expresshantering Banner ===== -->
+    <section class="expedited-banner">
+      <div class="expedited-banner-info">
+        <div class="expedited-banner-header">
+          <span class="hours-expedited-badge">{content.expeditedBanner.badge}</span>
+          <h3>{content.expeditedBanner.title}</h3>
+          <span class="expedited-price-badge">{content.expeditedBanner.price}</span>
+        </div>
+        <p class="expedited-banner-desc">{content.expeditedBanner.desc}</p>
+      </div>
+      <a href="#boka" class="expedited-banner-cta">{content.expeditedBanner.cta} →</a>
+    </section>
+
     <!-- ===== Vi köper dina kontroller Promo Banner ===== -->
     <section class="buyback-promo-banner">
       <div class="buyback-promo-badge">{content.buyback.badge}</div>
@@ -229,6 +242,11 @@ const faqSchema = {
         </div>
       </div>
 
+      <div class="hours-expedited-note">
+        <span class="hours-expedited-badge">⚡ {content.booking.expeditedBadge}</span>
+        <span>{content.booking.expeditedNote}</span>
+      </div>
+
       <form
         id="contact-form"
         class="contact-form"
@@ -303,6 +321,25 @@ const faqSchema = {
         <div class="form-group file-upload">
           <label for="photo">{content.booking.photoLabel}</label>
           <input type="file" id="photo" name="fi-file-photo" accept="image/*" />
+        </div>
+
+        <div class="form-group expedited-group">
+          <label class="expedited-label" for="contact-express">
+            <input
+              type="checkbox"
+              name="fi-text-express"
+              id="contact-express"
+              value={content.booking.expeditedCheckboxValue}
+              class="expedited-checkbox"
+            />
+            <div class="expedited-content">
+              <span class="expedited-title">
+                ⚡ {content.booking.expeditedTitle}
+                <span class="expedited-price-badge">{content.booking.expeditedPrice}</span>
+              </span>
+              <span class="expedited-desc">{content.booking.expeditedDesc}</span>
+            </div>
+          </label>
         </div>
 
         <button type="submit" class="submit-btn">{content.booking.submitBtn}</button>
@@ -448,6 +485,8 @@ const faqSchema = {
     <section class="container" style="margin-bottom: 5rem;">
       <h2 class="section-title">{content.faq.title}</h2>
       <div class="card" style="background: rgba(56, 189, 248, 0.05);">
+        <p><strong>{content.faq.qTurnaround}</strong><br />{content.faq.aTurnaround}</p>
+        <br />
         <p><strong>{content.faq.q1}</strong><br />{content.faq.a1}</p>
         <br />
         <p><strong>{content.faq.q2}</strong><br />{content.faq.a2}</p>
