@@ -441,13 +441,19 @@ nav {
 }
 
 .nav-links {
+    margin-left: 1rem;
     display: flex;
     list-style: none;
     gap: 2rem;
     align-items: center;
 }
 
+#book {
+    white-space: nowrap;
+}
+
 .nav-links a {
+    display: flex;
     text-decoration: none;
     color: var(--text-main);
     font-weight: 500;
@@ -499,6 +505,8 @@ nav {
 /* Visa dropdown vid hovring (Desktop) */
 .dropdown:hover .dropdown-content {
     display: block;
+    max-height: 60vh;
+    overflow-y: auto;
 }
 
 /* --- MOBILANPASSNING (Under 850px) --- */
@@ -511,6 +519,7 @@ nav {
 .drop-arrow {
     display: inline-block;
     margin-left: 4px;
+    margin-top: 4px;
     font-size: 0.75rem;
     transition: transform 0.25s ease;
 }
