@@ -715,74 +715,74 @@ const rawProducts: (Omit<Product, 'images'> & { images: (string | ImageMetadata)
       }
     }
   },
-  {
-    slug: 'xbox-360-wireless-green-HE-229',
-    title: 'Xbox 360 Trådlös Handkontroll – Genomskinlig Grön – Hall Effect (#229)',
-    price: 699,
-    category: 'kontroller',
-    status: 'in_stock',
-    badge: '⚡ Retro med Hall Effect',
-    condition: 'Professionellt renoverad & Hall Effect-uppgraderad, nytt skal',
-    warranty: '6 månaders full funktionsgaranti från mkFix',
-    shortDescription: 'Äkta retrokänsla med modern precision! Klassisk trådlös Xbox 360-kontroll (#229) helrenoverad och uppgraderad med Hall Effect-spakar samt nytt genomskinligt grönt skal. Perfekt cirkuläritet och noll stick drift.',
-    description: [
-      'Ge ditt Xbox 360-spelande nytt liv med en äkta originalkontroll som presterar bättre än när den rullade av fabriksbandet! Denna kontroll (#229) har fått båda sina analogspakar utbytta mot moderna Hall Effect-sensorer samt fått ett nytt, genomskinligt skal.',
-      'Hall Effect-tekniken använder magnetfält istället för kolbanor vilket eliminerar slitage och ger överlägsen precision i klassiker som Halo 3, Gears of War och Forza Motorsport.',
-      'Knappmembran har inspekterats och spakarna är hårdvarukalibrerade till enastående precision i testbänk.'
-    ],
-    features: [
-      'Dubbla Hall Effect magnetiska sensorer installerade',
-      'Genomskinligt, grönt skal',
-      'Inspektion av kretskort',
-      'Perfekt taktil känsla i knappar, triggers och d-pad',
-      'Kompatibel med alla Xbox 360-modeller och PC (via trådlös adapter)',
-      '6 månaders full funktionsgaranti från mkFix'
-    ],
-    specs: [
-      { label: 'Plattform', value: 'Xbox 360, PC (kräver trådlös USB-adapter)' },
-      { label: 'Sensor-teknik', value: 'Hall Effect' },
-      { label: 'Modell', value: 'Microsoft Xbox 360 Wireless (#229)' },
-      { label: 'Färg', value: 'Genomskinlig grön' },
-      { label: 'Skick', value: 'Renoverad originalkontroll / Hall Effect-uppgraderad ' }
-    ],
-    images: [
-      '/img/products/229/PXL_20261104_180437253.jpg',
-      '/img/products/229/PXL_20261104_180456662.jpg',
-      '/img/products/229/PXL_20261104_180440993.jpg',
-      '/img/products/229/PXL_20261104_180445226.jpg',
-      '/img/products/229/PXL_20261104_180450885.jpg',
-    ],
-    i18n: {
-      en: {
-        title: 'Xbox 360 Wireless Controller – Translucent Green – Hall Effect (#229)',
-        badge: '⚡ Retro with Hall Effect',
-        condition: 'Professionally refurbished & Hall Effect upgraded, new translucent shell',
-        warranty: '6 months full warranty from mkFix',
-        shortDescription: 'Authentic retro feel with modern precision! Classic wireless Xbox 360 controller (#229) fully overhauled and upgraded with Hall Effect magnetic sticks plus a brand-new translucent green shell. Zero stick drift.',
-        description: [
-          'Revitalize your Xbox 360 gaming with an authentic original controller that looks and plays better than factory new! This unit (#229) has had both analog sticks replaced with modern Hall Effect sensors and has been fitted with a new translucent green shell.',
-          'Hall Effect sensors read stick positions contactless via magnetic fields instead of physical carbon tracks, eliminating mechanical wear and delivering unmatched precision for classics like Halo 3, Gears of War, and Forza Motorsport.',
-          'Button membranes and PCB traces have been thoroughly inspected and calibrated on our hardware test bench.'
-        ],
-        features: [
-          'Dual Hall Effect magnetic stick sensors installed',
-          'Fresh translucent emerald green shell',
-          'Complete PCB and power circuit inspection',
-          'Crisp tactile feel on all buttons, triggers, and D-pad',
-          'Compatible with all Xbox 360 models and PC (via wireless adapter)',
-          '6 months full warranty from mkFix'
-        ],
-        specs: [
-          { label: 'Platform', value: 'Xbox 360, PC (requires wireless USB adapter)' },
-          { label: 'Sensor Tech', value: 'Hall Effect (Magnetic)' },
-          { label: 'Model', value: 'Microsoft Xbox 360 Wireless (#229)' },
-          { label: 'Color', value: 'Translucent Emerald Green' },
-          { label: 'Condition', value: 'Refurbished original / Hall Effect upgraded' },
-          { label: 'Warranty', value: '6 months from mkFix' }
-        ]
-      }
-    }
-  },
+  // {
+  //   slug: 'xbox-360-wireless-green-HE-229',
+  //   title: 'Xbox 360 Trådlös Handkontroll – Genomskinlig Grön – Hall Effect (#229)',
+  //   price: 699,
+  //   category: 'kontroller',
+  //   status: 'in_stock',
+  //   badge: '⚡ Retro med Hall Effect',
+  //   condition: 'Professionellt renoverad & Hall Effect-uppgraderad, nytt skal',
+  //   warranty: '6 månaders full funktionsgaranti från mkFix',
+  //   shortDescription: 'Äkta retrokänsla med modern precision! Klassisk trådlös Xbox 360-kontroll (#229) helrenoverad och uppgraderad med Hall Effect-spakar samt nytt genomskinligt grönt skal. Perfekt cirkuläritet och noll stick drift.',
+  //   description: [
+  //     'Ge ditt Xbox 360-spelande nytt liv med en äkta originalkontroll som presterar bättre än när den rullade av fabriksbandet! Denna kontroll (#229) har fått båda sina analogspakar utbytta mot moderna Hall Effect-sensorer samt fått ett nytt, genomskinligt skal.',
+  //     'Hall Effect-tekniken använder magnetfält istället för kolbanor vilket eliminerar slitage och ger överlägsen precision i klassiker som Halo 3, Gears of War och Forza Motorsport.',
+  //     'Knappmembran har inspekterats och spakarna är hårdvarukalibrerade till enastående precision i testbänk.'
+  //   ],
+  //   features: [
+  //     'Dubbla Hall Effect magnetiska sensorer installerade',
+  //     'Genomskinligt, grönt skal',
+  //     'Inspektion av kretskort',
+  //     'Perfekt taktil känsla i knappar, triggers och d-pad',
+  //     'Kompatibel med alla Xbox 360-modeller och PC (via trådlös adapter)',
+  //     '6 månaders full funktionsgaranti från mkFix'
+  //   ],
+  //   specs: [
+  //     { label: 'Plattform', value: 'Xbox 360, PC (kräver trådlös USB-adapter)' },
+  //     { label: 'Sensor-teknik', value: 'Hall Effect' },
+  //     { label: 'Modell', value: 'Microsoft Xbox 360 Wireless (#229)' },
+  //     { label: 'Färg', value: 'Genomskinlig grön' },
+  //     { label: 'Skick', value: 'Renoverad originalkontroll / Hall Effect-uppgraderad ' }
+  //   ],
+  //   images: [
+  //     '/img/products/229/PXL_20261104_180437253.jpg',
+  //     '/img/products/229/PXL_20261104_180456662.jpg',
+  //     '/img/products/229/PXL_20261104_180440993.jpg',
+  //     '/img/products/229/PXL_20261104_180445226.jpg',
+  //     '/img/products/229/PXL_20261104_180450885.jpg',
+  //   ],
+  //   i18n: {
+  //     en: {
+  //       title: 'Xbox 360 Wireless Controller – Translucent Green – Hall Effect (#229)',
+  //       badge: '⚡ Retro with Hall Effect',
+  //       condition: 'Professionally refurbished & Hall Effect upgraded, new translucent shell',
+  //       warranty: '6 months full warranty from mkFix',
+  //       shortDescription: 'Authentic retro feel with modern precision! Classic wireless Xbox 360 controller (#229) fully overhauled and upgraded with Hall Effect magnetic sticks plus a brand-new translucent green shell. Zero stick drift.',
+  //       description: [
+  //         'Revitalize your Xbox 360 gaming with an authentic original controller that looks and plays better than factory new! This unit (#229) has had both analog sticks replaced with modern Hall Effect sensors and has been fitted with a new translucent green shell.',
+  //         'Hall Effect sensors read stick positions contactless via magnetic fields instead of physical carbon tracks, eliminating mechanical wear and delivering unmatched precision for classics like Halo 3, Gears of War, and Forza Motorsport.',
+  //         'Button membranes and PCB traces have been thoroughly inspected and calibrated on our hardware test bench.'
+  //       ],
+  //       features: [
+  //         'Dual Hall Effect magnetic stick sensors installed',
+  //         'Fresh translucent emerald green shell',
+  //         'Complete PCB and power circuit inspection',
+  //         'Crisp tactile feel on all buttons, triggers, and D-pad',
+  //         'Compatible with all Xbox 360 models and PC (via wireless adapter)',
+  //         '6 months full warranty from mkFix'
+  //       ],
+  //       specs: [
+  //         { label: 'Platform', value: 'Xbox 360, PC (requires wireless USB adapter)' },
+  //         { label: 'Sensor Tech', value: 'Hall Effect (Magnetic)' },
+  //         { label: 'Model', value: 'Microsoft Xbox 360 Wireless (#229)' },
+  //         { label: 'Color', value: 'Translucent Emerald Green' },
+  //         { label: 'Condition', value: 'Refurbished original / Hall Effect upgraded' },
+  //         { label: 'Warranty', value: '6 months from mkFix' }
+  //       ]
+  //     }
+  //   }
+  // },
 
   /**RESERVDELAR VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV */
   // --- Reservdel 1: K-Silver PS5 TMR Joysticks (2-pack) ---
