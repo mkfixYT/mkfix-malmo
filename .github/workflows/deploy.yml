@@ -22,6 +22,8 @@ jobs:
         env:
           PUBLIC_SHOPIFY_STOREFRONT_TOKEN: ${{ vars.PUBLIC_SHOPIFY_STOREFRONT_TOKEN }}
           PUBLIC_SHOPIFY_STORE_DOMAIN: ${{ vars.PUBLIC_SHOPIFY_STORE_DOMAIN }}
+          PUBLIC_ADMIN_PW_SALT: ${{ vars.PUBLIC_ADMIN_PW_SALT }}
+          PUBLIC_ADMIN_PW_HASH: ${{ vars.PUBLIC_ADMIN_PW_HASH }}
         with:
           node-version: 22 # <-- This forces the Astro action to use Node 22 internally!
 
