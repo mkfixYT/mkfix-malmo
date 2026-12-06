@@ -20,3 +20,18 @@ export function resolveImage(path: string | ImageMetadata): ImageMetadata | stri
   return imageModules[cleanPath]?.default || path;
 }
 
+/**
+ * Returns a map of public-style '/img/...' paths to compiled asset URLs
+ * for all images bundled under src/assets/img/.
+ */
+export function getImageUrlMap(): Record<string, string> {
+  const map: Record<string, string> = {};
+  for (const [assetPath, mod] of Object.entries(imageModules)) {
+    const publicPath = assetPath.replace(/^\/src\/assets/, '');
+    if (mod?.default?.src) {
+      map[publicPath] = mod.default.src;
+    }
+  }
+  return map;
+}
+

@@ -1,8 +1,16 @@
 ---
 // src/views/ProductAdminView.astro
+import { rawProducts } from '../data/products';
+import { getImageUrlMap } from '../utils/images';
+
 const adminPwSalt = (import.meta.env.PUBLIC_ADMIN_PW_SALT ?? '').trim();
 const adminPwHash = (import.meta.env.PUBLIC_ADMIN_PW_HASH ?? '').trim();
 const isAuthConfigured = adminPwSalt.length > 0 && adminPwHash.length > 0;
+
+const existingImages = getImageUrlMap();
+const safeJson = (data: unknown) => JSON.stringify(data).replace(/</g, '\\u003c');
+const initialProductsJson = safeJson(rawProducts);
+const existingImagesJson = safeJson(existingImages);
 ---
 
 <!DOCTYPE html>
@@ -301,11 +309,19 @@ const isAuthConfigured = adminPwSalt.length > 0 && adminPwHash.length > 0;
       </header>
       <main class="admin-body">
         <div class="placeholder-card">
-          Session upplåst. Redo för produktlista, editor, bilduppladdning och GitHub-publicering (Steg 4–6).
+          <p id="inventory-summary" style="margin: 0 0 8px; color: var(--text); font-weight: 600;">
+            Laddar produkt- och bildinventarium...
+          </p>
+          <p style="margin: 0;">
+            Redo för produktlista, editor, bilduppladdning och GitHub-publicering (Steg 5–6).
+          </p>
         </div>
       </main>
     </section>
   </div>
+
+  <script type="application/json" id="admin-initial-products" set:html={initialProductsJson}></script>
+  <script type="application/json" id="admin-existing-images" set:html={existingImagesJson}></script>
 
   <script>
     import {
@@ -327,6 +343,33 @@ const isAuthConfigured = adminPwSalt.length > 0 && adminPwHash.length > 0;
     const pwSalt = root?.dataset.pwSalt ?? '';
     const pwHash = root?.dataset.pwHash ?? '';
     const isConfigured = root?.dataset.authConfigured === '1';
+
+    function parseJsonScript<T>(id: string, fallback: T): T {
+      const el = document.getElementById(id);
+      if (!el?.textContent) return fallback;
+      try {
+        return JSON.parse(el.textContent) as T;
+      } catch {
+        return fallback;
+      }
+    }
+
+    const initialProducts = parseJsonScript<Array<{ slug: string; archived?: boolean }>>(
+      'admin-initial-products',
+      []
+    );
+    const existingImages = parseJsonScript<Record<string, string>>(
+      'admin-existing-images',
+      {}
+    );
+
+    const summaryEl = document.getElementById('inventory-summary');
+    if (summaryEl) {
+      const archivedCount = initialProducts.filter((p) => p.archived).length;
+      const activeCount = initialProducts.length - archivedCount;
+      const imageCount = Object.keys(existingImages).length;
+      summaryEl.textContent = `Inventarium inläst: ${activeCount} aktiva produkter, ${archivedCount} arkiverade, ${imageCount} indexerade bilder.`;
+    }
 
     function showApp() {
       if (gateSection) gateSection.setAttribute('hidden', '');
