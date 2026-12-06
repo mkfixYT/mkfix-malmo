@@ -1,11 +1,10 @@
 [
   {
     "slug": "xbox-360-wireless-black-HE-207",
-    "title": "Xbox 360 Trådlös Handkontroll – Svart – TMR (#207)",
+    "title": "xBbox 360 Trådlös Handkontroll – Svart – TMR (#207)",
     "price": 399,
     "category": "kontroller",
     "status": "in_stock",
-    "badge": "⚡ Retro med Hall Effect",
     "condition": "Professionellt renoverad & Hall Effect-uppgraderad",
     "warranty": "6 månaders full funktionsgaranti från mkFix",
     "shortDescription": "Äkta retrokänsla med modern precision! Klassisk svart trådlös Xbox 360-kontroll (#207) helrenoverad och uppgraderad med Hall Effect-spakar. Perfekt cirkuläritet och noll stick drift.",
@@ -59,6 +58,7 @@
       "/img/products/207/PXL_20261015_164415958.MP.jpg",
       "/img/products/207/Screenshot 2026-10-16 160153.png"
     ],
+    "badge": "⚡ Retro med Hall Effect",
     "i18n": {
       "en": {
         "title": "Xbox 360 Wireless Controller – Black – Hall Effect (#207)",
@@ -121,7 +121,6 @@
     "price": 599,
     "category": "kontroller",
     "status": "in_stock",
-    "badge": "🧲 TMR Elektromagnetisk",
     "condition": "Professionellt renoverad & TMR-uppgraderad",
     "warranty": "6 månaders full funktionsgaranti från mkFix",
     "shortDescription": "Senaste generationens Xbox Series X/S-kontroll (Modell 1914) i Carbon Black med USB-C, hybrid-styrkors och installerade TMR-joysticks. Driftfri för evigt!",
@@ -175,6 +174,7 @@
       "/img/products/171/PXL_20260925_160526633.MP.jpg",
       "/img/products/171/PXL_20260925_154715435.MP.jpg"
     ],
+    "badge": "🧲 TMR Elektromagnetisk",
     "i18n": {
       "en": {
         "title": "Xbox Series X/S Wireless Controller (Model 1914) – Carbon Black – TMR (#171)",
@@ -232,10 +232,8 @@
     "slug": "ps5-dualsense-cosmic-red-tmr-102",
     "title": "Sony PS5 DualSense – Cosmic Red – TMR-Joysticks (#102)",
     "price": 649,
-    "originalPrice": 849,
     "category": "kontroller",
     "status": "in_stock",
-    "badge": "🧲 TMR Elektromagnetisk",
     "condition": "Professionellt renoverad & TMR-uppgraderad",
     "warranty": "6 månaders full funktionsgaranti från mkFix",
     "shortDescription": "Original PlayStation 5 DualSense i slående Cosmic Red (#102) uppgraderad i mkFix-verkstaden med elektromagnetiska TMR-joysticks. Glöm stick drift för gott!",
@@ -288,6 +286,8 @@
       "/img/products/102/PXL_20261112_170832247.jpg",
       "/img/products/102/PXL_20261112_170835450.jpg"
     ],
+    "originalPrice": 849,
+    "badge": "🧲 TMR Elektromagnetisk",
     "archived": true
   },
   {
@@ -296,7 +296,6 @@
     "price": 899,
     "category": "kontroller",
     "status": "in_stock",
-    "badge": "🧲 TMR Elektromagnetisk",
     "condition": "Professionellt renoverad & TMR-uppgraderad",
     "warranty": "6 månaders full funktionsgaranti från mkFix",
     "shortDescription": "Klassisk vit PS5 DualSense (#174) med elektromagnetiska TMR-sensorer och utmärkt kalibrering (9.4% / 9.6%). Glöm stick drift för gott!",
@@ -353,6 +352,7 @@
       "/img/products/174/PXL_20260926_185029564.jpg",
       "/img/products/174/Screenshot 2026-09-26 205945.png"
     ],
+    "badge": "🧲 TMR Elektromagnetisk",
     "i18n": {
       "en": {
         "title": "Sony PS5 DualSense – Original White – TMR Joysticks & ExtremeRate Clicky Button Mod (#174)",
@@ -413,7 +413,6 @@
     "price": 399,
     "category": "kontroller",
     "status": "in_stock",
-    "badge": "⚡ Retro med Hall Effect",
     "condition": "Professionellt renoverad & Hall Effect-uppgraderad",
     "warranty": "6 månaders full funktionsgaranti från mkFix",
     "shortDescription": "Äkta retrokänsla med modern precision! Klassisk svart trådlös Xbox 360-kontroll (#205) helrenoverad och uppgraderad med Hall Effect-spakar. Perfekt cirkuläritet och noll stick drift.",
@@ -469,6 +468,7 @@
       "/img/products/205/PXL_20261012_192015532.MP.jpg",
       "/img/products/205/Screenshot 2026-10-13 100205.png"
     ],
+    "badge": "⚡ Retro med Hall Effect",
     "i18n": {
       "en": {
         "title": "Xbox 360 Wireless Controller – Black – Hall Effect (#205)",
@@ -532,7 +532,6 @@
     "price": 399,
     "category": "kontroller",
     "status": "in_stock",
-    "badge": "⚡ Helrenoverad Klassiker",
     "condition": "Professionellt helrenoverad med nya komponenter",
     "warranty": "6 månaders full funktionsgaranti från mkFix",
     "shortDescription": "Äkta PlayStation 2 DualShock 2 i eftertraktat Satin Silver-utförande (#206). Helrenoverad i Malmö med splitternya analoga joysticks, nya spakhattar, nytt flex-kretskort och fullständig invändig samt utvändig rengöring.",
@@ -584,6 +583,7 @@
       "/img/products/206/PXL_20261014_194827173.MP.jpg",
       "/img/products/206/PXL_20261014_194608228.MP.jpg"
     ],
+    "badge": "⚡ Helrenoverad Klassiker",
     "i18n": {
       "en": {
         "title": "Sony PlayStation 2 DualShock 2 – Satin Silver (#206)",
@@ -644,7 +644,6 @@
     "price": 499,
     "category": "kontroller",
     "status": "in_stock",
-    "badge": "🧲 TMR Elektromagnetisk",
     "condition": "Professionellt renoverad & TMR-uppgraderad",
     "warranty": "6 månaders full funktionsgaranti från mkFix",
     "shortDescription": "Klassisk Sony PlayStation 4 DualShock 4 V2 i Jet Black (#190). Uppgraderad med elektromagnetiska K-Silver TMR-joysticks och hårdvarukalibrerad till fantastiska 5.1% / 5.6% felmarginal. Helt immun mot stick drift!",
@@ -705,6 +704,7 @@
       "/img/products/190/PXL_20261020_164659906.MP.jpg",
       "/img/products/190/Screenshot 2026-10-20 190711.png"
     ],
+    "badge": "🧲 TMR Elektromagnetisk",
     "i18n": {
       "en": {
         "title": "Sony PlayStation 4 DualShock 4 V2 – Jet Black – TMR (#190)",
@@ -774,7 +774,6 @@
     "price": 899,
     "category": "kontroller",
     "status": "in_stock",
-    "badge": "🧲 TMR & USB-C Mod",
     "condition": "Professionellt ombyggd & TMR-uppgraderad",
     "warranty": "6 månaders full funktionsgaranti från mkFix",
     "shortDescription": "Specialbyggd Sony PlayStation 4 DualShock 4 i läcker Wave Blue (#208). Uppgraderad med elektromagnetiska TMR-joysticks (4.6% / 4.0% felmarginal), modern USB-C laddningsport samt ett nytt 2500mAh högkapacitetsbatteri!",
@@ -844,6 +843,7 @@
       "/img/products/208/20261016_180222.jpg",
       "/img/products/208/Screenshot 2026-10-16 194012.png"
     ],
+    "badge": "🧲 TMR & USB-C Mod",
     "i18n": {
       "en": {
         "title": "Sony PlayStation 4 DualShock 4 – Wave Blue – TMR, USB-C & 2500mAh (#208)",
@@ -918,7 +918,6 @@
     "price": 899,
     "category": "kontroller",
     "status": "in_stock",
-    "badge": "🧲 TMR & USB-C Mod",
     "condition": "Professionellt ombyggd & TMR-uppgraderad",
     "warranty": "6 månaders full funktionsgaranti från mkFix",
     "shortDescription": "Specialbyggd Sony PlayStation 4 DualShock 4 i klassisk Jet Black (#125). Uppgraderad med elektromagnetiska TMR-joysticks (12.1% / 10.4% felmarginal), modern USB-C laddningsport samt ett nytt 2500mAh högkapacitetsbatteri!",
@@ -989,6 +988,7 @@
       "/img/products/125/PXL_20261112_185753348.MP.jpg",
       "/img/products/125/PXL_20261112_185809154.MP.jpg"
     ],
+    "badge": "🧲 TMR & USB-C Mod",
     "i18n": {
       "en": {
         "title": "Sony PlayStation 4 DualShock 4 – Jet Black – TMR, USB-C & 2500mAh (#125)",
@@ -1067,7 +1067,6 @@
     "price": 699,
     "category": "kontroller",
     "status": "in_stock",
-    "badge": "⚡ Retro med Hall Effect",
     "condition": "Professionellt renoverad & Hall Effect-uppgraderad, nytt skal",
     "warranty": "6 månaders full funktionsgaranti från mkFix",
     "shortDescription": "Äkta retrokänsla med modern precision! Klassisk trådlös Xbox 360-kontroll (#229) helrenoverad och uppgraderad med Hall Effect-spakar samt nytt genomskinligt grönt skal. Perfekt cirkuläritet och noll stick drift.",
@@ -1103,7 +1102,7 @@
       },
       {
         "label": "Skick",
-        "value": "Renoverad originalkontroll / Hall Effect-uppgraderad "
+        "value": "Renoverad originalkontroll / Hall Effect-uppgraderad"
       }
     ],
     "images": [
@@ -1113,6 +1112,7 @@
       "/img/products/229/PXL_20261104_180445226.jpg",
       "/img/products/229/PXL_20261104_180450885.jpg"
     ],
+    "badge": "⚡ Retro med Hall Effect",
     "i18n": {
       "en": {
         "title": "Xbox 360 Wireless Controller – Translucent Green – Hall Effect (#229)",
@@ -1169,7 +1169,6 @@
     "price": 120,
     "category": "reservdelar",
     "status": "in_stock",
-    "badge": "🧲 TMR Elektromagnetisk",
     "condition": "Fabriksnya komponenter (OEM-kvalitet)",
     "warranty": "Funktionsgaranti från mkFix",
     "shortDescription": "Ett par (2 st) original K-Silver TMR elektromagnetiska analoga joysticks för PS5 DualSense. Den bästa och mest permanenta lösningen mot stick drift.",
@@ -1211,6 +1210,7 @@
     "images": [
       "/img/products/parts/K-silver Playstation 5 TMR joysticks/PXL_20261012_161021252.MP.jpg"
     ],
+    "badge": "🧲 TMR Elektromagnetisk",
     "i18n": {
       "en": {
         "title": "K-Silver TMR Joysticks for PlayStation 5 DualSense (2-pack)",
@@ -1262,7 +1262,6 @@
     "price": 120,
     "category": "reservdelar",
     "status": "in_stock",
-    "badge": "🧲 TMR Elektromagnetisk",
     "condition": "Fabriksnya komponenter (OEM-kvalitet)",
     "warranty": "Funktionsgaranti från mkFix",
     "shortDescription": "Ett par (2 st) K-Silver TMR elektromagnetiska joysticks för Sony DualShock 4 (PS4). Byt ut slitna analoga spakar och slipp drift för all framtid.",
@@ -1303,6 +1302,7 @@
     "images": [
       "/img/products/parts/K-silver Playstation 4 TMR joysticks/PXL_20261012_161044263.MP.jpg"
     ],
+    "badge": "🧲 TMR Elektromagnetisk",
     "i18n": {
       "en": {
         "title": "K-Silver TMR Joysticks for PlayStation 4 DualShock 4 (2-pack)",
@@ -1353,7 +1353,6 @@
     "price": 120,
     "category": "reservdelar",
     "status": "in_stock",
-    "badge": "🧲 TMR Elektromagnetisk",
     "condition": "Fabriksnya komponenter (OEM-kvalitet)",
     "warranty": "Funktionsgaranti från mkFix",
     "shortDescription": "Ett par (2 st) K-Silver TMR elektromagnetiska analoga joysticks för Xbox Series X/S och Xbox One kontroller. Gör din handkontroll helt fri från spakdrift.",
@@ -1394,6 +1393,7 @@
     "images": [
       "/img/products/parts/K-silver Xbox One or series TMR joystick/PXL_20261012_161108685.MP.jpg"
     ],
+    "badge": "🧲 TMR Elektromagnetisk",
     "i18n": {
       "en": {
         "title": "K-Silver TMR Joysticks for Xbox Series X/S & Xbox One (2-pack)",
@@ -1444,7 +1444,6 @@
     "price": 80,
     "category": "reservdelar",
     "status": "in_stock",
-    "badge": "🧲 TMR Elektromagnetisk",
     "condition": "Fabriksny komponent",
     "warranty": "Funktionsgaranti från mkFix",
     "shortDescription": "Elektromagnetisk K-Silver TMR joystick-modul för Nintendo Switch Joy-Con och Switch Lite. Helt lödfri installation – den ultimata kuren mot Joy-Con drift!",
@@ -1486,6 +1485,7 @@
       "/img/products/parts/Nintendo switch k-silver TMR joycons/PXL_20261012_161639434.MP.jpg",
       "/img/products/parts/Nintendo switch k-silver TMR joycons/PXL_20261012_161645605.MP.jpg"
     ],
+    "badge": "🧲 TMR Elektromagnetisk",
     "i18n": {
       "en": {
         "title": "K-Silver TMR Joystick Module for Nintendo Switch Joy-Con & Lite",
@@ -1536,7 +1536,6 @@
     "price": 99,
     "category": "reservdelar",
     "status": "in_stock",
-    "badge": "⚡ Retro Reservdel",
     "condition": "Fabriksnya komponenter",
     "warranty": "Funktionsgaranti från mkFix",
     "shortDescription": "Ett par (2 st) högkvalitativa analoga potentiometerspakar för klassiska retrokontroller: Sony PS1 DualShock, PS2 DualShock 2 och Microsoft Xbox Original.",
@@ -1572,7 +1571,8 @@
     ],
     "images": [
       "/img/products/parts/Playstation 1 playstation 2 and xbox original joysticks/PXL_20261012_161545078.MP.jpg"
-    ]
+    ],
+    "badge": "⚡ Retro Reservdel"
   },
   {
     "slug": "thumbcaps-ps1-ps2",
@@ -1580,7 +1580,6 @@
     "price": 39,
     "category": "reservdelar",
     "status": "in_stock",
-    "badge": "🕹️ Spakhattar Retro",
     "condition": "Fabriksnya komponenter",
     "warranty": "Passformsgaranti från mkFix",
     "shortDescription": "Ett par (2 st) klassiska mörkgrå spakhattar för Sony PlayStation 1, PS2 och PS3 DualShock-kontroller. Klassisk konvex rundad kupol med knottrigt grepp.",
@@ -1622,7 +1621,8 @@
     ],
     "images": [
       "/img/products/parts/Playstation 1 playstation 2 thumbcaps/PXL_20261012_161605160.MP.jpg"
-    ]
+    ],
+    "badge": "🕹️ Spakhattar Retro"
   },
   {
     "slug": "thumbcaps-ps4-dualshock-4",
@@ -1630,7 +1630,6 @@
     "price": 39,
     "category": "reservdelar",
     "status": "in_stock",
-    "badge": "🕹️ Spakhattar PS4",
     "condition": "Fabriksnya komponenter",
     "warranty": "Passformsgaranti från mkFix",
     "shortDescription": "Ett par (2 st) svarta spakhattar för Sony PlayStation 4 DualShock 4. Skålad mitt med mönstrad greppkant i slitstark gummiblandning.",
@@ -1671,7 +1670,8 @@
     ],
     "images": [
       "/img/products/parts/Playstation 4 thumbcaps/PXL_20261012_161357051.MP.jpg"
-    ]
+    ],
+    "badge": "🕹️ Spakhattar PS4"
   },
   {
     "slug": "thumbcaps-ps5-dualsense",
@@ -1679,7 +1679,6 @@
     "price": 39,
     "category": "reservdelar",
     "status": "in_stock",
-    "badge": "🕹️ Spakhattar PS5",
     "condition": "Fabriksnya komponenter",
     "warranty": "Passformsgaranti från mkFix",
     "shortDescription": "Ett par (2 st) originaldesignade spakhattar för Sony PlayStation 5 DualSense. Perfekt passform, mikrotexturerat grepp och OEM-kvalitet.",
@@ -1720,7 +1719,8 @@
     ],
     "images": [
       "/img/products/parts/Playstation 5 thumbcaps/PXL_20261012_161200488.MP.jpg"
-    ]
+    ],
+    "badge": "🕹️ Spakhattar PS5"
   },
   {
     "slug": "xbox-360-hall-effect-joysticks",
@@ -1728,7 +1728,6 @@
     "price": 99,
     "category": "reservdelar",
     "status": "in_stock",
-    "badge": "🧲 Hall Effect Retro",
     "condition": "Fabriksnya komponenter",
     "warranty": "Funktionsgaranti från mkFix",
     "shortDescription": "Ett par (2 st) moderna Hall Effect magnetiska analoga joysticks för Microsoft Xbox 360 kontroller. Förvandla din favoritkontroll till en driftfri precisionsmaskin.",
@@ -1764,7 +1763,8 @@
     ],
     "images": [
       "/img/products/parts/Xbox 360 hall effect joysticks/PXL_20261012_161137438.MP.jpg"
-    ]
+    ],
+    "badge": "🧲 Hall Effect Retro"
   },
   {
     "slug": "thumbcaps-xbox-360-black",
@@ -1772,7 +1772,6 @@
     "price": 39,
     "category": "reservdelar",
     "status": "in_stock",
-    "badge": "🕹️ Spakhattar Xbox",
     "condition": "Fabriksnya komponenter",
     "warranty": "Passformsgaranti från mkFix",
     "shortDescription": "Ett par (2 st) svarta spakhattar för Xbox 360 med de klassiska fyra grepprickarna. Perfekt för att fräscha upp slitna eller klibbiga spakar.",
@@ -1813,7 +1812,8 @@
     ],
     "images": [
       "/img/products/parts/Xbox 360 thumbcaps black/PXL_20261012_161520716.MP.jpg"
-    ]
+    ],
+    "badge": "🕹️ Spakhattar Xbox"
   },
   {
     "slug": "thumbcaps-xbox-360-gray",
@@ -1821,7 +1821,6 @@
     "price": 39,
     "category": "reservdelar",
     "status": "in_stock",
-    "badge": "🕹️ Spakhattar Xbox",
     "condition": "Fabriksnya komponenter",
     "warranty": "Passformsgaranti från mkFix",
     "shortDescription": "Ett par (2 st) originalgrå spakhattar för vita Xbox 360-handkontroller. Autentisk retrolook med de fyra karakteristiska grepprickarna.",
@@ -1862,7 +1861,8 @@
     ],
     "images": [
       "/img/products/parts/xbox 360 thumbcaps gray/PXL_20261012_161620315.MP.jpg"
-    ]
+    ],
+    "badge": "🕹️ Spakhattar Xbox"
   },
   {
     "slug": "thumbcaps-xbox-series-xbox-one",
@@ -1870,7 +1870,6 @@
     "price": 39,
     "category": "reservdelar",
     "status": "in_stock",
-    "badge": "🕹️ Spakhattar Xbox",
     "condition": "Fabriksnya komponenter",
     "warranty": "Passformsgaranti från mkFix",
     "shortDescription": "Ett par (2 st) svarta spakhattar med mönstrad ytterkant för Xbox Series X/S och Xbox One kontroller. Maximalt grepp och ergonomisk precision.",
@@ -1911,7 +1910,8 @@
     ],
     "images": [
       "/img/products/parts/Xbox series or xbox one thumbcaps/PXL_20261012_161448704.MP.jpg"
-    ]
+    ],
+    "badge": "🕹️ Spakhattar Xbox"
   },
   {
     "slug": "thumbcap-byte-playstation",
@@ -1919,7 +1919,6 @@
     "price": 99,
     "category": "reservdelar",
     "status": "in_stock",
-    "badge": "🛠️ Byte & Montering",
     "condition": "Fabriksnya delar + Professionell montering",
     "warranty": "Passforms- & funktionsgaranti från mkFix",
     "shortDescription": "Slitna, spruckna eller klibbiga spakhattar på din PlayStation-kontroll? Vi byter båda spakhattarna till fabriksnya OEM-thumbcaps i vår Malmö-verkstad eller via PostNord.",
@@ -1962,7 +1961,8 @@
       "/img/products/parts/Playstation 5 thumbcaps/PXL_20261012_161200488.MP.jpg",
       "/img/products/parts/Playstation 4 thumbcaps/PXL_20261012_161357051.MP.jpg",
       "/img/products/parts/Playstation 1 playstation 2 thumbcaps/PXL_20261012_161605160.MP.jpg"
-    ]
+    ],
+    "badge": "🛠️ Byte & Montering"
   },
   {
     "slug": "thumbcap-byte-xbox",
@@ -1970,7 +1970,6 @@
     "price": 99,
     "category": "reservdelar",
     "status": "in_stock",
-    "badge": "🛠️ Byte & Montering",
     "condition": "Fabriksnya delar + Professionell montering",
     "warranty": "Passforms- & funktionsgaranti från mkFix",
     "shortDescription": "Har gummit eller grepprickarna på din Xbox-kontroll slitits ut? Vi byter ut båda spakhattarna mot fabriksnya thumbcaps för Xbox 360, One eller Series för 99 kr.",
@@ -2013,7 +2012,8 @@
       "/img/products/parts/Xbox series or xbox one thumbcaps/PXL_20261012_161448704.MP.jpg",
       "/img/products/parts/Xbox 360 thumbcaps black/PXL_20261012_161520716.MP.jpg",
       "/img/products/parts/xbox 360 thumbcaps gray/PXL_20261012_161620315.MP.jpg"
-    ]
+    ],
+    "badge": "🛠️ Byte & Montering"
   },
   {
     "slug": "service-rengoring-ps5-liquid-metal",
@@ -2021,7 +2021,6 @@
     "price": 649,
     "category": "reservdelar",
     "status": "in_stock",
-    "badge": "⚡ Liquid Metal & Service",
     "condition": "Professionell djuprengöring & Liquid Metal",
     "warranty": "6 månaders funktionsgaranti från mkFix",
     "shortDescription": "Låter din PS5 mycket eller varnar för värme? Fullständig invändig djuprengöring av dammfällor och fläkt samt översyn och applicering av Liquid Metal (flytande metall) istället för kylpasta.",
@@ -2066,7 +2065,8 @@
     ],
     "images": [
       "/img/products/parts/Playstation 5 thumbcaps/PXL_20261012_161200488.MP.jpg"
-    ]
+    ],
+    "badge": "⚡ Liquid Metal & Service"
   },
   {
     "slug": "service-rengoring-kylarpastabyte-xbox-series",
@@ -2074,7 +2074,6 @@
     "price": 649,
     "category": "reservdelar",
     "status": "in_stock",
-    "badge": "⚡ Tyst & Sval Konsol",
     "condition": "Professionell djuprengöring & kylarpastabyte",
     "warranty": "6 månaders funktionsgaranti från mkFix",
     "shortDescription": "Få en tyst och sval Xbox Series X eller Series S! Vi demonterar konsolen, blåser rent kylflänsen och fläkten samt applicerar färsk premium kylpasta.",
@@ -2119,7 +2118,8 @@
     ],
     "images": [
       "/img/products/parts/Xbox series or xbox one thumbcaps/PXL_20261012_161448704.MP.jpg"
-    ]
+    ],
+    "badge": "⚡ Tyst & Sval Konsol"
   },
   {
     "slug": "service-rengoring-kylarpastabyte-ps4-xbox-one",
@@ -2127,7 +2127,6 @@
     "price": 649,
     "category": "reservdelar",
     "status": "in_stock",
-    "badge": "⚡ Jetplan-Fix",
     "condition": "Professionell djuprengöring & kylarpastabyte",
     "warranty": "6 månaders funktionsgaranti från mkFix",
     "shortDescription": "Låter din PS4 eller Xbox One som ett jetplan? Fullständig invändig djuprengöring av fläkt och kylfläns samt applicering av ny premium-kylpasta för 649 kr.",
@@ -2173,7 +2172,8 @@
     "images": [
       "/img/products/parts/Playstation 4 thumbcaps/PXL_20261012_161357051.MP.jpg",
       "/img/products/parts/Xbox series or xbox one thumbcaps/PXL_20261012_161448704.MP.jpg"
-    ]
+    ],
+    "badge": "⚡ Jetplan-Fix"
   },
   {
     "slug": "service-rengoring-kylarpastabyte-xbox-360",
@@ -2181,7 +2181,6 @@
     "price": 499,
     "category": "reservdelar",
     "status": "in_stock",
-    "badge": "⚡ Förläng Livslängden",
     "condition": "Professionell djuprengöring & kylarpastabyte",
     "warranty": "6 månaders funktionsgaranti från mkFix",
     "shortDescription": "Service och rengöring samt kylarpastabyte på din Xbox 360 för endast 499 kr. Skydda din klassiska konsol mot överhettning och hårdvarufel.",
@@ -2227,7 +2226,8 @@
     "images": [
       "/img/products/parts/Xbox 360 hall effect joysticks/PXL_20261012_161137438.MP.jpg",
       "/img/products/parts/Xbox 360 thumbcaps black/PXL_20261012_161520716.MP.jpg"
-    ]
+    ],
+    "badge": "⚡ Förläng Livslängden"
   },
   {
     "slug": "cartridge-sparbatterier-cr2025-cr1616",
@@ -2235,7 +2235,6 @@
     "price": 99,
     "category": "reservdelar",
     "status": "in_stock",
-    "badge": "💾 Rädda din sparfil",
     "condition": "Nya färska celler (3V)",
     "warranty": "Håller i 15-20 år",
     "shortDescription": "Fabriksnya CR2025 och CR1616 litiumbatterier med punktsvetsade stift för Game Boy, GBA och SNES kassetter.",
@@ -2267,6 +2266,7 @@
       "/img/2026/0526/20260521_122446.jpg",
       "/img/2026/0526/20260521_122549.jpg"
     ],
+    "badge": "💾 Rädda din sparfil",
     "archived": true
   }
 ]
