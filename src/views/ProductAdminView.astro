@@ -26,19 +26,21 @@ const existingImagesJson = safeJson(existingImages);
       --bg: #0b0f17;
       --surface: #131a26;
       --surface-2: #1a2333;
-      --border: #283449;
+      --surface-3: #222d42;
+      --border: #2a3750;
       --text: #e6edf7;
       --muted: #93a4bd;
       --accent: #38bdf8;
       --accent-hover: #0ea5e9;
       --danger: #f87171;
+      --danger-bg: rgba(248, 113, 113, 0.14);
       --warning: #fbbf24;
+      --warning-bg: rgba(251, 191, 36, 0.14);
       --success: #34d399;
+      --success-bg: rgba(52, 211, 153, 0.14);
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -46,14 +48,26 @@ const existingImagesJson = safeJson(existingImages);
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: radial-gradient(circle at top, #131d2f 0%, var(--bg) 60%);
       color: var(--text);
+      line-height: 1.45;
     }
 
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    /* Password Gate */
     .gate-wrapper {
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 24px;
+    }
+    .gate-wrapper[hidden],
+    .admin-app[hidden],
+    .modal-backdrop[hidden],
+    .tab-panel[hidden] {
+      display: none !important;
     }
 
     .gate-card {
@@ -65,7 +79,6 @@ const existingImagesJson = safeJson(existingImages);
       padding: 28px;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
     }
-
     .gate-badge {
       display: inline-block;
       font-size: 12px;
@@ -79,40 +92,23 @@ const existingImagesJson = safeJson(existingImages);
       padding: 4px 10px;
       margin-bottom: 12px;
     }
-
-    .gate-card h1 {
-      margin: 0 0 8px;
-      font-size: 22px;
-      line-height: 1.3;
-    }
-
-    .gate-subtitle {
-      margin: 0 0 20px;
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.5;
-    }
-
+    .gate-card h1 { margin: 0 0 8px; font-size: 22px; }
+    .gate-subtitle { margin: 0 0 20px; color: var(--muted); font-size: 14px; }
     .setup-warning {
-      background: rgba(251, 191, 36, 0.1);
+      background: var(--warning-bg);
       border: 1px solid rgba(251, 191, 36, 0.35);
       color: #fde68a;
       border-radius: 10px;
       padding: 14px;
       font-size: 13px;
-      line-height: 1.5;
       margin-bottom: 16px;
     }
-
     .setup-warning code {
-      display: inline-block;
       background: rgba(0, 0, 0, 0.35);
       padding: 2px 6px;
       border-radius: 4px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 12px;
     }
-
     .field-label {
       display: block;
       font-size: 13px;
@@ -120,30 +116,21 @@ const existingImagesJson = safeJson(existingImages);
       margin-bottom: 6px;
       color: var(--text);
     }
-
+    .field-hint {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
     .password-row {
       position: relative;
       display: flex;
       align-items: center;
       margin-bottom: 14px;
     }
-
     .password-row input {
       width: 100%;
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 11px 72px 11px 12px;
-      font-size: 15px;
-      outline: none;
-      transition: border-color 0.15s;
+      padding-right: 72px;
     }
-
-    .password-row input:focus {
-      border-color: var(--accent);
-    }
-
     .toggle-pw-btn {
       position: absolute;
       right: 8px;
@@ -156,34 +143,7 @@ const existingImagesJson = safeJson(existingImages);
       padding: 6px 8px;
       border-radius: 6px;
     }
-
-    .toggle-pw-btn:hover {
-      color: var(--text);
-      background: rgba(255, 255, 255, 0.06);
-    }
-
-    .primary-btn {
-      width: 100%;
-      background: var(--accent);
-      color: #06101b;
-      border: none;
-      border-radius: 8px;
-      padding: 11px 16px;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.15s, opacity 0.15s;
-    }
-
-    .primary-btn:hover:not(:disabled) {
-      background: var(--accent-hover);
-    }
-
-    .primary-btn:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
-
+    .toggle-pw-btn:hover { color: var(--text); background: rgba(255, 255, 255, 0.06); }
     .gate-error {
       margin: 12px 0 0;
       color: var(--danger);
@@ -192,53 +152,572 @@ const existingImagesJson = safeJson(existingImages);
       min-height: 18px;
     }
 
-    .admin-app[hidden],
-    .gate-wrapper[hidden] {
-      display: none;
-    }
-
-    .admin-topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 16px 24px;
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .admin-topbar h1 {
-      margin: 0;
-      font-size: 18px;
-    }
-
-    .secondary-btn {
+    /* Inputs & Buttons */
+    input[type="text"],
+    input[type="number"],
+    input[type="password"],
+    input[type="search"],
+    select,
+    textarea {
+      width: 100%;
       background: var(--surface-2);
       color: var(--text);
       border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+    }
+    textarea { resize: vertical; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
       border-radius: 8px;
       padding: 8px 14px;
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      transition: background 0.15s, border-color 0.15s, opacity 0.15s;
+      white-space: nowrap;
+    }
+    .btn:hover:not(:disabled) { border-color: var(--accent); background: var(--surface-3); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--accent);
+      color: #06101b;
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
+    .btn-success {
+      background: var(--success);
+      color: #052e1b;
+      border-color: var(--success);
+      font-weight: 700;
+    }
+    .btn-success:hover:not(:disabled) { opacity: 0.9; }
+    .btn-danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: rgba(248, 113, 113, 0.35);
+    }
+    .btn-danger:hover:not(:disabled) { background: rgba(248, 113, 113, 0.25); border-color: var(--danger); }
+    .btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 6px; }
+    .btn-block { width: 100%; padding: 11px 16px; font-size: 15px; }
+
+    /* Topbar & Shell */
+    .admin-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 24px;
+      background: rgba(19, 26, 38, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .topbar-left h1 { margin: 0; font-size: 18px; }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
-    .secondary-btn:hover {
-      border-color: var(--accent);
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
     }
+    .pill-success { color: var(--success); background: var(--success-bg); border-color: rgba(52, 211, 153, 0.3); }
+    .pill-warning { color: var(--warning); background: var(--warning-bg); border-color: rgba(251, 191, 36, 0.35); }
+    .pill-danger { color: var(--danger); background: var(--danger-bg); border-color: rgba(248, 113, 113, 0.35); }
+    .pill-accent { color: var(--accent); background: rgba(56, 189, 248, 0.12); border-color: rgba(56, 189, 248, 0.3); }
 
     .admin-body {
-      max-width: 1200px;
+      max-width: 1360px;
       margin: 0 auto;
-      padding: 24px;
+      padding: 20px 24px 60px;
     }
 
-    .placeholder-card {
+    /* Filter Bar */
+    .toolbar-filters {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 20px;
+      padding: 14px;
+    }
+    .stats-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      font-size: 13px;
       color: var(--muted);
+    }
+
+    /* Product List */
+    .product-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .product-row {
+      display: grid;
+      grid-template-columns: 76px minmax(220px, 1fr) 170px 150px 120px auto;
+      align-items: center;
+      gap: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      transition: border-color 0.15s;
+    }
+    .product-row:hover { border-color: #3c4f73; }
+    .product-row.is-archived { opacity: 0.65; }
+    .row-thumb {
+      width: 76px;
+      height: 60px;
+      object-fit: cover;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .row-main { min-width: 0; }
+    .row-title {
+      font-weight: 700;
+      font-size: 15px;
+      margin-bottom: 4px;
+      word-break: break-word;
+    }
+    .row-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .row-slug {
+      color: var(--accent);
+      text-decoration: none;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+    }
+    .row-slug:hover { text-decoration: underline; }
+    .row-price {
+      text-align: right;
+      font-weight: 700;
+      font-size: 15px;
+      white-space: nowrap;
+    }
+    .row-price small {
+      display: block;
+      font-weight: 400;
+      font-size: 12px;
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+    .row-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .empty-state {
+      text-align: center;
+      padding: 48px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      color: var(--muted);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(5, 8, 14, 0.78);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .modal-dialog {
+      width: 100%;
+      max-width: 1180px;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.6);
+    }
+    .modal-dialog.modal-sm { max-width: 520px; }
+    .modal-dialog.modal-md { max-width: 860px; }
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+    .modal-header h2 { margin: 0; font-size: 18px; }
+    .modal-body {
+      padding: 20px;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .modal-footer {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+
+    /* Editor Layout */
+    .editor-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 310px;
+      gap: 20px;
+      align-items: start;
+    }
+    .tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+    .tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn:hover { color: var(--text); background: var(--surface-2); }
+    .tab-btn.active {
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      border-color: rgba(56, 189, 248, 0.3);
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .form-group { margin-bottom: 14px; }
+    .inline-input-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .preset-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .chip-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .chip-btn:hover { color: var(--text); border-color: var(--accent); }
+
+    .validation-box {
+      background: var(--danger-bg);
+      border: 1px solid rgba(248, 113, 113, 0.4);
+      color: #fecaca;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      font-size: 13px;
+    }
+    .validation-box ul { margin: 6px 0 0; padding-left: 18px; }
+
+    /* Dynamic Array Builders */
+    .array-section {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+    .array-section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .array-section-header h3 { margin: 0; font-size: 14px; }
+    .array-items { display: flex; flex-direction: column; gap: 8px; }
+    .array-item-row {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+    .array-item-row .spec-inputs {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 8px;
+    }
+    .array-item-controls {
+      display: flex;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    /* Image Manager */
+    .images-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .image-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .image-card.is-primary { border-color: var(--accent); }
+    .image-card-thumb {
+      width: 100%;
+      height: 115px;
+      object-fit: cover;
+      background: #0d131d;
+    }
+    .image-card-body {
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+    .image-card-path {
+      font-size: 11px;
+      color: var(--muted);
+      word-break: break-all;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .image-card-actions {
+      display: flex;
+      gap: 4px;
+      margin-top: auto;
+    }
+    .dropzone {
+      border: 2px dashed var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      text-align: center;
+      background: var(--surface-2);
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+      margin-bottom: 14px;
+    }
+    .dropzone.is-dragover {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    /* Card Preview */
+    .preview-panel {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      position: sticky;
+      top: 0;
+    }
+    .preview-panel h3 { margin: 0 0 10px; font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .preview-card {
+      background: #0e1420;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .preview-img-wrap {
+      position: relative;
+      height: 180px;
+      background: #090d14;
+    }
+    .preview-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .preview-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(11, 15, 23, 0.85);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+    .preview-status {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      background: rgba(11, 15, 23, 0.85);
+      color: var(--success);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+    .preview-photos {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(11, 15, 23, 0.85);
+      color: var(--text);
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+    .preview-body { padding: 12px; }
+    .preview-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .preview-title { margin: 0 0 6px; font-size: 14px; font-weight: 700; }
+    .preview-desc {
+      margin: 0 0 10px;
+      font-size: 12px;
+      color: var(--muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .preview-price { font-size: 16px; font-weight: 800; color: var(--accent); }
+    .preview-price s { font-size: 12px; color: var(--muted); font-weight: 400; margin-right: 6px; }
+
+    /* Existing Image Picker Grid */
+    .picker-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+      max-height: 55vh;
+      overflow-y: auto;
+    }
+    .picker-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px;
+      cursor: pointer;
+      text-align: left;
+      color: var(--text);
+    }
+    .picker-item:hover { border-color: var(--accent); }
+    .picker-item.is-selected { border-color: var(--success); background: var(--success-bg); }
+    .picker-item img {
+      width: 100%;
+      height: 92px;
+      object-fit: cover;
+      border-radius: 6px;
+      margin-bottom: 5px;
+    }
+    .picker-item span {
+      display: block;
+      font-size: 10px;
+      color: var(--muted);
+      word-break: break-all;
+    }
+
+    .toast-banner {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 80;
+      background: var(--surface-2);
+      border: 1px solid var(--accent);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    @media (max-width: 1024px) {
+      .editor-layout { grid-template-columns: 1fr; }
+      .product-row { grid-template-columns: 64px 1fr; }
+      .row-price { text-align: left; }
+      .row-actions { justify-content: flex-start; }
+      .toolbar-filters { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      .toolbar-filters, .form-grid-2, .array-item-row .spec-inputs { grid-template-columns: 1fr; }
+      .admin-topbar { padding: 12px 14px; }
+      .admin-body { padding: 14px; }
     }
   </style>
 </head>
@@ -249,6 +728,7 @@ const existingImagesJson = safeJson(existingImages);
     data-pw-hash={adminPwHash}
     data-auth-configured={isAuthConfigured ? '1' : '0'}
   >
+    <!-- PASSWORD GATE -->
     <section id="password-gate" class="gate-wrapper">
       <div class="gate-card">
         <span class="gate-badge">mkFix Admin</span>
@@ -290,7 +770,7 @@ const existingImagesJson = safeJson(existingImages);
           <button
             type="submit"
             id="gate-submit"
-            class="primary-btn"
+            class="btn btn-primary btn-block"
             disabled={!isAuthConfigured}
           >
             Lås upp
@@ -300,35 +780,452 @@ const existingImagesJson = safeJson(existingImages);
       </div>
     </section>
 
+    <!-- ADMIN WORKSPACE -->
     <section id="admin-app" class="admin-app" hidden>
       <header class="admin-topbar">
-        <h1>mkFix Admin – Produkthantering</h1>
-        <button type="button" id="admin-lock-btn" class="secondary-btn">
-          Lås session
-        </button>
-      </header>
-      <main class="admin-body">
-        <div class="placeholder-card">
-          <p id="inventory-summary" style="margin: 0 0 8px; color: var(--text); font-weight: 600;">
-            Laddar produkt- och bildinventarium...
-          </p>
-          <p style="margin: 0;">
-            Redo för produktlista, editor, bilduppladdning och GitHub-publicering (Steg 5–6).
-          </p>
+        <div class="topbar-left">
+          <h1>mkFix Produkthantering</h1>
+          <span id="draft-status-pill" class="pill pill-success">Synkad med live</span>
+          <span id="uploads-status-pill" class="pill pill-accent" hidden>0 nya bilder i kö</span>
         </div>
+        <div class="topbar-actions">
+          <button type="button" id="btn-new-product" class="btn btn-primary">+ Ny produkt</button>
+          <button type="button" id="btn-export-json" class="btn">Exportera JSON</button>
+          <button
+            type="button"
+            id="btn-publish-github"
+            class="btn btn-success"
+            title="GitHub-publicering kopplas in i Steg 6"
+          >
+            Publicera till GitHub
+          </button>
+          <button type="button" id="btn-reset-draft" class="btn btn-danger" hidden>Återställ utkast</button>
+          <button type="button" id="admin-lock-btn" class="btn">Lås session</button>
+        </div>
+      </header>
+
+      <main class="admin-body">
+        <div class="toolbar-filters">
+          <div>
+            <label class="field-label" for="filter-search">Sök</label>
+            <input type="search" id="filter-search" placeholder="Sök på titel eller slug..." />
+          </div>
+          <div>
+            <label class="field-label" for="filter-category">Kategori</label>
+            <select id="filter-category">
+              <option value="all">Alla kategorier</option>
+              <option value="kontroller">Handkontroller</option>
+              <option value="reservdelar">Reservdelar &amp; Tjänster</option>
+              <option value="konsoler">Konsoler</option>
+              <option value="tillbehor">Tillbehör</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="filter-status">Lagerstatus</label>
+            <select id="filter-status">
+              <option value="all">Alla statusar</option>
+              <option value="in_stock">I lager</option>
+              <option value="few_left">Fåtal kvar</option>
+              <option value="made_to_order">Beställningsvara</option>
+              <option value="sold_out">Slutsåld</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="filter-archive">Synlighet</label>
+            <select id="filter-archive">
+              <option value="all">Alla (aktiva + arkiverade)</option>
+              <option value="active">Endast aktiva</option>
+              <option value="archived">Endast arkiverade</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="stats-strip">
+          <span id="inventory-summary">Laddar...</span>
+          <span id="reorder-hint">Ordningen i listan styr visningsordningen i butiken.</span>
+        </div>
+
+        <div id="product-list" class="product-list"></div>
       </main>
     </section>
+
+    <!-- PRODUCT EDITOR MODAL -->
+    <div id="editor-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="editor-modal-title">
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <h2 id="editor-modal-title">Redigera produkt</h2>
+          <button type="button" id="editor-close-x" class="btn btn-sm">Stäng</button>
+        </div>
+
+        <div class="modal-body">
+          <div id="editor-errors" class="validation-box" hidden></div>
+
+          <div class="editor-layout">
+            <div>
+              <div class="tabs-bar" role="tablist">
+                <button type="button" class="tab-btn active" data-tab="core">1. Grundinfo &amp; Pris</button>
+                <button type="button" class="tab-btn" data-tab="details">2. Beskrivning &amp; Specs</button>
+                <button type="button" class="tab-btn" data-tab="images">3. Bilder</button>
+                <button type="button" class="tab-btn" data-tab="en">4. Engelska (i18n.en)</button>
+              </div>
+
+              <!-- TAB 1: CORE -->
+              <div id="tab-core" class="tab-panel">
+                <div class="form-group">
+                  <label class="field-label" for="ed-title">Produktnamn (titel) *</label>
+                  <input type="text" id="ed-title" placeholder="t.ex. Sony PS5 DualSense – Vit – TMR (#230)" />
+                </div>
+
+                <div class="form-group">
+                  <label class="field-label" for="ed-slug">URL-slug *</label>
+                  <div class="inline-input-row">
+                    <input type="text" id="ed-slug" placeholder="t.ex. ps5-dualsense-vit-tmr-230" />
+                    <button type="button" id="btn-gen-slug" class="btn">Generera från titel</button>
+                  </div>
+                  <div class="field-hint" id="ed-slug-preview">/produkter/</div>
+                </div>
+
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label class="field-label" for="ed-price">Pris (SEK) *</label>
+                    <input type="number" id="ed-price" min="1" step="1" />
+                  </div>
+                  <div class="form-group">
+                    <label class="field-label" for="ed-original-price">Ordinarie pris (valfritt, visar rabatt)</label>
+                    <input type="number" id="ed-original-price" min="1" step="1" placeholder="Lämna tomt om ingen rea" />
+                  </div>
+                </div>
+
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label class="field-label" for="ed-category">Kategori *</label>
+                    <select id="ed-category">
+                      <option value="kontroller">Handkontroller</option>
+                      <option value="reservdelar">Reservdelar &amp; Tjänster</option>
+                      <option value="konsoler">Konsoler</option>
+                      <option value="tillbehor">Tillbehör</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label class="field-label" for="ed-status">Lagerstatus *</label>
+                    <select id="ed-status">
+                      <option value="in_stock">I lager</option>
+                      <option value="few_left">Fåtal kvar</option>
+                      <option value="made_to_order">Beställningsvara</option>
+                      <option value="sold_out">Slutsåld</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="field-label" for="ed-badge">Badge över bilden (valfritt)</label>
+                  <input type="text" id="ed-badge" placeholder="t.ex. 🧲 TMR Elektromagnetisk" />
+                  <div id="badge-presets" class="preset-chips"></div>
+                </div>
+
+                <div class="form-group">
+                  <label class="field-label" for="ed-condition">Skick (condition) *</label>
+                  <input type="text" id="ed-condition" />
+                  <div id="condition-presets" class="preset-chips"></div>
+                </div>
+
+                <div class="form-group">
+                  <label class="field-label" for="ed-warranty">Garanti (warranty) *</label>
+                  <input type="text" id="ed-warranty" />
+                  <div id="warranty-presets" class="preset-chips"></div>
+                </div>
+
+                <div class="form-group">
+                  <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+                    <input type="checkbox" id="ed-archived" style="width:auto;" />
+                    <span>Arkiverad (dölj från butiken utan att ta bort)</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- TAB 2: DETAILS -->
+              <div id="tab-details" class="tab-panel" hidden>
+                <div class="form-group">
+                  <label class="field-label" for="ed-short-desc">Kort beskrivning (visas på produktkortet) *</label>
+                  <textarea id="ed-short-desc" rows="3"></textarea>
+                  <div class="field-hint" id="ed-short-desc-count">0 tecken</div>
+                </div>
+
+                <div class="array-section">
+                  <div class="array-section-header">
+                    <h3>Utförlig beskrivning (stycken) *</h3>
+                    <button type="button" id="btn-add-desc" class="btn btn-sm">+ Lägg till stycke</button>
+                  </div>
+                  <div id="ed-desc-list" class="array-items"></div>
+                </div>
+
+                <div class="array-section">
+                  <div class="array-section-header">
+                    <h3>Egenskaper / Vad som ingår (features) *</h3>
+                    <button type="button" id="btn-add-feature" class="btn btn-sm">+ Lägg till punkt</button>
+                  </div>
+                  <div id="ed-features-list" class="array-items"></div>
+                </div>
+
+                <div class="array-section">
+                  <div class="array-section-header">
+                    <h3>Specifikationstabell (specs)</h3>
+                    <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                      <button type="button" class="btn btn-sm" data-spec-tpl="ps5">Mall: PS5</button>
+                      <button type="button" class="btn btn-sm" data-spec-tpl="xboxSeries">Mall: Xbox Series</button>
+                      <button type="button" class="btn btn-sm" data-spec-tpl="xbox360">Mall: Xbox 360</button>
+                      <button type="button" class="btn btn-sm" data-spec-tpl="part">Mall: Reservdel</button>
+                      <button type="button" id="btn-add-spec" class="btn btn-sm">+ Lägg till rad</button>
+                    </div>
+                  </div>
+                  <div id="ed-specs-list" class="array-items"></div>
+                </div>
+              </div>
+
+              <!-- TAB 3: IMAGES -->
+              <div id="tab-images" class="tab-panel" hidden>
+                <div class="images-grid" id="ed-images-grid"></div>
+
+                <div class="array-section">
+                  <div class="array-section-header">
+                    <h3>Ladda upp nya bilder</h3>
+                  </div>
+                  <div class="form-grid-2" style="margin-bottom:10px;">
+                    <div>
+                      <label class="field-label" for="ed-upload-folder">Målmapp under src/assets</label>
+                      <input type="text" id="ed-upload-folder" placeholder="/img/products/230" />
+                    </div>
+                    <div style="display:flex; align-items:flex-end; padding-bottom:6px;">
+                      <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:13px;">
+                        <input type="checkbox" id="ed-compress-images" checked style="width:auto;" />
+                        <span>Skala ner/komprimera stora bilder (max 1600px)</span>
+                      </label>
+                    </div>
+                  </div>
+                  <div id="image-dropzone" class="dropzone" tabindex="0">
+                    <p style="margin:0 0 6px; font-weight:600;">Släpp bilder här eller klicka för att välja filer</p>
+                    <p style="margin:0; font-size:12px; color:var(--muted);">Stöder JPG, PNG, WebP (sparas i webbläsaren tills du publicerar eller exporterar)</p>
+                    <input type="file" id="ed-image-file-input" accept="image/*" multiple hidden />
+                  </div>
+                </div>
+
+                <div class="array-section">
+                  <div class="array-section-header">
+                    <h3>Lägg till befintlig bild eller sökväg</h3>
+                    <button type="button" id="btn-open-image-picker" class="btn btn-sm btn-primary">Bläddra i befintliga bilder</button>
+                  </div>
+                  <div class="inline-input-row">
+                    <input type="text" id="ed-manual-image-path" placeholder="/img/products/207/bild.jpg eller https://..." />
+                    <button type="button" id="btn-add-manual-image" class="btn">Lägg till sökväg</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- TAB 4: ENGLISH -->
+              <div id="tab-en" class="tab-panel" hidden>
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+                  <span class="field-hint" style="margin:0;">Valfri engelsk översättning för <code>/en/produkter/...</code>. Tomma fält faller tillbaka på svenska.</span>
+                  <button type="button" id="btn-copy-sv-to-en" class="btn btn-sm">Kopiera svensk struktur till EN</button>
+                </div>
+
+                <div class="form-group">
+                  <label class="field-label" for="ed-en-title">English Title</label>
+                  <input type="text" id="ed-en-title" />
+                </div>
+
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label class="field-label" for="ed-en-badge">English Badge</label>
+                    <input type="text" id="ed-en-badge" />
+                  </div>
+                  <div class="form-group">
+                    <label class="field-label" for="ed-en-warranty">English Warranty</label>
+                    <input type="text" id="ed-en-warranty" />
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="field-label" for="ed-en-condition">English Condition</label>
+                  <input type="text" id="ed-en-condition" />
+                </div>
+
+                <div class="form-group">
+                  <label class="field-label" for="ed-en-short-desc">English Short Description</label>
+                  <textarea id="ed-en-short-desc" rows="3"></textarea>
+                </div>
+
+                <div class="array-section">
+                  <div class="array-section-header">
+                    <h3>English Description (paragraphs)</h3>
+                    <button type="button" id="btn-add-en-desc" class="btn btn-sm">+ Add paragraph</button>
+                  </div>
+                  <div id="ed-en-desc-list" class="array-items"></div>
+                </div>
+
+                <div class="array-section">
+                  <div class="array-section-header">
+                    <h3>English Features</h3>
+                    <button type="button" id="btn-add-en-feature" class="btn btn-sm">+ Add feature</button>
+                  </div>
+                  <div id="ed-en-features-list" class="array-items"></div>
+                </div>
+
+                <div class="array-section">
+                  <div class="array-section-header">
+                    <h3>English Specs</h3>
+                    <button type="button" id="btn-add-en-spec" class="btn btn-sm">+ Add spec</button>
+                  </div>
+                  <div id="ed-en-specs-list" class="array-items"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- LIVE CARD PREVIEW -->
+            <aside class="preview-panel">
+              <h3>Förhandsvisning (Butikskort)</h3>
+              <div class="preview-card">
+                <div class="preview-img-wrap">
+                  <img id="prev-img" src="/favicon.svg" alt="Förhandsvisning" />
+                  <span id="prev-badge" class="preview-badge" hidden></span>
+                  <span id="prev-status" class="preview-status">I lager</span>
+                  <span id="prev-photos" class="preview-photos" hidden></span>
+                </div>
+                <div class="preview-body">
+                  <div class="preview-meta">
+                    <span id="prev-category">Handkontroller</span>
+                    <span id="prev-warranty"></span>
+                  </div>
+                  <h4 id="prev-title" class="preview-title">Produktnamn</h4>
+                  <p id="prev-desc" class="preview-desc">Kort beskrivning visas här...</p>
+                  <div id="prev-price" class="preview-price">599 kr</div>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" id="editor-cancel-btn" class="btn">Avbryt</button>
+          <button type="button" id="editor-save-btn" class="btn btn-primary">Spara produkt i utkast</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXISTING IMAGE PICKER MODAL -->
+    <div id="image-picker-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-label="Välj befintlig bild">
+      <div class="modal-dialog modal-md">
+        <div class="modal-header">
+          <h2>Välj befintlig bild från projektet</h2>
+          <button type="button" id="picker-close-btn" class="btn btn-sm">Stäng</button>
+        </div>
+        <div class="modal-body">
+          <div class="inline-input-row">
+            <input type="search" id="picker-search" placeholder="Filtrera mapp eller filnamn (t.ex. 207, parts, dualsense)..." />
+            <label style="display:flex; align-items:center; gap:6px; white-space:nowrap; font-size:13px; cursor:pointer;">
+              <input type="checkbox" id="picker-show-all" style="width:auto;" />
+              <span>Visa alla /img/</span>
+            </label>
+          </div>
+          <div id="picker-grid" class="picker-grid"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DELETE CONFIRMATION MODAL -->
+    <div id="delete-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-label="Bekräfta borttagning">
+      <div class="modal-dialog modal-sm">
+        <div class="modal-header">
+          <h2>Ta bort produkt?</h2>
+          <button type="button" id="delete-cancel-x" class="btn btn-sm">Stäng</button>
+        </div>
+        <div class="modal-body">
+          <p id="delete-confirm-text" style="margin:0 0 10px;"></p>
+          <p class="field-hint" style="margin:0;">
+            Tips: Om du bara vill dölja produkten tillfälligt kan du istället välja <strong>Arkivera</strong>.
+          </p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" id="delete-cancel-btn" class="btn">Avbryt</button>
+          <button type="button" id="delete-confirm-btn" class="btn btn-danger">Ta bort produkt</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXPORT JSON MODAL -->
+    <div id="export-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-label="Exportera products.json">
+      <div class="modal-dialog modal-md">
+        <div class="modal-header">
+          <h2>Exportera products.json &amp; nya bilder</h2>
+          <button type="button" id="export-close-btn" class="btn btn-sm">Stäng</button>
+        </div>
+        <div class="modal-body">
+          <p style="margin:0 0 12px; font-size:13px; color:var(--muted);">
+            Använd detta för manuell commit till <code>src/data/products.json</code> eller som backup.
+          </p>
+          <div id="export-uploads-section" class="array-section" hidden>
+            <div class="array-section-header">
+              <h3>Nya uppladdade bilder att spara under <code>src/assets</code></h3>
+            </div>
+            <div id="export-uploads-list" class="array-items"></div>
+          </div>
+          <textarea id="export-json-textarea" rows="16" readonly style="font-family:ui-monospace, monospace; font-size:12px;"></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" id="btn-copy-json" class="btn">Kopiera JSON</button>
+          <button type="button" id="btn-download-json" class="btn btn-primary">Ladda ner products.json</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast-banner" class="toast-banner" hidden></div>
   </div>
 
   <script type="application/json" id="admin-initial-products" set:html={initialProductsJson}></script>
   <script type="application/json" id="admin-existing-images" set:html={existingImagesJson}></script>
 
   <script>
+    import type { ProductCategory, ProductSpec, ProductStatus, RawProduct } from '../data/products';
     import {
       verifyAdminPassword,
       isAdminSessionUnlocked,
       setAdminSessionUnlocked,
     } from '../utils/adminAuth';
+    import {
+      BADGE_PRESETS,
+      CATEGORY_OPTIONS,
+      CONDITION_PRESETS,
+      SPEC_TEMPLATES,
+      STATUS_OPTIONS,
+      WARRANTY_PRESETS,
+      cleanProductForSave,
+      clearAllPendingUploads,
+      clearProductsDraft,
+      cloneProductWithUniqueSlug,
+      computeDraftDiff,
+      createBlankProduct,
+      deletePendingUpload,
+      getAllPendingUploads,
+      getEnTranslationStatus,
+      loadProductsDraft,
+      processImageFileForUpload,
+      sanitizeUploadFileName,
+      savePendingUpload,
+      saveProductsDraft,
+      slugifyProductTitle,
+      suggestImageFolder,
+      validateProduct,
+      type PendingImageUpload,
+    } from '../utils/adminProducts';
+
+    function parseJsonScript<T>(id: string, fallback: T): T {
+      const el = document.getElementById(id);
+      if (!el?.textContent) return fallback;
+      try {
+        return JSON.parse(el.textContent) as T;
+      } catch {
+        return fallback;
+      }
+    }
 
     const root = document.getElementById('admin-root');
     const gateSection = document.getElementById('password-gate');
@@ -344,42 +1241,1201 @@ const existingImagesJson = safeJson(existingImages);
     const pwHash = root?.dataset.pwHash ?? '';
     const isConfigured = root?.dataset.authConfigured === '1';
 
-    function parseJsonScript<T>(id: string, fallback: T): T {
-      const el = document.getElementById(id);
-      if (!el?.textContent) return fallback;
-      try {
-        return JSON.parse(el.textContent) as T;
-      } catch {
-        return fallback;
+    const initialProducts = parseJsonScript<RawProduct[]>('admin-initial-products', []);
+    const existingImages = parseJsonScript<Record<string, string>>('admin-existing-images', {});
+
+    let draftProducts: RawProduct[] = loadProductsDraft() ?? structuredClone(initialProducts);
+    let pendingUploads = new Map<string, PendingImageUpload>();
+    let editingIndex: number | null = null;
+    let editingOriginalSlug: string | null = null;
+    let editorProduct: RawProduct = createBlankProduct();
+    let pendingDeleteIndex: number | null = null;
+    let toastTimer: number | undefined;
+
+    const categoryLabelMap = new Map(CATEGORY_OPTIONS.map((c) => [c.value, c.label]));
+    const statusLabelMap = new Map(STATUS_OPTIONS.map((s) => [s.value, s.label]));
+
+    function showToast(msg: string) {
+      const banner = document.getElementById('toast-banner');
+      if (!banner) return;
+      banner.textContent = msg;
+      banner.removeAttribute('hidden');
+      if (toastTimer) window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(() => banner.setAttribute('hidden', ''), 3200);
+    }
+
+    function resolvePreviewUrl(path: string): string {
+      if (!path) return '/favicon.svg';
+      const pending = pendingUploads.get(path);
+      if (pending) return pending.previewDataUrl;
+      if (existingImages[path]) return existingImages[path];
+      if (path.startsWith('http://') || path.startsWith('https://') || path.startsWith('data:')) {
+        return path;
+      }
+      return '/favicon.svg';
+    }
+
+    function persistDraft() {
+      saveProductsDraft(draftProducts);
+      updateStatusPills();
+    }
+
+    function updateStatusPills() {
+      const diff = computeDraftDiff(initialProducts, draftProducts);
+      const pill = document.getElementById('draft-status-pill');
+      const resetBtn = document.getElementById('btn-reset-draft');
+      const uploadsPill = document.getElementById('uploads-status-pill');
+
+      if (pill) {
+        if (diff.totalChanges === 0) {
+          pill.textContent = 'Synkad med live';
+          pill.className = 'pill pill-success';
+        } else {
+          const parts: string[] = [];
+          if (diff.added) parts.push(`+${diff.added} nya`);
+          if (diff.edited) parts.push(`~${diff.edited} ändrade`);
+          if (diff.deleted) parts.push(`-${diff.deleted} borttagna`);
+          if (diff.reordered) parts.push('omordnad');
+          pill.textContent = `Utkast: ${parts.join(', ')}`;
+          pill.className = 'pill pill-warning';
+        }
+      }
+
+      if (resetBtn) {
+        if (diff.totalChanges > 0 || pendingUploads.size > 0) {
+          resetBtn.removeAttribute('hidden');
+        } else {
+          resetBtn.setAttribute('hidden', '');
+        }
+      }
+
+      if (uploadsPill) {
+        if (pendingUploads.size > 0) {
+          uploadsPill.textContent = `${pendingUploads.size} nya bilder i kö`;
+          uploadsPill.removeAttribute('hidden');
+        } else {
+          uploadsPill.setAttribute('hidden', '');
+        }
       }
     }
 
-    const initialProducts = parseJsonScript<Array<{ slug: string; archived?: boolean }>>(
-      'admin-initial-products',
-      []
-    );
-    const existingImages = parseJsonScript<Record<string, string>>(
-      'admin-existing-images',
-      {}
-    );
+    function renderProductList() {
+      const listEl = document.getElementById('product-list');
+      const summaryEl = document.getElementById('inventory-summary');
+      const reorderHint = document.getElementById('reorder-hint');
+      if (!listEl) return;
 
-    const summaryEl = document.getElementById('inventory-summary');
-    if (summaryEl) {
-      const archivedCount = initialProducts.filter((p) => p.archived).length;
-      const activeCount = initialProducts.length - archivedCount;
-      const imageCount = Object.keys(existingImages).length;
-      summaryEl.textContent = `Inventarium inläst: ${activeCount} aktiva produkter, ${archivedCount} arkiverade, ${imageCount} indexerade bilder.`;
+      const search = ((document.getElementById('filter-search') as HTMLInputElement | null)?.value ?? '').trim().toLowerCase();
+      const catFilter = (document.getElementById('filter-category') as HTMLSelectElement | null)?.value ?? 'all';
+      const statusFilter = (document.getElementById('filter-status') as HTMLSelectElement | null)?.value ?? 'all';
+      const archiveFilter = (document.getElementById('filter-archive') as HTMLSelectElement | null)?.value ?? 'all';
+
+      const isFiltered = Boolean(search) || catFilter !== 'all' || statusFilter !== 'all' || archiveFilter !== 'all';
+      if (reorderHint) {
+        reorderHint.textContent = isFiltered
+          ? 'Rensa filter för att ändra visningsordningen.'
+          : 'Ordningen i listan styr visningsordningen i butiken.';
+      }
+
+      const initialBySlug = new Map(initialProducts.map((p) => [p.slug, JSON.stringify(cleanProductForSave(p))]));
+
+      const indexed = draftProducts
+        .map((product, index) => ({ product, index }))
+        .filter(({ product }) => {
+          if (search) {
+            const hay = `${product.title} ${product.slug}`.toLowerCase();
+            if (!hay.includes(search)) return false;
+          }
+          if (catFilter !== 'all' && product.category !== catFilter) return false;
+          if (statusFilter !== 'all' && product.status !== statusFilter) return false;
+          if (archiveFilter === 'active' && product.archived) return false;
+          if (archiveFilter === 'archived' && !product.archived) return false;
+          return true;
+        });
+
+      const activeTotal = draftProducts.filter((p) => !p.archived).length;
+      const archivedTotal = draftProducts.length - activeTotal;
+      if (summaryEl) {
+        summaryEl.textContent = `Visar ${indexed.length} av ${draftProducts.length} produkter (${activeTotal} aktiva, ${archivedTotal} arkiverade) · ${Object.keys(existingImages).length} indexerade bilder`;
+      }
+
+      listEl.replaceChildren();
+      if (indexed.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'empty-state';
+        empty.textContent = 'Inga produkter matchar dina filter.';
+        listEl.appendChild(empty);
+        return;
+      }
+
+      for (const { product, index } of indexed) {
+        const row = document.createElement('article');
+        row.className = `product-row${product.archived ? ' is-archived' : ''}`;
+
+        const thumb = document.createElement('img');
+        thumb.className = 'row-thumb';
+        thumb.src = resolvePreviewUrl(product.images[0] ?? '');
+        thumb.alt = product.title;
+        thumb.loading = 'lazy';
+        row.appendChild(thumb);
+
+        const main = document.createElement('div');
+        main.className = 'row-main';
+
+        const titleEl = document.createElement('div');
+        titleEl.className = 'row-title';
+        titleEl.textContent = product.title || '(Namnlös produkt)';
+        main.appendChild(titleEl);
+
+        const meta = document.createElement('div');
+        meta.className = 'row-meta';
+
+        const slugLink = document.createElement('a');
+        slugLink.className = 'row-slug';
+        slugLink.href = `/produkter/${product.slug}/`;
+        slugLink.target = '_blank';
+        slugLink.rel = 'noopener noreferrer';
+        slugLink.textContent = `/produkter/${product.slug}/`;
+        meta.appendChild(slugLink);
+
+        const imgBadge = document.createElement('span');
+        imgBadge.className = 'pill';
+        imgBadge.textContent = `${product.images.length} bilder`;
+        meta.appendChild(imgBadge);
+
+        const enStatus = getEnTranslationStatus(product);
+        const enBadge = document.createElement('span');
+        enBadge.className = `pill ${enStatus === 'complete' ? 'pill-success' : enStatus === 'partial' ? 'pill-warning' : ''}`;
+        enBadge.textContent = enStatus === 'complete' ? 'EN ✓' : enStatus === 'partial' ? 'EN ~' : 'EN ✕';
+        meta.appendChild(enBadge);
+
+        if (product.archived) {
+          const archBadge = document.createElement('span');
+          archBadge.className = 'pill pill-danger';
+          archBadge.textContent = 'Arkiverad';
+          meta.appendChild(archBadge);
+        }
+
+        const initSerialized = initialBySlug.get(product.slug);
+        if (!initSerialized) {
+          const newBadge = document.createElement('span');
+          newBadge.className = 'pill pill-accent';
+          newBadge.textContent = 'Ny';
+          meta.appendChild(newBadge);
+        } else if (initSerialized !== JSON.stringify(cleanProductForSave(product))) {
+          const modBadge = document.createElement('span');
+          modBadge.className = 'pill pill-warning';
+          modBadge.textContent = 'Ändrad';
+          meta.appendChild(modBadge);
+        }
+
+        main.appendChild(meta);
+        row.appendChild(main);
+
+        // Inline Category Select
+        const catSelect = document.createElement('select');
+        catSelect.setAttribute('aria-label', `Kategori för ${product.title}`);
+        for (const opt of CATEGORY_OPTIONS) {
+          const optionEl = document.createElement('option');
+          optionEl.value = opt.value;
+          optionEl.textContent = opt.label;
+          catSelect.appendChild(optionEl);
+        }
+        catSelect.value = product.category;
+        catSelect.addEventListener('change', () => {
+          draftProducts[index].category = catSelect.value as ProductCategory;
+          persistDraft();
+          renderProductList();
+        });
+        row.appendChild(catSelect);
+
+        // Inline Status Select
+        const statusSelect = document.createElement('select');
+        statusSelect.setAttribute('aria-label', `Lagerstatus för ${product.title}`);
+        for (const opt of STATUS_OPTIONS) {
+          const optionEl = document.createElement('option');
+          optionEl.value = opt.value;
+          optionEl.textContent = opt.label;
+          statusSelect.appendChild(optionEl);
+        }
+        statusSelect.value = product.status;
+        statusSelect.addEventListener('change', () => {
+          draftProducts[index].status = statusSelect.value as ProductStatus;
+          persistDraft();
+          renderProductList();
+        });
+        row.appendChild(statusSelect);
+
+        // Price
+        const priceEl = document.createElement('div');
+        priceEl.className = 'row-price';
+        if (product.originalPrice && product.originalPrice > product.price) {
+          const oldEl = document.createElement('small');
+          oldEl.textContent = `${product.originalPrice} kr`;
+          priceEl.appendChild(oldEl);
+        }
+        priceEl.appendChild(document.createTextNode(`${product.price} kr`));
+        row.appendChild(priceEl);
+
+        // Actions
+        const actions = document.createElement('div');
+        actions.className = 'row-actions';
+
+        const upBtn = document.createElement('button');
+        upBtn.type = 'button';
+        upBtn.className = 'btn btn-sm';
+        upBtn.textContent = '↑';
+        upBtn.title = 'Flytta upp';
+        upBtn.disabled = isFiltered || index === 0;
+        upBtn.addEventListener('click', () => {
+          const [moved] = draftProducts.splice(index, 1);
+          draftProducts.splice(index - 1, 0, moved);
+          persistDraft();
+          renderProductList();
+        });
+        actions.appendChild(upBtn);
+
+        const downBtn = document.createElement('button');
+        downBtn.type = 'button';
+        downBtn.className = 'btn btn-sm';
+        downBtn.textContent = '↓';
+        downBtn.title = 'Flytta ner';
+        downBtn.disabled = isFiltered || index === draftProducts.length - 1;
+        downBtn.addEventListener('click', () => {
+          const [moved] = draftProducts.splice(index, 1);
+          draftProducts.splice(index + 1, 0, moved);
+          persistDraft();
+          renderProductList();
+        });
+        actions.appendChild(downBtn);
+
+        const editBtn = document.createElement('button');
+        editBtn.type = 'button';
+        editBtn.className = 'btn btn-sm btn-primary';
+        editBtn.textContent = 'Redigera';
+        editBtn.addEventListener('click', () => openEditor(index));
+        actions.appendChild(editBtn);
+
+        const dupBtn = document.createElement('button');
+        dupBtn.type = 'button';
+        dupBtn.className = 'btn btn-sm';
+        dupBtn.textContent = 'Duplicera';
+        dupBtn.addEventListener('click', () => {
+          const copy = cloneProductWithUniqueSlug(product, draftProducts);
+          draftProducts.splice(index + 1, 0, copy);
+          persistDraft();
+          renderProductList();
+          showToast(`Duplicerade "${product.title}"`);
+        });
+        actions.appendChild(dupBtn);
+
+        const archBtn = document.createElement('button');
+        archBtn.type = 'button';
+        archBtn.className = 'btn btn-sm';
+        archBtn.textContent = product.archived ? 'Aktivera' : 'Arkivera';
+        archBtn.addEventListener('click', () => {
+          draftProducts[index].archived = !draftProducts[index].archived;
+          if (!draftProducts[index].archived) delete draftProducts[index].archived;
+          persistDraft();
+          renderProductList();
+        });
+        actions.appendChild(archBtn);
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'btn btn-sm btn-danger';
+        delBtn.textContent = 'Ta bort';
+        delBtn.addEventListener('click', () => openDeleteModal(index));
+        actions.appendChild(delBtn);
+
+        row.appendChild(actions);
+        listEl.appendChild(row);
+      }
+    }
+
+    // --- EDITOR LOGIC ---
+    function switchEditorTab(tabName: string) {
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.classList.toggle('active', (btn as HTMLElement).dataset.tab === tabName);
+      });
+      document.querySelectorAll('.tab-panel').forEach((panel) => {
+        if (panel.id === `tab-${tabName}`) {
+          panel.removeAttribute('hidden');
+        } else {
+          panel.setAttribute('hidden', '');
+        }
+      });
+    }
+
+    function renderPresetChips(containerId: string, values: string[], targetInputId: string, onPick: (val: string) => void) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      container.replaceChildren();
+      for (const val of values) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'chip-btn';
+        btn.textContent = val;
+        btn.addEventListener('click', () => {
+          const input = document.getElementById(targetInputId) as HTMLInputElement | null;
+          if (input) input.value = val;
+          onPick(val);
+          updateCardPreview();
+        });
+        container.appendChild(btn);
+      }
+    }
+
+    function renderStringArrayBuilder(
+      containerId: string,
+      items: string[],
+      multiline: boolean,
+      placeholder: string,
+      onChange: (next: string[]) => void
+    ) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      container.replaceChildren();
+
+      items.forEach((val, idx) => {
+        const row = document.createElement('div');
+        row.className = 'array-item-row';
+
+        const field = document.createElement(multiline ? 'textarea' : 'input') as HTMLTextAreaElement | HTMLInputElement;
+        if (!multiline) (field as HTMLInputElement).type = 'text';
+        else (field as HTMLTextAreaElement).rows = 2;
+        field.value = val;
+        field.placeholder = placeholder;
+        field.addEventListener('input', () => {
+          items[idx] = field.value;
+          onChange(items);
+        });
+        row.appendChild(field);
+
+        const ctrls = document.createElement('div');
+        ctrls.className = 'array-item-controls';
+
+        const up = document.createElement('button');
+        up.type = 'button';
+        up.className = 'btn btn-sm';
+        up.textContent = '↑';
+        up.disabled = idx === 0;
+        up.addEventListener('click', () => {
+          const [m] = items.splice(idx, 1);
+          items.splice(idx - 1, 0, m);
+          onChange(items);
+          renderStringArrayBuilder(containerId, items, multiline, placeholder, onChange);
+        });
+        ctrls.appendChild(up);
+
+        const down = document.createElement('button');
+        down.type = 'button';
+        down.className = 'btn btn-sm';
+        down.textContent = '↓';
+        down.disabled = idx === items.length - 1;
+        down.addEventListener('click', () => {
+          const [m] = items.splice(idx, 1);
+          items.splice(idx + 1, 0, m);
+          onChange(items);
+          renderStringArrayBuilder(containerId, items, multiline, placeholder, onChange);
+        });
+        ctrls.appendChild(down);
+
+        const rem = document.createElement('button');
+        rem.type = 'button';
+        rem.className = 'btn btn-sm btn-danger';
+        rem.textContent = '✕';
+        rem.addEventListener('click', () => {
+          items.splice(idx, 1);
+          onChange(items);
+          renderStringArrayBuilder(containerId, items, multiline, placeholder, onChange);
+        });
+        ctrls.appendChild(rem);
+
+        row.appendChild(ctrls);
+        container.appendChild(row);
+      });
+    }
+
+    function renderSpecsBuilder(
+      containerId: string,
+      specs: ProductSpec[],
+      onChange: (next: ProductSpec[]) => void
+    ) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      container.replaceChildren();
+
+      specs.forEach((spec, idx) => {
+        const row = document.createElement('div');
+        row.className = 'array-item-row';
+
+        const inputs = document.createElement('div');
+        inputs.className = 'spec-inputs';
+
+        const labelIn = document.createElement('input');
+        labelIn.type = 'text';
+        labelIn.placeholder = 'Etikett (t.ex. Plattform)';
+        labelIn.value = spec.label;
+        labelIn.addEventListener('input', () => {
+          specs[idx].label = labelIn.value;
+          onChange(specs);
+        });
+
+        const valIn = document.createElement('input');
+        valIn.type = 'text';
+        valIn.placeholder = 'Värde (t.ex. PS5, PC)';
+        valIn.value = spec.value;
+        valIn.addEventListener('input', () => {
+          specs[idx].value = valIn.value;
+          onChange(specs);
+        });
+
+        inputs.appendChild(labelIn);
+        inputs.appendChild(valIn);
+        row.appendChild(inputs);
+
+        const ctrls = document.createElement('div');
+        ctrls.className = 'array-item-controls';
+
+        const up = document.createElement('button');
+        up.type = 'button';
+        up.className = 'btn btn-sm';
+        up.textContent = '↑';
+        up.disabled = idx === 0;
+        up.addEventListener('click', () => {
+          const [m] = specs.splice(idx, 1);
+          specs.splice(idx - 1, 0, m);
+          onChange(specs);
+          renderSpecsBuilder(containerId, specs, onChange);
+        });
+        ctrls.appendChild(up);
+
+        const down = document.createElement('button');
+        down.type = 'button';
+        down.className = 'btn btn-sm';
+        down.textContent = '↓';
+        down.disabled = idx === specs.length - 1;
+        down.addEventListener('click', () => {
+          const [m] = specs.splice(idx, 1);
+          specs.splice(idx + 1, 0, m);
+          onChange(specs);
+          renderSpecsBuilder(containerId, specs, onChange);
+        });
+        ctrls.appendChild(down);
+
+        const rem = document.createElement('button');
+        rem.type = 'button';
+        rem.className = 'btn btn-sm btn-danger';
+        rem.textContent = '✕';
+        rem.addEventListener('click', () => {
+          specs.splice(idx, 1);
+          onChange(specs);
+          renderSpecsBuilder(containerId, specs, onChange);
+        });
+        ctrls.appendChild(rem);
+
+        row.appendChild(ctrls);
+        container.appendChild(row);
+      });
+    }
+
+    function renderEditorImages() {
+      const grid = document.getElementById('ed-images-grid');
+      if (!grid) return;
+      grid.replaceChildren();
+
+      if (editorProduct.images.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'empty-state';
+        empty.style.gridColumn = '1 / -1';
+        empty.style.padding = '20px';
+        empty.textContent = 'Inga bilder tillagda ännu. Ladda upp nya eller välj bland befintliga nedan.';
+        grid.appendChild(empty);
+        updateCardPreview();
+        return;
+      }
+
+      editorProduct.images.forEach((imgPath, idx) => {
+        const card = document.createElement('div');
+        card.className = `image-card${idx === 0 ? ' is-primary' : ''}`;
+
+        const img = document.createElement('img');
+        img.className = 'image-card-thumb';
+        img.src = resolvePreviewUrl(imgPath);
+        img.alt = `Produktbild ${idx + 1}`;
+        card.appendChild(img);
+
+        const body = document.createElement('div');
+        body.className = 'image-card-body';
+
+        if (idx === 0 || pendingUploads.has(imgPath)) {
+          const badgesRow = document.createElement('div');
+          badgesRow.style.display = 'flex';
+          badgesRow.style.gap = '4px';
+          badgesRow.style.flexWrap = 'wrap';
+          if (idx === 0) {
+            const pBadge = document.createElement('span');
+            pBadge.className = 'pill pill-accent';
+            pBadge.textContent = '#1 Huvudbild';
+            badgesRow.appendChild(pBadge);
+          }
+          if (pendingUploads.has(imgPath)) {
+            const uBadge = document.createElement('span');
+            uBadge.className = 'pill pill-warning';
+            uBadge.textContent = 'Ny uppladdning';
+            badgesRow.appendChild(uBadge);
+          }
+          body.appendChild(badgesRow);
+        }
+
+        const pathEl = document.createElement('div');
+        pathEl.className = 'image-card-path';
+        pathEl.textContent = imgPath;
+        body.appendChild(pathEl);
+
+        const actions = document.createElement('div');
+        actions.className = 'image-card-actions';
+
+        const leftBtn = document.createElement('button');
+        leftBtn.type = 'button';
+        leftBtn.className = 'btn btn-sm';
+        leftBtn.textContent = '←';
+        leftBtn.disabled = idx === 0;
+        leftBtn.addEventListener('click', () => {
+          const [m] = editorProduct.images.splice(idx, 1);
+          editorProduct.images.splice(idx - 1, 0, m);
+          renderEditorImages();
+        });
+        actions.appendChild(leftBtn);
+
+        const rightBtn = document.createElement('button');
+        rightBtn.type = 'button';
+        rightBtn.className = 'btn btn-sm';
+        rightBtn.textContent = '→';
+        rightBtn.disabled = idx === editorProduct.images.length - 1;
+        rightBtn.addEventListener('click', () => {
+          const [m] = editorProduct.images.splice(idx, 1);
+          editorProduct.images.splice(idx + 1, 0, m);
+          renderEditorImages();
+        });
+        actions.appendChild(rightBtn);
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'btn btn-sm btn-danger';
+        delBtn.style.marginLeft = 'auto';
+        delBtn.textContent = 'Ta bort';
+        delBtn.addEventListener('click', () => {
+          editorProduct.images.splice(idx, 1);
+          renderEditorImages();
+        });
+        actions.appendChild(delBtn);
+
+        body.appendChild(actions);
+        card.appendChild(body);
+        grid.appendChild(card);
+      });
+
+      updateCardPreview();
+    }
+
+    function updateCardPreview() {
+      const imgEl = document.getElementById('prev-img') as HTMLImageElement | null;
+      const badgeEl = document.getElementById('prev-badge');
+      const statusEl = document.getElementById('prev-status');
+      const photosEl = document.getElementById('prev-photos');
+      const catEl = document.getElementById('prev-category');
+      const warEl = document.getElementById('prev-warranty');
+      const titleEl = document.getElementById('prev-title');
+      const descEl = document.getElementById('prev-desc');
+      const priceEl = document.getElementById('prev-price');
+
+      if (imgEl) imgEl.src = resolvePreviewUrl(editorProduct.images[0] ?? '');
+      if (badgeEl) {
+        if (editorProduct.badge?.trim()) {
+          badgeEl.textContent = editorProduct.badge.trim();
+          badgeEl.removeAttribute('hidden');
+        } else {
+          badgeEl.setAttribute('hidden', '');
+        }
+      }
+      if (statusEl) {
+        statusEl.textContent = statusLabelMap.get(editorProduct.status) ?? editorProduct.status;
+      }
+      if (photosEl) {
+        if (editorProduct.images.length > 1) {
+          photosEl.textContent = `${editorProduct.images.length} bilder`;
+          photosEl.removeAttribute('hidden');
+        } else {
+          photosEl.setAttribute('hidden', '');
+        }
+      }
+      if (catEl) catEl.textContent = categoryLabelMap.get(editorProduct.category) ?? editorProduct.category;
+      if (warEl) warEl.textContent = editorProduct.warranty ? `✓ ${editorProduct.warranty}` : '';
+      if (titleEl) titleEl.textContent = editorProduct.title || 'Produktnamn';
+      if (descEl) descEl.textContent = editorProduct.shortDescription || 'Kort beskrivning visas här...';
+      if (priceEl) {
+        priceEl.replaceChildren();
+        if (editorProduct.originalPrice && editorProduct.originalPrice > editorProduct.price) {
+          const s = document.createElement('s');
+          s.textContent = `${editorProduct.originalPrice} kr`;
+          priceEl.appendChild(s);
+        }
+        priceEl.appendChild(document.createTextNode(`${editorProduct.price || 0} kr`));
+      }
+    }
+
+    function openEditor(index: number | null) {
+      editingIndex = index;
+      editingOriginalSlug = index !== null ? draftProducts[index].slug : null;
+      editorProduct = index !== null ? structuredClone(draftProducts[index]) : createBlankProduct();
+      if (!editorProduct.i18n) editorProduct.i18n = {};
+      if (!editorProduct.i18n.en) editorProduct.i18n.en = {};
+
+      const modalTitle = document.getElementById('editor-modal-title');
+      if (modalTitle) {
+        modalTitle.textContent = index !== null ? `Redigera: ${editorProduct.title}` : 'Lägg till ny produkt';
+      }
+
+      const errorBox = document.getElementById('editor-errors');
+      if (errorBox) {
+        errorBox.setAttribute('hidden', '');
+        errorBox.replaceChildren();
+      }
+
+      const titleIn = document.getElementById('ed-title') as HTMLInputElement;
+      const slugIn = document.getElementById('ed-slug') as HTMLInputElement;
+      const slugPrev = document.getElementById('ed-slug-preview');
+      const priceIn = document.getElementById('ed-price') as HTMLInputElement;
+      const origPriceIn = document.getElementById('ed-original-price') as HTMLInputElement;
+      const catIn = document.getElementById('ed-category') as HTMLSelectElement;
+      const statusIn = document.getElementById('ed-status') as HTMLSelectElement;
+      const badgeIn = document.getElementById('ed-badge') as HTMLInputElement;
+      const condIn = document.getElementById('ed-condition') as HTMLInputElement;
+      const warIn = document.getElementById('ed-warranty') as HTMLInputElement;
+      const archIn = document.getElementById('ed-archived') as HTMLInputElement;
+      const shortDescIn = document.getElementById('ed-short-desc') as HTMLTextAreaElement;
+      const shortCountEl = document.getElementById('ed-short-desc-count');
+      const folderIn = document.getElementById('ed-upload-folder') as HTMLInputElement;
+
+      titleIn.value = editorProduct.title;
+      slugIn.value = editorProduct.slug;
+      if (slugPrev) slugPrev.textContent = `/produkter/${editorProduct.slug || '...'}/`;
+      priceIn.value = String(editorProduct.price ?? '');
+      origPriceIn.value = editorProduct.originalPrice ? String(editorProduct.originalPrice) : '';
+      catIn.value = editorProduct.category;
+      statusIn.value = editorProduct.status;
+      badgeIn.value = editorProduct.badge ?? '';
+      condIn.value = editorProduct.condition;
+      warIn.value = editorProduct.warranty;
+      archIn.checked = Boolean(editorProduct.archived);
+      shortDescIn.value = editorProduct.shortDescription;
+      if (shortCountEl) shortCountEl.textContent = `${shortDescIn.value.length} tecken`;
+      folderIn.value = suggestImageFolder(editorProduct);
+
+      renderPresetChips('badge-presets', BADGE_PRESETS, 'ed-badge', (v) => { editorProduct.badge = v; });
+      renderPresetChips('condition-presets', CONDITION_PRESETS, 'ed-condition', (v) => { editorProduct.condition = v; });
+      renderPresetChips('warranty-presets', WARRANTY_PRESETS, 'ed-warranty', (v) => { editorProduct.warranty = v; });
+
+      renderStringArrayBuilder('ed-desc-list', editorProduct.description, true, 'Stycke i produktbeskrivningen...', (next) => {
+        editorProduct.description = next;
+      });
+      renderStringArrayBuilder('ed-features-list', editorProduct.features, false, 'Egenskap / vad som ingår...', (next) => {
+        editorProduct.features = next;
+      });
+      renderSpecsBuilder('ed-specs-list', editorProduct.specs, (next) => {
+        editorProduct.specs = next;
+      });
+
+      // English fields
+      const en = editorProduct.i18n.en!;
+      if (!en.description) en.description = [];
+      if (!en.features) en.features = [];
+      if (!en.specs) en.specs = [];
+
+      (document.getElementById('ed-en-title') as HTMLInputElement).value = en.title ?? '';
+      (document.getElementById('ed-en-badge') as HTMLInputElement).value = en.badge ?? '';
+      (document.getElementById('ed-en-warranty') as HTMLInputElement).value = en.warranty ?? '';
+      (document.getElementById('ed-en-condition') as HTMLInputElement).value = en.condition ?? '';
+      (document.getElementById('ed-en-short-desc') as HTMLTextAreaElement).value = en.shortDescription ?? '';
+
+      renderStringArrayBuilder('ed-en-desc-list', en.description, true, 'English paragraph...', (next) => {
+        en.description = next;
+      });
+      renderStringArrayBuilder('ed-en-features-list', en.features, false, 'English feature...', (next) => {
+        en.features = next;
+      });
+      renderSpecsBuilder('ed-en-specs-list', en.specs, (next) => {
+        en.specs = next;
+      });
+
+      renderEditorImages();
+      switchEditorTab('core');
+      document.getElementById('editor-modal')?.removeAttribute('hidden');
+      titleIn.focus();
+    }
+
+    function closeEditor() {
+      document.getElementById('editor-modal')?.setAttribute('hidden', '');
+    }
+
+    function bindEditorInputs() {
+      const bindInput = (id: string, handler: (val: string) => void) => {
+        document.getElementById(id)?.addEventListener('input', (e) => {
+          handler((e.target as HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement).value);
+          updateCardPreview();
+        });
+      };
+
+      bindInput('ed-title', (v) => { editorProduct.title = v; });
+      bindInput('ed-slug', (v) => {
+        editorProduct.slug = v;
+        const prev = document.getElementById('ed-slug-preview');
+        if (prev) prev.textContent = `/produkter/${v.trim() || '...'}/`;
+      });
+      bindInput('ed-price', (v) => { editorProduct.price = Number(v); });
+      bindInput('ed-original-price', (v) => {
+        editorProduct.originalPrice = v.trim() === '' ? undefined : Number(v);
+      });
+      document.getElementById('ed-category')?.addEventListener('change', (e) => {
+        editorProduct.category = (e.target as HTMLSelectElement).value as ProductCategory;
+        updateCardPreview();
+      });
+      document.getElementById('ed-status')?.addEventListener('change', (e) => {
+        editorProduct.status = (e.target as HTMLSelectElement).value as ProductStatus;
+        updateCardPreview();
+      });
+      bindInput('ed-badge', (v) => { editorProduct.badge = v; });
+      bindInput('ed-condition', (v) => { editorProduct.condition = v; });
+      bindInput('ed-warranty', (v) => { editorProduct.warranty = v; });
+      document.getElementById('ed-archived')?.addEventListener('change', (e) => {
+        editorProduct.archived = (e.target as HTMLInputElement).checked;
+      });
+      bindInput('ed-short-desc', (v) => {
+        editorProduct.shortDescription = v;
+        const cnt = document.getElementById('ed-short-desc-count');
+        if (cnt) cnt.textContent = `${v.length} tecken`;
+      });
+
+      // English inputs
+      bindInput('ed-en-title', (v) => { editorProduct.i18n!.en!.title = v; });
+      bindInput('ed-en-badge', (v) => { editorProduct.i18n!.en!.badge = v; });
+      bindInput('ed-en-warranty', (v) => { editorProduct.i18n!.en!.warranty = v; });
+      bindInput('ed-en-condition', (v) => { editorProduct.i18n!.en!.condition = v; });
+      bindInput('ed-en-short-desc', (v) => { editorProduct.i18n!.en!.shortDescription = v; });
+
+      document.getElementById('btn-gen-slug')?.addEventListener('click', () => {
+        const generated = slugifyProductTitle(editorProduct.title);
+        editorProduct.slug = generated;
+        const slugIn = document.getElementById('ed-slug') as HTMLInputElement;
+        slugIn.value = generated;
+        const prev = document.getElementById('ed-slug-preview');
+        if (prev) prev.textContent = `/produkter/${generated || '...'}/`;
+        const folderIn = document.getElementById('ed-upload-folder') as HTMLInputElement | null;
+        if (folderIn) folderIn.value = suggestImageFolder(editorProduct);
+      });
+
+      // Dynamic list add buttons
+      document.getElementById('btn-add-desc')?.addEventListener('click', () => {
+        editorProduct.description.push('');
+        renderStringArrayBuilder('ed-desc-list', editorProduct.description, true, 'Stycke i produktbeskrivningen...', (n) => { editorProduct.description = n; });
+      });
+      document.getElementById('btn-add-feature')?.addEventListener('click', () => {
+        editorProduct.features.push('');
+        renderStringArrayBuilder('ed-features-list', editorProduct.features, false, 'Egenskap / vad som ingår...', (n) => { editorProduct.features = n; });
+      });
+      document.getElementById('btn-add-spec')?.addEventListener('click', () => {
+        editorProduct.specs.push({ label: '', value: '' });
+        renderSpecsBuilder('ed-specs-list', editorProduct.specs, (n) => { editorProduct.specs = n; });
+      });
+
+      document.querySelectorAll('[data-spec-tpl]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const tplKey = (btn as HTMLElement).dataset.specTpl ?? '';
+          const tpl = SPEC_TEMPLATES[tplKey];
+          if (!tpl) return;
+          editorProduct.specs = structuredClone(tpl);
+          renderSpecsBuilder('ed-specs-list', editorProduct.specs, (n) => { editorProduct.specs = n; });
+        });
+      });
+
+      // English dynamic list add buttons
+      document.getElementById('btn-add-en-desc')?.addEventListener('click', () => {
+        editorProduct.i18n!.en!.description!.push('');
+        renderStringArrayBuilder('ed-en-desc-list', editorProduct.i18n!.en!.description!, true, 'English paragraph...', (n) => { editorProduct.i18n!.en!.description = n; });
+      });
+      document.getElementById('btn-add-en-feature')?.addEventListener('click', () => {
+        editorProduct.i18n!.en!.features!.push('');
+        renderStringArrayBuilder('ed-en-features-list', editorProduct.i18n!.en!.features!, false, 'English feature...', (n) => { editorProduct.i18n!.en!.features = n; });
+      });
+      document.getElementById('btn-add-en-spec')?.addEventListener('click', () => {
+        editorProduct.i18n!.en!.specs!.push({ label: '', value: '' });
+        renderSpecsBuilder('ed-en-specs-list', editorProduct.i18n!.en!.specs!, (n) => { editorProduct.i18n!.en!.specs = n; });
+      });
+
+      document.getElementById('btn-copy-sv-to-en')?.addEventListener('click', () => {
+        const en = editorProduct.i18n!.en!;
+        if (!en.title) en.title = editorProduct.title;
+        if (!en.badge && editorProduct.badge) en.badge = editorProduct.badge;
+        if (!en.condition) en.condition = editorProduct.condition;
+        if (!en.warranty) en.warranty = editorProduct.warranty;
+        if (!en.shortDescription) en.shortDescription = editorProduct.shortDescription;
+        if (!en.description || en.description.length === 0) en.description = [...editorProduct.description];
+        if (!en.features || en.features.length === 0) en.features = [...editorProduct.features];
+        if (!en.specs || en.specs.length === 0) en.specs = structuredClone(editorProduct.specs);
+
+        (document.getElementById('ed-en-title') as HTMLInputElement).value = en.title ?? '';
+        (document.getElementById('ed-en-badge') as HTMLInputElement).value = en.badge ?? '';
+        (document.getElementById('ed-en-warranty') as HTMLInputElement).value = en.warranty ?? '';
+        (document.getElementById('ed-en-condition') as HTMLInputElement).value = en.condition ?? '';
+        (document.getElementById('ed-en-short-desc') as HTMLTextAreaElement).value = en.shortDescription ?? '';
+        renderStringArrayBuilder('ed-en-desc-list', en.description!, true, 'English paragraph...', (n) => { en.description = n; });
+        renderStringArrayBuilder('ed-en-features-list', en.features!, false, 'English feature...', (n) => { en.features = n; });
+        renderSpecsBuilder('ed-en-specs-list', en.specs!, (n) => { en.specs = n; });
+        showToast('Svensk struktur kopierad till EN');
+      });
+
+      // Tabs
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const tab = (btn as HTMLElement).dataset.tab;
+          if (tab) switchEditorTab(tab);
+        });
+      });
+
+      // Manual image path
+      document.getElementById('btn-add-manual-image')?.addEventListener('click', () => {
+        const input = document.getElementById('ed-manual-image-path') as HTMLInputElement;
+        const val = input.value.trim();
+        if (!val) return;
+        if (!editorProduct.images.includes(val)) {
+          editorProduct.images.push(val);
+        }
+        input.value = '';
+        renderEditorImages();
+      });
+
+      // Image upload dropzone
+      const dropzone = document.getElementById('image-dropzone');
+      const fileInput = document.getElementById('ed-image-file-input') as HTMLInputElement | null;
+
+      async function handleUploadedFiles(files: FileList | null) {
+        if (!files || files.length === 0) return;
+        const folderInput = (document.getElementById('ed-upload-folder') as HTMLInputElement).value.trim();
+        const rawFolder = folderInput || suggestImageFolder(editorProduct);
+        const normalizedFolder = (`/${rawFolder.replace(/^\/+|\/+$/g, '')}`);
+        const compress = (document.getElementById('ed-compress-images') as HTMLInputElement).checked;
+
+        let addedCount = 0;
+        for (const file of Array.from(files)) {
+          if (!file.type.startsWith('image/')) continue;
+          const processed = await processImageFileForUpload(file, { compress });
+          const cleanName = sanitizeUploadFileName(processed.fileName);
+          const targetPath = `${normalizedFolder}/${cleanName}`;
+
+          const uploadRecord: PendingImageUpload = {
+            path: targetPath,
+            fileName: cleanName,
+            mimeType: processed.mimeType,
+            base64: processed.base64,
+            previewDataUrl: processed.previewDataUrl,
+            sizeBytes: processed.sizeBytes,
+            createdAt: Date.now(),
+          };
+          pendingUploads.set(targetPath, uploadRecord);
+          await savePendingUpload(uploadRecord);
+
+          if (!editorProduct.images.includes(targetPath)) {
+            editorProduct.images.push(targetPath);
+          }
+          addedCount++;
+        }
+
+        if (addedCount > 0) {
+          renderEditorImages();
+          updateStatusPills();
+          showToast(`${addedCount} bild(er) köade för uppladdning`);
+        }
+      }
+
+      dropzone?.addEventListener('click', () => fileInput?.click());
+      dropzone?.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          fileInput?.click();
+        }
+      });
+      dropzone?.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropzone.classList.add('is-dragover');
+      });
+      dropzone?.addEventListener('dragleave', () => dropzone.classList.remove('is-dragover'));
+      dropzone?.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropzone.classList.remove('is-dragover');
+        void handleUploadedFiles(e.dataTransfer?.files ?? null);
+      });
+      fileInput?.addEventListener('change', () => {
+        void handleUploadedFiles(fileInput.files);
+        fileInput.value = '';
+      });
+
+      // Save & Cancel
+      document.getElementById('editor-close-x')?.addEventListener('click', closeEditor);
+      document.getElementById('editor-cancel-btn')?.addEventListener('click', closeEditor);
+
+      document.getElementById('editor-save-btn')?.addEventListener('click', () => {
+        const errors = validateProduct(editorProduct, draftProducts, editingOriginalSlug);
+        const errorBox = document.getElementById('editor-errors');
+        if (errors.length > 0) {
+          if (errorBox) {
+            errorBox.replaceChildren();
+            const heading = document.createElement('strong');
+            heading.textContent = 'Korrigera följande innan du sparar:';
+            errorBox.appendChild(heading);
+            const ul = document.createElement('ul');
+            for (const err of errors) {
+              const li = document.createElement('li');
+              li.textContent = err;
+              ul.appendChild(li);
+            }
+            errorBox.appendChild(ul);
+            errorBox.removeAttribute('hidden');
+            errorBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+          return;
+        }
+
+        const cleaned = cleanProductForSave(editorProduct);
+        if (editingIndex !== null) {
+          draftProducts[editingIndex] = cleaned;
+          showToast(`Sparade "${cleaned.title}" i utkast`);
+        } else {
+          draftProducts.unshift(cleaned);
+          showToast(`Lade till "${cleaned.title}" i utkast`);
+        }
+
+        persistDraft();
+        renderProductList();
+        closeEditor();
+      });
+    }
+
+    // --- EXISTING IMAGE PICKER ---
+    function renderImagePicker() {
+      const grid = document.getElementById('picker-grid');
+      if (!grid) return;
+      const query = ((document.getElementById('picker-search') as HTMLInputElement | null)?.value ?? '').trim().toLowerCase();
+      const showAll = (document.getElementById('picker-show-all') as HTMLInputElement | null)?.checked ?? false;
+
+      const entries = Object.entries(existingImages)
+        .filter(([path]) => (showAll ? true : path.startsWith('/img/products/')))
+        .filter(([path]) => (!query ? true : path.toLowerCase().includes(query)))
+        .sort(([a], [b]) => a.localeCompare(b));
+
+      grid.replaceChildren();
+      if (entries.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'empty-state';
+        empty.style.gridColumn = '1 / -1';
+        empty.textContent = 'Inga bilder matchar sökningen.';
+        grid.appendChild(empty);
+        return;
+      }
+
+      for (const [path, url] of entries) {
+        const isSelected = editorProduct.images.includes(path);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `picker-item${isSelected ? ' is-selected' : ''}`;
+
+        const img = document.createElement('img');
+        img.src = url;
+        img.alt = path;
+        img.loading = 'lazy';
+        btn.appendChild(img);
+
+        const label = document.createElement('span');
+        label.textContent = path.replace(/^\/img\/products\//, '');
+        btn.appendChild(label);
+
+        btn.addEventListener('click', () => {
+          if (editorProduct.images.includes(path)) {
+            editorProduct.images = editorProduct.images.filter((p) => p !== path);
+          } else {
+            editorProduct.images.push(path);
+          }
+          renderEditorImages();
+          renderImagePicker();
+        });
+
+        grid.appendChild(btn);
+      }
+    }
+
+    // --- DELETE MODAL ---
+    function openDeleteModal(index: number) {
+      pendingDeleteIndex = index;
+      const prod = draftProducts[index];
+      const textEl = document.getElementById('delete-confirm-text');
+      if (textEl) {
+        textEl.textContent = `Är du säker på att du vill ta bort "${prod.title}" (${prod.slug}) från produktlistan?`;
+      }
+      document.getElementById('delete-modal')?.removeAttribute('hidden');
+    }
+
+    function closeDeleteModal() {
+      pendingDeleteIndex = null;
+      document.getElementById('delete-modal')?.setAttribute('hidden', '');
+    }
+
+    // --- EXPORT MODAL ---
+    function openExportModal() {
+      const cleaned = draftProducts.map(cleanProductForSave);
+      const jsonText = JSON.stringify(cleaned, null, 2) + '\n';
+      const textarea = document.getElementById('export-json-textarea') as HTMLTextAreaElement | null;
+      if (textarea) textarea.value = jsonText;
+
+      const uploadsSection = document.getElementById('export-uploads-section');
+      const uploadsList = document.getElementById('export-uploads-list');
+      if (uploadsSection && uploadsList) {
+        uploadsList.replaceChildren();
+        if (pendingUploads.size > 0) {
+          uploadsSection.removeAttribute('hidden');
+          for (const upload of pendingUploads.values()) {
+            const row = document.createElement('div');
+            row.className = 'array-item-row';
+            row.style.alignItems = 'center';
+            row.style.justifyContent = 'space-between';
+
+            const info = document.createElement('span');
+            info.style.fontSize = '12px';
+            info.style.fontFamily = 'ui-monospace, monospace';
+            info.textContent = `src/assets${upload.path} (${Math.round(upload.sizeBytes / 1024)} KB)`;
+            row.appendChild(info);
+
+            const dlBtn = document.createElement('button');
+            dlBtn.type = 'button';
+            dlBtn.className = 'btn btn-sm';
+            dlBtn.textContent = 'Ladda ner bild';
+            dlBtn.addEventListener('click', () => {
+              const a = document.createElement('a');
+              a.href = upload.previewDataUrl;
+              a.download = upload.fileName;
+              a.click();
+            });
+            row.appendChild(dlBtn);
+            uploadsList.appendChild(row);
+          }
+        } else {
+          uploadsSection.setAttribute('hidden', '');
+        }
+      }
+
+      document.getElementById('export-modal')?.removeAttribute('hidden');
+    }
+
+    // --- APP BOOTSTRAP & AUTH ---
+    let appInitialized = false;
+
+    async function initAdminWorkspace() {
+      if (!appInitialized) {
+        appInitialized = true;
+        try {
+          const savedUploads = await getAllPendingUploads();
+          pendingUploads = new Map(savedUploads.map((u) => [u.path, u]));
+        } catch {
+          pendingUploads = new Map();
+        }
+
+        bindEditorInputs();
+
+        document.getElementById('filter-search')?.addEventListener('input', renderProductList);
+        document.getElementById('filter-category')?.addEventListener('change', renderProductList);
+        document.getElementById('filter-status')?.addEventListener('change', renderProductList);
+        document.getElementById('filter-archive')?.addEventListener('change', renderProductList);
+
+        document.getElementById('btn-new-product')?.addEventListener('click', () => openEditor(null));
+        document.getElementById('btn-export-json')?.addEventListener('click', openExportModal);
+        document.getElementById('btn-publish-github')?.addEventListener('click', () => {
+          showToast('GitHub API-publicering aktiveras i Steg 6. Använd "Exportera JSON" så länge.');
+        });
+
+        document.getElementById('btn-reset-draft')?.addEventListener('click', async () => {
+          if (!window.confirm('Återställa alla lokala ändringar och köade bilder till live-versionen?')) return;
+          clearProductsDraft();
+          await clearAllPendingUploads();
+          pendingUploads.clear();
+          draftProducts = structuredClone(initialProducts);
+          updateStatusPills();
+          renderProductList();
+          showToast('Utkast återställt');
+        });
+
+        document.getElementById('btn-open-image-picker')?.addEventListener('click', () => {
+          renderImagePicker();
+          document.getElementById('image-picker-modal')?.removeAttribute('hidden');
+        });
+        document.getElementById('picker-close-btn')?.addEventListener('click', () => {
+          document.getElementById('image-picker-modal')?.setAttribute('hidden', '');
+        });
+        document.getElementById('picker-search')?.addEventListener('input', renderImagePicker);
+        document.getElementById('picker-show-all')?.addEventListener('change', renderImagePicker);
+
+        document.getElementById('delete-cancel-x')?.addEventListener('click', closeDeleteModal);
+        document.getElementById('delete-cancel-btn')?.addEventListener('click', closeDeleteModal);
+        document.getElementById('delete-confirm-btn')?.addEventListener('click', async () => {
+          if (pendingDeleteIndex === null) return;
+          const [removed] = draftProducts.splice(pendingDeleteIndex, 1);
+          // Clean up any pending uploads that are no longer referenced by any product
+          const stillReferenced = new Set(draftProducts.flatMap((p) => p.images));
+          for (const imgPath of removed.images) {
+            if (pendingUploads.has(imgPath) && !stillReferenced.has(imgPath)) {
+              pendingUploads.delete(imgPath);
+              await deletePendingUpload(imgPath);
+            }
+          }
+          closeDeleteModal();
+          persistDraft();
+          renderProductList();
+          showToast(`Tog bort "${removed.title}"`);
+        });
+
+        document.getElementById('export-close-btn')?.addEventListener('click', () => {
+          document.getElementById('export-modal')?.setAttribute('hidden', '');
+        });
+        document.getElementById('btn-copy-json')?.addEventListener('click', async () => {
+          const text = (document.getElementById('export-json-textarea') as HTMLTextAreaElement).value;
+          await navigator.clipboard.writeText(text);
+          showToast('products.json kopierad till urklipp');
+        });
+        document.getElementById('btn-download-json')?.addEventListener('click', () => {
+          const text = (document.getElementById('export-json-textarea') as HTMLTextAreaElement).value;
+          const blob = new Blob([text], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'products.json';
+          a.click();
+          URL.revokeObjectURL(url);
+        });
+      }
+
+      updateStatusPills();
+      renderProductList();
     }
 
     function showApp() {
-      if (gateSection) gateSection.setAttribute('hidden', '');
-      if (appSection) appSection.removeAttribute('hidden');
+      gateSection?.setAttribute('hidden', '');
+      appSection?.removeAttribute('hidden');
       if (errorEl) errorEl.textContent = '';
+      void initAdminWorkspace();
     }
 
     function showGate() {
-      if (appSection) appSection.setAttribute('hidden', '');
-      if (gateSection) gateSection.removeAttribute('hidden');
+      appSection?.setAttribute('hidden', '');
+      gateSection?.removeAttribute('hidden');
       if (passwordInput) {
         passwordInput.value = '';
         passwordInput.focus();
