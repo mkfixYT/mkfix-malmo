@@ -21,7 +21,7 @@ const existingImagesJson = safeJson(existingImages);
   <meta name="robots" content="noindex, nofollow" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <title>mkFix Admin – Produkthantering</title>
-  <style>
+  <style is:global>
     :root {
       --bg: #0b0f17;
       --surface: #131a26;
@@ -41,6 +41,8 @@ const existingImagesJson = safeJson(existingImages);
     }
 
     * { box-sizing: border-box; }
+
+    img { max-width: 100%; display: block; }
 
     body {
       margin: 0;
