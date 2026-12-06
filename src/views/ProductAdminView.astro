@@ -791,12 +791,8 @@ const existingImagesJson = safeJson(existingImages);
         <div class="topbar-actions">
           <button type="button" id="btn-new-product" class="btn btn-primary">+ Ny produkt</button>
           <button type="button" id="btn-export-json" class="btn">Exportera JSON</button>
-          <button
-            type="button"
-            id="btn-publish-github"
-            class="btn btn-success"
-            title="GitHub-publicering kopplas in i Steg 6"
-          >
+          <button type="button" id="btn-github-settings" class="btn">GitHub-inställningar</button>
+          <button type="button" id="btn-publish-github" class="btn btn-success">
             Publicera till GitHub
           </button>
           <button type="button" id="btn-reset-draft" class="btn btn-danger" hidden>Återställ utkast</button>
@@ -1177,6 +1173,118 @@ const existingImagesJson = safeJson(existingImages);
       </div>
     </div>
 
+    <!-- GITHUB SETTINGS MODAL -->
+    <div id="github-settings-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-label="GitHub-inställningar">
+      <div class="modal-dialog modal-sm">
+        <div class="modal-header">
+          <h2>GitHub-publicering</h2>
+          <button type="button" id="gh-settings-close-x" class="btn btn-sm">Stäng</button>
+        </div>
+        <div class="modal-body">
+          <p class="field-hint" style="margin:0 0 14px;">
+            Skapa en <strong>Fine-Grained Personal Access Token</strong> på GitHub med enbart behörighet
+            <strong>Contents: Read and write</strong> för ditt repo. Token sparas endast i din webbläsare.
+          </p>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="field-label" for="gh-owner">Ägare (Owner)</label>
+              <input type="text" id="gh-owner" placeholder="mkfixYT" />
+            </div>
+            <div class="form-group">
+              <label class="field-label" for="gh-repo">Repository</label>
+              <input type="text" id="gh-repo" placeholder="mkfix-malmo" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="field-label" for="gh-branch">Branch</label>
+            <input type="text" id="gh-branch" placeholder="main" />
+          </div>
+          <div class="form-group">
+            <label class="field-label" for="gh-token">GitHub Fine-Grained PAT</label>
+            <input type="password" id="gh-token" autocomplete="off" placeholder="github_pat_..." />
+            <div class="field-hint" id="gh-token-status"></div>
+          </div>
+          <div class="form-group">
+            <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:13px;">
+              <input type="checkbox" id="gh-encrypt-token" checked style="width:auto;" />
+              <span>Kryptera token med administratörslösenordet (AES-GCM)</span>
+            </label>
+          </div>
+          <div class="form-group" id="gh-encrypt-pw-group" hidden>
+            <label class="field-label" for="gh-encrypt-pw">Bekräfta administratörslösenord för kryptering/dekryptering</label>
+            <input type="password" id="gh-encrypt-pw" autocomplete="current-password" placeholder="Ange administratörslösenord..." />
+          </div>
+          <div id="gh-test-result" class="validation-box" hidden style="margin-bottom:0;"></div>
+        </div>
+        <div class="modal-footer" style="justify-content:space-between; flex-wrap:wrap;">
+          <button type="button" id="btn-gh-clear-token" class="btn btn-danger btn-sm">Rensa token</button>
+          <div style="display:flex; gap:8px;">
+            <button type="button" id="btn-gh-test" class="btn">Testa anslutning</button>
+            <button type="button" id="btn-gh-save" class="btn btn-primary">Spara</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PUBLISH CONFIRMATION MODAL -->
+    <div id="publish-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-label="Publicera till GitHub">
+      <div class="modal-dialog modal-md">
+        <div class="modal-header">
+          <h2>Publicera ändringar till GitHub</h2>
+          <button type="button" id="pub-close-x" class="btn btn-sm">Stäng</button>
+        </div>
+        <div class="modal-body">
+          <div id="pub-summary-box" class="array-section">
+            <div class="array-section-header">
+              <h3>Sammanfattning av commit</h3>
+            </div>
+            <p id="pub-summary-text" style="margin:0; font-size:14px;"></p>
+          </div>
+
+          <div class="form-group">
+            <label class="field-label" for="pub-commit-message">Commit-meddelande</label>
+            <input type="text" id="pub-commit-message" value="Update products via admin UI" />
+          </div>
+
+          <div id="pub-decrypt-group" class="form-group" hidden>
+            <label class="field-label" for="pub-decrypt-pw">Ange administratörslösenord för att låsa upp din krypterade GitHub-token</label>
+            <input type="password" id="pub-decrypt-pw" autocomplete="current-password" placeholder="Ange lösenord..." />
+          </div>
+
+          <div id="pub-unused-images-box" class="array-section" hidden>
+            <div class="array-section-header">
+              <h3>Oanvända produktbilder</h3>
+              <button type="button" id="btn-pub-select-all-unused" class="btn btn-sm">Markera alla</button>
+            </div>
+            <p class="field-hint" style="margin:0 0 8px;">
+              Dessa bilder under <code>src/assets/img/products/</code> används inte längre. Markera de du vill radera från repot i samma commit:
+            </p>
+            <div id="pub-unused-images-list" class="array-items"></div>
+          </div>
+
+          <div id="pub-progress-box" class="array-section" hidden>
+            <p id="pub-progress-text" style="margin:0; font-weight:600; color:var(--accent);"></p>
+          </div>
+
+          <div id="pub-error-box" class="validation-box" hidden style="margin-bottom:0;"></div>
+
+          <div id="pub-success-box" class="array-section" hidden style="border-color: rgba(52, 211, 153, 0.45); background: var(--success-bg);">
+            <p style="margin:0 0 8px; font-weight:700; color:var(--success);">
+              Publicerat! GitHub Actions bygger nu om sidan (~2–3 minuter).
+            </p>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <a id="pub-commit-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-sm">Visa commit på GitHub</a>
+              <a id="pub-actions-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">Följ bygge i GitHub Actions</a>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" id="pub-cancel-btn" class="btn">Stäng</button>
+          <button type="button" id="pub-confirm-btn" class="btn btn-success">Skapa commit &amp; publicera</button>
+        </div>
+      </div>
+    </div>
+
     <div id="toast-banner" class="toast-banner" hidden></div>
   </div>
 
@@ -1216,6 +1324,15 @@ const existingImagesJson = safeJson(existingImages);
       validateProduct,
       type PendingImageUpload,
     } from '../utils/adminProducts';
+    import {
+      clearGitHubToken,
+      findUnusedProductImages,
+      loadGitHubSettings,
+      publishProductsToGitHub,
+      resolveStoredGitHubToken,
+      saveGitHubSettings,
+      testGitHubConnection,
+    } from '../utils/githubPublish';
 
     function parseJsonScript<T>(id: string, fallback: T): T {
       const el = document.getElementById(id);
@@ -1241,11 +1358,12 @@ const existingImagesJson = safeJson(existingImages);
     const pwHash = root?.dataset.pwHash ?? '';
     const isConfigured = root?.dataset.authConfigured === '1';
 
-    const initialProducts = parseJsonScript<RawProduct[]>('admin-initial-products', []);
+    let initialProducts = parseJsonScript<RawProduct[]>('admin-initial-products', []);
     const existingImages = parseJsonScript<Record<string, string>>('admin-existing-images', {});
 
     let draftProducts: RawProduct[] = loadProductsDraft() ?? structuredClone(initialProducts);
     let pendingUploads = new Map<string, PendingImageUpload>();
+    let sessionAdminPassword: string | null = null;
     let editingIndex: number | null = null;
     let editingOriginalSlug: string | null = null;
     let editorProduct: RawProduct = createBlankProduct();
@@ -2358,8 +2476,214 @@ const existingImagesJson = safeJson(existingImages);
 
         document.getElementById('btn-new-product')?.addEventListener('click', () => openEditor(null));
         document.getElementById('btn-export-json')?.addEventListener('click', openExportModal);
-        document.getElementById('btn-publish-github')?.addEventListener('click', () => {
-          showToast('GitHub API-publicering aktiveras i Steg 6. Använd "Exportera JSON" så länge.');
+        document.getElementById('btn-github-settings')?.addEventListener('click', openGitHubSettingsModal);
+        document.getElementById('btn-publish-github')?.addEventListener('click', openPublishModal);
+
+        // GitHub Settings Modal Handlers
+        document.getElementById('gh-settings-close-x')?.addEventListener('click', () => {
+          document.getElementById('github-settings-modal')?.setAttribute('hidden', '');
+        });
+        document.getElementById('gh-encrypt-token')?.addEventListener('change', () => {
+          const encryptChecked = (document.getElementById('gh-encrypt-token') as HTMLInputElement).checked;
+          const pwGroup = document.getElementById('gh-encrypt-pw-group');
+          if (pwGroup) {
+            if (encryptChecked && !sessionAdminPassword) {
+              pwGroup.removeAttribute('hidden');
+            } else {
+              pwGroup.setAttribute('hidden', '');
+            }
+          }
+        });
+        document.getElementById('btn-gh-clear-token')?.addEventListener('click', () => {
+          clearGitHubToken();
+          (document.getElementById('gh-token') as HTMLInputElement).value = '';
+          const statusEl = document.getElementById('gh-token-status');
+          if (statusEl) statusEl.textContent = 'Ingen token sparad.';
+          showToast('Sparad GitHub-token rensad');
+        });
+        document.getElementById('btn-gh-test')?.addEventListener('click', async () => {
+          const resultBox = document.getElementById('gh-test-result');
+          const owner = (document.getElementById('gh-owner') as HTMLInputElement).value.trim();
+          const repo = (document.getElementById('gh-repo') as HTMLInputElement).value.trim();
+          const branch = (document.getElementById('gh-branch') as HTMLInputElement).value.trim();
+          const rawToken = (document.getElementById('gh-token') as HTMLInputElement).value.trim();
+          const manualPw = (document.getElementById('gh-encrypt-pw') as HTMLInputElement).value;
+
+          if (resultBox) {
+            resultBox.setAttribute('hidden', '');
+            resultBox.style.background = '';
+            resultBox.style.borderColor = '';
+            resultBox.style.color = '';
+          }
+
+          try {
+            let tokenToUse = rawToken;
+            if (!tokenToUse) {
+              const stored = loadGitHubSettings();
+              const resolved = await resolveStoredGitHubToken(stored, sessionAdminPassword ?? (manualPw || undefined));
+              if (resolved.needsPasswordForEncryptedToken) {
+                document.getElementById('gh-encrypt-pw-group')?.removeAttribute('hidden');
+                throw new Error('Ange administratörslösenordet för att låsa upp den sparade krypterade token.');
+              }
+              tokenToUse = resolved.token ?? '';
+            }
+            if (!tokenToUse) {
+              throw new Error('Ange en GitHub Fine-Grained PAT för att testa.');
+            }
+            const info = await testGitHubConnection({ owner, repo, branch }, tokenToUse);
+            if (resultBox) {
+              resultBox.style.background = 'var(--success-bg)';
+              resultBox.style.borderColor = 'rgba(52, 211, 153, 0.45)';
+              resultBox.style.color = 'var(--success)';
+              resultBox.textContent = `Anslutning OK: ${info.fullName} (${info.branchName} @ ${info.commitSha.slice(0, 7)})`;
+              resultBox.removeAttribute('hidden');
+            }
+          } catch (err) {
+            if (resultBox) {
+              resultBox.textContent = err instanceof Error ? err.message : 'Kunde inte ansluta till GitHub.';
+              resultBox.removeAttribute('hidden');
+            }
+          }
+        });
+        document.getElementById('btn-gh-save')?.addEventListener('click', async () => {
+          const resultBox = document.getElementById('gh-test-result');
+          const owner = (document.getElementById('gh-owner') as HTMLInputElement).value.trim();
+          const repo = (document.getElementById('gh-repo') as HTMLInputElement).value.trim();
+          const branch = (document.getElementById('gh-branch') as HTMLInputElement).value.trim();
+          const rawToken = (document.getElementById('gh-token') as HTMLInputElement).value.trim();
+          const encrypt = (document.getElementById('gh-encrypt-token') as HTMLInputElement).checked;
+          const manualPw = (document.getElementById('gh-encrypt-pw') as HTMLInputElement).value;
+
+          try {
+            let tokenToSave: string | null = rawToken || null;
+            if (!tokenToSave) {
+              const prev = loadGitHubSettings();
+              const resolved = await resolveStoredGitHubToken(prev, sessionAdminPassword ?? (manualPw || undefined));
+              tokenToSave = resolved.token;
+            }
+            let pwForEncrypt: string | undefined;
+            if (tokenToSave && encrypt) {
+              const candidatePw = sessionAdminPassword ?? manualPw;
+              if (!candidatePw) {
+                document.getElementById('gh-encrypt-pw-group')?.removeAttribute('hidden');
+                throw new Error('Ange administratörslösenordet för att kryptera token.');
+              }
+              const ok = await verifyAdminPassword(candidatePw, pwSalt, pwHash);
+              if (!ok) {
+                throw new Error('Fel administratörslösenord.');
+              }
+              sessionAdminPassword = candidatePw;
+              pwForEncrypt = candidatePw;
+            }
+            await saveGitHubSettings({ owner, repo, branch }, tokenToSave, pwForEncrypt);
+            document.getElementById('github-settings-modal')?.setAttribute('hidden', '');
+            showToast('GitHub-inställningar sparade');
+          } catch (err) {
+            if (resultBox) {
+              resultBox.style.background = '';
+              resultBox.style.borderColor = '';
+              resultBox.style.color = '';
+              resultBox.textContent = err instanceof Error ? err.message : 'Kunde inte spara inställningar.';
+              resultBox.removeAttribute('hidden');
+            }
+          }
+        });
+
+        // Publish Modal Handlers
+        document.getElementById('pub-close-x')?.addEventListener('click', () => {
+          document.getElementById('publish-modal')?.setAttribute('hidden', '');
+        });
+        document.getElementById('pub-cancel-btn')?.addEventListener('click', () => {
+          document.getElementById('publish-modal')?.setAttribute('hidden', '');
+        });
+        document.getElementById('btn-pub-select-all-unused')?.addEventListener('click', () => {
+          document.querySelectorAll<HTMLInputElement>('.pub-unused-checkbox').forEach((cb) => {
+            cb.checked = true;
+          });
+        });
+        document.getElementById('pub-confirm-btn')?.addEventListener('click', async () => {
+          const confirmBtn = document.getElementById('pub-confirm-btn') as HTMLButtonElement;
+          const progressBox = document.getElementById('pub-progress-box');
+          const progressText = document.getElementById('pub-progress-text');
+          const errorBox = document.getElementById('pub-error-box');
+          const successBox = document.getElementById('pub-success-box');
+          const commitMsg = (document.getElementById('pub-commit-message') as HTMLInputElement).value;
+          const decryptPw = (document.getElementById('pub-decrypt-pw') as HTMLInputElement).value;
+
+          errorBox?.setAttribute('hidden', '');
+          successBox?.setAttribute('hidden', '');
+          progressBox?.removeAttribute('hidden');
+          if (progressText) progressText.textContent = 'Förbereder publicering...';
+          confirmBtn.disabled = true;
+
+          try {
+            const settings = loadGitHubSettings();
+            if (decryptPw && !sessionAdminPassword) {
+              const ok = await verifyAdminPassword(decryptPw, pwSalt, pwHash);
+              if (!ok) throw new Error('Fel administratörslösenord.');
+              sessionAdminPassword = decryptPw;
+            }
+
+            const { token, needsPasswordForEncryptedToken } = await resolveStoredGitHubToken(
+              settings,
+              sessionAdminPassword ?? undefined
+            );
+            if (needsPasswordForEncryptedToken) {
+              document.getElementById('pub-decrypt-group')?.removeAttribute('hidden');
+              throw new Error('Ange ditt administratörslösenord ovan för att låsa upp din krypterade token.');
+            }
+            if (!token) {
+              throw new Error('Ingen GitHub-token konfigurerad. Öppna GitHub-inställningar först.');
+            }
+
+            const deleteImagePaths = Array.from(
+              document.querySelectorAll<HTMLInputElement>('.pub-unused-checkbox:checked')
+            ).map((cb) => cb.value);
+
+            const result = await publishProductsToGitHub({
+              config: settings,
+              token,
+              products: draftProducts,
+              pendingUploads,
+              deleteImagePaths,
+              commitMessage: commitMsg,
+              onProgress: (msg) => {
+                if (progressText) progressText.textContent = msg;
+              },
+            });
+
+            // Promote uploaded previews into existingImages and sync snapshot
+            for (const upload of pendingUploads.values()) {
+              existingImages[upload.path] = upload.previewDataUrl;
+            }
+            for (const delPath of deleteImagePaths) {
+              delete existingImages[delPath];
+            }
+
+            clearProductsDraft();
+            await clearAllPendingUploads();
+            pendingUploads.clear();
+            initialProducts = structuredClone(result.cleanedProducts);
+            draftProducts = structuredClone(result.cleanedProducts);
+            updateStatusPills();
+            renderProductList();
+
+            progressBox?.setAttribute('hidden', '');
+            const commitLink = document.getElementById('pub-commit-link') as HTMLAnchorElement | null;
+            const actionsLink = document.getElementById('pub-actions-link') as HTMLAnchorElement | null;
+            if (commitLink) commitLink.href = result.commitUrl;
+            if (actionsLink) actionsLink.href = result.actionsUrl;
+            successBox?.removeAttribute('hidden');
+            showToast('Ändringar publicerade till GitHub!');
+          } catch (err) {
+            progressBox?.setAttribute('hidden', '');
+            if (errorBox) {
+              errorBox.textContent = err instanceof Error ? err.message : 'Publiceringen misslyckades.';
+              errorBox.removeAttribute('hidden');
+            }
+          } finally {
+            confirmBtn.disabled = false;
+          }
         });
 
         document.getElementById('btn-reset-draft')?.addEventListener('click', async () => {
@@ -2426,6 +2750,117 @@ const existingImagesJson = safeJson(existingImages);
       renderProductList();
     }
 
+    async function openGitHubSettingsModal() {
+      const settings = loadGitHubSettings();
+      (document.getElementById('gh-owner') as HTMLInputElement).value = settings.owner;
+      (document.getElementById('gh-repo') as HTMLInputElement).value = settings.repo;
+      (document.getElementById('gh-branch') as HTMLInputElement).value = settings.branch;
+      (document.getElementById('gh-token') as HTMLInputElement).value = '';
+      (document.getElementById('gh-encrypt-pw') as HTMLInputElement).value = '';
+
+      const statusEl = document.getElementById('gh-token-status');
+      if (statusEl) {
+        if (settings.tokenEncrypted) {
+          statusEl.textContent = 'Krypterad token sparad i webbläsaren (lämna fältet tomt för att behålla).';
+        } else if (settings.tokenPlain) {
+          statusEl.textContent = 'Token sparad i webbläsaren (lämna fältet tomt för att behålla).';
+        } else {
+          statusEl.textContent = 'Ingen token sparad ännu.';
+        }
+      }
+
+      const encryptCheckbox = document.getElementById('gh-encrypt-token') as HTMLInputElement;
+      encryptCheckbox.checked = settings.tokenEncrypted ? true : !settings.tokenPlain;
+      const pwGroup = document.getElementById('gh-encrypt-pw-group');
+      if (pwGroup) {
+        if (encryptCheckbox.checked && !sessionAdminPassword) {
+          pwGroup.removeAttribute('hidden');
+        } else {
+          pwGroup.setAttribute('hidden', '');
+        }
+      }
+
+      document.getElementById('gh-test-result')?.setAttribute('hidden', '');
+      document.getElementById('github-settings-modal')?.removeAttribute('hidden');
+    }
+
+    async function openPublishModal() {
+      const settings = loadGitHubSettings();
+      const { token, needsPasswordForEncryptedToken } = await resolveStoredGitHubToken(
+        settings,
+        sessionAdminPassword ?? undefined
+      );
+
+      if (!token && !needsPasswordForEncryptedToken) {
+        showToast('Konfigurera din GitHub-token först');
+        await openGitHubSettingsModal();
+        return;
+      }
+
+      const diff = computeDraftDiff(initialProducts, draftProducts);
+      const summaryEl = document.getElementById('pub-summary-text');
+      if (summaryEl) {
+        const parts: string[] = [];
+        if (diff.added) parts.push(`${diff.added} ny(a)`);
+        if (diff.edited) parts.push(`${diff.edited} ändrad(e)`);
+        if (diff.deleted) parts.push(`${diff.deleted} borttagen(a)`);
+        if (diff.reordered) parts.push('omordnad lista');
+        if (pendingUploads.size) parts.push(`${pendingUploads.size} ny(a) bild(er)`);
+        summaryEl.textContent = parts.length > 0
+          ? `Ändringar som committas till ${settings.owner}/${settings.repo} (${settings.branch}): ${parts.join(', ')}.`
+          : `Inga ändringar i utkastet ännu, men du kan ändå köra en synk-commit till ${settings.owner}/${settings.repo} (${settings.branch}).`;
+      }
+
+      const decryptGroup = document.getElementById('pub-decrypt-group');
+      const decryptPwInput = document.getElementById('pub-decrypt-pw') as HTMLInputElement | null;
+      if (decryptPwInput) decryptPwInput.value = '';
+      if (decryptGroup) {
+        if (needsPasswordForEncryptedToken) decryptGroup.removeAttribute('hidden');
+        else decryptGroup.setAttribute('hidden', '');
+      }
+
+      const unused = findUnusedProductImages(
+        initialProducts,
+        draftProducts,
+        new Set(Object.keys(existingImages))
+      );
+      const unusedBox = document.getElementById('pub-unused-images-box');
+      const unusedList = document.getElementById('pub-unused-images-list');
+      if (unusedBox && unusedList) {
+        unusedList.replaceChildren();
+        if (unused.length > 0) {
+          unusedBox.removeAttribute('hidden');
+          for (const imgPath of unused) {
+            const label = document.createElement('label');
+            label.style.display = 'flex';
+            label.style.alignItems = 'center';
+            label.style.gap = '8px';
+            label.style.fontSize = '12px';
+            label.style.cursor = 'pointer';
+
+            const cb = document.createElement('input');
+            cb.type = 'checkbox';
+            cb.className = 'pub-unused-checkbox';
+            cb.value = imgPath;
+            cb.style.width = 'auto';
+            label.appendChild(cb);
+
+            const code = document.createElement('code');
+            code.textContent = `src/assets${imgPath}`;
+            label.appendChild(code);
+            unusedList.appendChild(label);
+          }
+        } else {
+          unusedBox.setAttribute('hidden', '');
+        }
+      }
+
+      document.getElementById('pub-progress-box')?.setAttribute('hidden', '');
+      document.getElementById('pub-error-box')?.setAttribute('hidden', '');
+      document.getElementById('pub-success-box')?.setAttribute('hidden', '');
+      document.getElementById('publish-modal')?.removeAttribute('hidden');
+    }
+
     function showApp() {
       gateSection?.setAttribute('hidden', '');
       appSection?.removeAttribute('hidden');
@@ -2470,6 +2905,7 @@ const existingImagesJson = safeJson(existingImages);
       try {
         const ok = await verifyAdminPassword(entered, pwSalt, pwHash);
         if (ok) {
+          sessionAdminPassword = entered;
           setAdminSessionUnlocked(true);
           passwordInput.value = '';
           showApp();
@@ -2490,6 +2926,7 @@ const existingImagesJson = safeJson(existingImages);
     });
 
     lockBtn?.addEventListener('click', () => {
+      sessionAdminPassword = null;
       setAdminSessionUnlocked(false);
       showGate();
     });
