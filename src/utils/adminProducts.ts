@@ -25,17 +25,17 @@ export interface PendingImageUpload {
 }
 
 export const CATEGORY_OPTIONS: { value: ProductCategory; label: string }[] = [
-  { value: 'kontroller', label: 'Handkontroller' },
-  { value: 'reservdelar', label: 'Reservdelar & Tjänster' },
-  { value: 'konsoler', label: 'Konsoler' },
-  { value: 'tillbehor', label: 'Tillbehör' },
+  { value: 'kontroller', label: 'Controllers' },
+  { value: 'reservdelar', label: 'Spare Parts & Services' },
+  { value: 'konsoler', label: 'Consoles' },
+  { value: 'tillbehor', label: 'Accessories' },
 ];
 
 export const STATUS_OPTIONS: { value: ProductStatus; label: string }[] = [
-  { value: 'in_stock', label: 'I lager' },
-  { value: 'few_left', label: 'Fåtal kvar' },
-  { value: 'made_to_order', label: 'Beställningsvara' },
-  { value: 'sold_out', label: 'Slutsåld' },
+  { value: 'in_stock', label: 'In Stock' },
+  { value: 'few_left', label: 'Few Left' },
+  { value: 'made_to_order', label: 'Made to Order' },
+  { value: 'sold_out', label: 'Sold Out' },
 ];
 
 export const BADGE_PRESETS: string[] = [
@@ -141,14 +141,14 @@ export function cloneProductWithUniqueSlug(
 ): RawProduct {
   const cloned: RawProduct = JSON.parse(JSON.stringify(source));
   const used = new Set(existing.map((p) => p.slug));
-  const baseSlug = `${source.slug}-kopia`;
+  const baseSlug = `${source.slug}-copy`;
   let candidate = baseSlug;
   let counter = 2;
   while (used.has(candidate)) {
     candidate = `${baseSlug}-${counter++}`;
   }
   cloned.slug = candidate;
-  cloned.title = `${source.title} (Kopia)`;
+  cloned.title = `${source.title} (Copy)`;
   if (cloned.i18n?.en?.title) {
     cloned.i18n.en.title = `${cloned.i18n.en.title} (Copy)`;
   }
@@ -230,21 +230,21 @@ export function validateProduct(
   const slug = product.slug.trim();
 
   if (!slug) {
-    errors.push('Slug är obligatorisk.');
+    errors.push('Slug is required.');
   } else if (!/^[a-zA-Z0-9-]+$/.test(slug)) {
-    errors.push('Slug får endast innehålla bokstäver (a–z, A–Z), siffror och bindestreck (-).');
+    errors.push('Slug may only contain letters (a–z, A–Z), digits, and hyphens (-).');
   } else {
     const duplicate = existing.some(
       (p) => p.slug === slug && p.slug !== originalSlug
     );
     if (duplicate) {
-      errors.push(`Slug "${slug}" används redan av en annan produkt.`);
+      errors.push(`Slug "${slug}" is already used by another product.`);
     }
   }
 
-  if (!product.title.trim()) errors.push('Produktnamn (titel) är obligatoriskt.');
+  if (!product.title.trim()) errors.push('Product name (title) is required.');
   if (!Number.isFinite(Number(product.price)) || Number(product.price) <= 0) {
-    errors.push('Pris måste vara ett positivt tal.');
+    errors.push('Price must be a positive number.');
   }
   if (
     product.originalPrice !== undefined &&
@@ -252,16 +252,16 @@ export function validateProduct(
     String(product.originalPrice).trim() !== '' &&
     (!Number.isFinite(Number(product.originalPrice)) || Number(product.originalPrice) <= 0)
   ) {
-    errors.push('Ordinarie pris måste vara ett positivt tal eller lämnas tomt.');
+    errors.push('Original price must be a positive number or left blank.');
   }
-  if (!product.condition.trim()) errors.push('Skick (condition) är obligatoriskt.');
-  if (!product.warranty.trim()) errors.push('Garanti (warranty) är obligatoriskt.');
-  if (!product.shortDescription.trim()) errors.push('Kort beskrivning är obligatorisk.');
+  if (!product.condition.trim()) errors.push('Condition is required.');
+  if (!product.warranty.trim()) errors.push('Warranty is required.');
+  if (!product.shortDescription.trim()) errors.push('Short description is required.');
   if (product.description.map((s) => s.trim()).filter(Boolean).length === 0) {
-    errors.push('Lägg till minst ett beskrivningsstycke.');
+    errors.push('Add at least one description paragraph.');
   }
   if (product.features.map((s) => s.trim()).filter(Boolean).length === 0) {
-    errors.push('Lägg till minst en punkt under egenskaper (features).');
+    errors.push('Add at least one feature bullet.');
   }
 
   return errors;
@@ -462,7 +462,7 @@ export async function processImageFileForUpload(
     const img = await new Promise<HTMLImageElement>((resolve, reject) => {
       const el = new Image();
       el.onload = () => resolve(el);
-      el.onerror = () => reject(new Error(`Kunde inte läsa bilden ${file.name}`));
+      el.onerror = () => reject(new Error(`Could not read image ${file.name}`));
       el.src = objectUrl;
     });
 

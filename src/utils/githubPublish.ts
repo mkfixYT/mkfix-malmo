@@ -129,17 +129,17 @@ async function githubRequest<T>(
       // Ignore parse failure
     }
     if (res.status === 401) {
-      throw new Error(`GitHub autentisering misslyckades (401): ${detail}. Kontrollera din token.`);
+      throw new Error(`GitHub authentication failed (401): ${detail}. Check your token.`);
     }
     if (res.status === 403) {
       throw new Error(
-        `Åtkomst nekad (403): ${detail}. Kontrollera att din Fine-Grained PAT har "Contents: Read and write" på detta repo.`
+        `Access denied (403): ${detail}. Verify that your Fine-Grained PAT has "Contents: Read and write" on this repo.`
       );
     }
     if (res.status === 404) {
-      throw new Error(`Hittades ej (404): ${detail}. Kontrollera ägare, repo och branch.`);
+      throw new Error(`Not found (404): ${detail}. Check owner, repo, and branch.`);
     }
-    throw new Error(`GitHub API-fel (${res.status}): ${detail}`);
+    throw new Error(`GitHub API error (${res.status}): ${detail}`);
   }
 
   return (await res.json()) as T;
@@ -163,7 +163,7 @@ export async function testGitHubConnection(
   );
 
   if (repoInfo.permissions && repoInfo.permissions.push === false) {
-    throw new Error('Token har endast läsbehörighet. "Contents: Read and write" krävs för att publicera.');
+    throw new Error('Token only has read access. "Contents: Read and write" is required to publish.');
   }
 
   return {
@@ -232,7 +232,7 @@ export async function publishProductsToGitHub(
   for (const product of products) {
     const errs = validateProduct(product, products, product.slug);
     if (errs.length > 0) {
-      throw new Error(`Valideringsfel i "${product.title || product.slug}": ${errs[0]}`);
+      throw new Error(`Validation error in "${product.title || product.slug}": ${errs[0]}`);
     }
   }
 
@@ -241,7 +241,7 @@ export async function publishProductsToGitHub(
   const repoEnc = encodeURIComponent(config.repo);
   const branchEnc = encodeURIComponent(config.branch);
 
-  onProgress?.(`Hämtar aktuell commit för ${config.branch}...`);
+  onProgress?.(`Fetching latest commit for ${config.branch}...`);
   const refData = await githubRequest<{ object: { sha: string } }>(
     `/repos/${ownerEnc}/${repoEnc}/git/ref/heads/${branchEnc}`,
     token
@@ -269,7 +269,7 @@ export async function publishProductsToGitHub(
 
   for (let i = 0; i < uploadsToSend.length; i++) {
     const upload = uploadsToSend[i];
-    onProgress?.(`Laddar upp bild ${i + 1}/${uploadsToSend.length}: ${upload.fileName}...`);
+    onProgress?.(`Uploading image ${i + 1}/${uploadsToSend.length}: ${upload.fileName}...`);
     const blob = await githubRequest<{ sha: string }>(
       `/repos/${ownerEnc}/${repoEnc}/git/blobs`,
       token,
@@ -291,7 +291,7 @@ export async function publishProductsToGitHub(
   }
 
   // Upload updated src/data/products.json
-  onProgress?.('Laddar upp src/data/products.json...');
+  onProgress?.('Uploading src/data/products.json...');
   const productsJsonText = JSON.stringify(cleanedProducts, null, 2) + '\n';
   const jsonBlob = await githubRequest<{ sha: string }>(
     `/repos/${ownerEnc}/${repoEnc}/git/blobs`,
@@ -322,7 +322,7 @@ export async function publishProductsToGitHub(
     });
   }
 
-  onProgress?.('Skapar Git-tree och commit...');
+  onProgress?.('Creating Git tree and commit...');
   const treeRes = await githubRequest<{ sha: string }>(
     `/repos/${ownerEnc}/${repoEnc}/git/trees`,
     token,
@@ -348,7 +348,7 @@ export async function publishProductsToGitHub(
     }
   );
 
-  onProgress?.(`Uppdaterar branch ${config.branch}...`);
+  onProgress?.(`Updating branch ${config.branch}...`);
   await githubRequest(
     `/repos/${ownerEnc}/${repoEnc}/git/refs/heads/${branchEnc}`,
     token,

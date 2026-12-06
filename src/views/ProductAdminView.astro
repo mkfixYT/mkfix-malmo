@@ -14,13 +14,13 @@ const existingImagesJson = safeJson(existingImages);
 ---
 
 <!DOCTYPE html>
-<html lang="sv">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <title>mkFix Admin – Produkthantering</title>
+  <title>mkFix Admin – Product Manager</title>
   <style is:global>
     :root {
       --bg: #0b0f17;
@@ -734,28 +734,28 @@ const existingImagesJson = safeJson(existingImages);
     <section id="password-gate" class="gate-wrapper">
       <div class="gate-card">
         <span class="gate-badge">mkFix Admin</span>
-        <h1>Produkthantering</h1>
+        <h1>Product Manager</h1>
         <p class="gate-subtitle">
-          Ange administratörslösenordet för att låsa upp produkthanteraren.
+          Enter the administrator password to unlock the product manager.
         </p>
 
         {!isAuthConfigured && (
           <div class="setup-warning" role="alert">
-            <strong>Autentisering ej konfigurerad ännu.</strong><br />
-            Kör <code>node scripts/hash-admin-password.mjs</code> lokalt och lägg till
-            <code>PUBLIC_ADMIN_PW_SALT</code> och <code>PUBLIC_ADMIN_PW_HASH</code> i
-            <code>.env</code> (lokalt) samt i GitHub Repository Variables för live-sidan.
+            <strong>Authentication is not configured yet.</strong><br />
+            Run <code>node scripts/hash-admin-password.mjs</code> locally and add
+            <code>PUBLIC_ADMIN_PW_SALT</code> and <code>PUBLIC_ADMIN_PW_HASH</code> to
+            <code>.env</code> (local) and GitHub Repository Variables for the live site.
           </div>
         )}
 
         <form id="gate-form" novalidate>
-          <label class="field-label" for="gate-password">Lösenord</label>
+          <label class="field-label" for="gate-password">Password</label>
           <div class="password-row">
             <input
               type="password"
               id="gate-password"
               autocomplete="current-password"
-              placeholder="Ange lösenord..."
+              placeholder="Enter password..."
               disabled={!isAuthConfigured}
               required
             />
@@ -763,10 +763,10 @@ const existingImagesJson = safeJson(existingImages);
               type="button"
               id="toggle-pw-btn"
               class="toggle-pw-btn"
-              aria-label="Visa eller dölj lösenord"
+              aria-label="Show or hide password"
               disabled={!isAuthConfigured}
             >
-              Visa
+              Show
             </button>
           </div>
           <button
@@ -775,7 +775,7 @@ const existingImagesJson = safeJson(existingImages);
             class="btn btn-primary btn-block"
             disabled={!isAuthConfigured}
           >
-            Lås upp
+            Unlock
           </button>
           <p id="gate-error" class="gate-error" role="status" aria-live="polite"></p>
         </form>
@@ -786,61 +786,61 @@ const existingImagesJson = safeJson(existingImages);
     <section id="admin-app" class="admin-app" hidden>
       <header class="admin-topbar">
         <div class="topbar-left">
-          <h1>mkFix Produkthantering</h1>
-          <span id="draft-status-pill" class="pill pill-success">Synkad med live</span>
-          <span id="uploads-status-pill" class="pill pill-accent" hidden>0 nya bilder i kö</span>
+          <h1>mkFix Product Manager</h1>
+          <span id="draft-status-pill" class="pill pill-success">Synced with live</span>
+          <span id="uploads-status-pill" class="pill pill-accent" hidden>0 queued images</span>
         </div>
         <div class="topbar-actions">
-          <button type="button" id="btn-new-product" class="btn btn-primary">+ Ny produkt</button>
-          <button type="button" id="btn-export-json" class="btn">Exportera JSON</button>
-          <button type="button" id="btn-github-settings" class="btn">GitHub-inställningar</button>
+          <button type="button" id="btn-new-product" class="btn btn-primary">+ New Product</button>
+          <button type="button" id="btn-export-json" class="btn">Export JSON</button>
+          <button type="button" id="btn-github-settings" class="btn">GitHub Settings</button>
           <button type="button" id="btn-publish-github" class="btn btn-success">
-            Publicera till GitHub
+            Publish to GitHub
           </button>
-          <button type="button" id="btn-reset-draft" class="btn btn-danger" hidden>Återställ utkast</button>
-          <button type="button" id="admin-lock-btn" class="btn">Lås session</button>
+          <button type="button" id="btn-reset-draft" class="btn btn-danger" hidden>Reset Draft</button>
+          <button type="button" id="admin-lock-btn" class="btn">Lock Session</button>
         </div>
       </header>
 
       <main class="admin-body">
         <div class="toolbar-filters">
           <div>
-            <label class="field-label" for="filter-search">Sök</label>
-            <input type="search" id="filter-search" placeholder="Sök på titel eller slug..." />
+            <label class="field-label" for="filter-search">Search</label>
+            <input type="search" id="filter-search" placeholder="Search by title or slug..." />
           </div>
           <div>
-            <label class="field-label" for="filter-category">Kategori</label>
+            <label class="field-label" for="filter-category">Category</label>
             <select id="filter-category">
-              <option value="all">Alla kategorier</option>
-              <option value="kontroller">Handkontroller</option>
-              <option value="reservdelar">Reservdelar &amp; Tjänster</option>
-              <option value="konsoler">Konsoler</option>
-              <option value="tillbehor">Tillbehör</option>
+              <option value="all">All categories</option>
+              <option value="kontroller">Controllers</option>
+              <option value="reservdelar">Spare Parts &amp; Services</option>
+              <option value="konsoler">Consoles</option>
+              <option value="tillbehor">Accessories</option>
             </select>
           </div>
           <div>
-            <label class="field-label" for="filter-status">Lagerstatus</label>
+            <label class="field-label" for="filter-status">Stock Status</label>
             <select id="filter-status">
-              <option value="all">Alla statusar</option>
-              <option value="in_stock">I lager</option>
-              <option value="few_left">Fåtal kvar</option>
-              <option value="made_to_order">Beställningsvara</option>
-              <option value="sold_out">Slutsåld</option>
+              <option value="all">All statuses</option>
+              <option value="in_stock">In Stock</option>
+              <option value="few_left">Few Left</option>
+              <option value="made_to_order">Made to Order</option>
+              <option value="sold_out">Sold Out</option>
             </select>
           </div>
           <div>
-            <label class="field-label" for="filter-archive">Synlighet</label>
+            <label class="field-label" for="filter-archive">Visibility</label>
             <select id="filter-archive">
-              <option value="all">Alla (aktiva + arkiverade)</option>
-              <option value="active">Endast aktiva</option>
-              <option value="archived">Endast arkiverade</option>
+              <option value="all">All (active + archived)</option>
+              <option value="active">Active only</option>
+              <option value="archived">Archived only</option>
             </select>
           </div>
         </div>
 
         <div class="stats-strip">
-          <span id="inventory-summary">Laddar...</span>
-          <span id="reorder-hint">Ordningen i listan styr visningsordningen i butiken.</span>
+          <span id="inventory-summary">Loading...</span>
+          <span id="reorder-hint">List order controls display order in the shop.</span>
         </div>
 
         <div id="product-list" class="product-list"></div>
@@ -851,8 +851,8 @@ const existingImagesJson = safeJson(existingImages);
     <div id="editor-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="editor-modal-title">
       <div class="modal-dialog">
         <div class="modal-header">
-          <h2 id="editor-modal-title">Redigera produkt</h2>
-          <button type="button" id="editor-close-x" class="btn btn-sm">Stäng</button>
+          <h2 id="editor-modal-title">Edit Product</h2>
+          <button type="button" id="editor-close-x" class="btn btn-sm">Close</button>
         </div>
 
         <div class="modal-body">
@@ -861,74 +861,74 @@ const existingImagesJson = safeJson(existingImages);
           <div class="editor-layout">
             <div>
               <div class="tabs-bar" role="tablist">
-                <button type="button" class="tab-btn active" data-tab="core">1. Grundinfo &amp; Pris</button>
-                <button type="button" class="tab-btn" data-tab="details">2. Beskrivning &amp; Specs</button>
-                <button type="button" class="tab-btn" data-tab="images">3. Bilder</button>
-                <button type="button" class="tab-btn" data-tab="en">4. Engelska (i18n.en)</button>
+                <button type="button" class="tab-btn active" data-tab="core">1. Core Info &amp; Price</button>
+                <button type="button" class="tab-btn" data-tab="details">2. Description &amp; Specs</button>
+                <button type="button" class="tab-btn" data-tab="images">3. Images</button>
+                <button type="button" class="tab-btn" data-tab="en">4. English (i18n.en)</button>
               </div>
 
               <!-- TAB 1: CORE -->
               <div id="tab-core" class="tab-panel">
                 <div class="form-group">
-                  <label class="field-label" for="ed-title">Produktnamn (titel) *</label>
-                  <input type="text" id="ed-title" placeholder="t.ex. Sony PS5 DualSense – Vit – TMR (#230)" />
+                  <label class="field-label" for="ed-title">Product Name (Swedish default title) *</label>
+                  <input type="text" id="ed-title" placeholder="e.g. Sony PS5 DualSense – Vit – TMR (#230)" />
                 </div>
 
                 <div class="form-group">
-                  <label class="field-label" for="ed-slug">URL-slug *</label>
+                  <label class="field-label" for="ed-slug">URL Slug *</label>
                   <div class="inline-input-row">
-                    <input type="text" id="ed-slug" placeholder="t.ex. ps5-dualsense-vit-tmr-230" />
-                    <button type="button" id="btn-gen-slug" class="btn">Generera från titel</button>
+                    <input type="text" id="ed-slug" placeholder="e.g. ps5-dualsense-vit-tmr-230" />
+                    <button type="button" id="btn-gen-slug" class="btn">Generate from title</button>
                   </div>
                   <div class="field-hint" id="ed-slug-preview">/produkter/</div>
                 </div>
 
                 <div class="form-grid-2">
                   <div class="form-group">
-                    <label class="field-label" for="ed-price">Pris (SEK) *</label>
+                    <label class="field-label" for="ed-price">Price (SEK) *</label>
                     <input type="number" id="ed-price" min="1" step="1" />
                   </div>
                   <div class="form-group">
-                    <label class="field-label" for="ed-original-price">Ordinarie pris (valfritt, visar rabatt)</label>
-                    <input type="number" id="ed-original-price" min="1" step="1" placeholder="Lämna tomt om ingen rea" />
+                    <label class="field-label" for="ed-original-price">Original Price (optional, shows discount)</label>
+                    <input type="number" id="ed-original-price" min="1" step="1" placeholder="Leave blank if not on sale" />
                   </div>
                 </div>
 
                 <div class="form-grid-2">
                   <div class="form-group">
-                    <label class="field-label" for="ed-category">Kategori *</label>
+                    <label class="field-label" for="ed-category">Category *</label>
                     <select id="ed-category">
-                      <option value="kontroller">Handkontroller</option>
-                      <option value="reservdelar">Reservdelar &amp; Tjänster</option>
-                      <option value="konsoler">Konsoler</option>
-                      <option value="tillbehor">Tillbehör</option>
+                      <option value="kontroller">Controllers</option>
+                      <option value="reservdelar">Spare Parts &amp; Services</option>
+                      <option value="konsoler">Consoles</option>
+                      <option value="tillbehor">Accessories</option>
                     </select>
                   </div>
                   <div class="form-group">
-                    <label class="field-label" for="ed-status">Lagerstatus *</label>
+                    <label class="field-label" for="ed-status">Stock Status *</label>
                     <select id="ed-status">
-                      <option value="in_stock">I lager</option>
-                      <option value="few_left">Fåtal kvar</option>
-                      <option value="made_to_order">Beställningsvara</option>
-                      <option value="sold_out">Slutsåld</option>
+                      <option value="in_stock">In Stock</option>
+                      <option value="few_left">Few Left</option>
+                      <option value="made_to_order">Made to Order</option>
+                      <option value="sold_out">Sold Out</option>
                     </select>
                   </div>
                 </div>
 
                 <div class="form-group">
-                  <label class="field-label" for="ed-badge">Badge över bilden (valfritt)</label>
-                  <input type="text" id="ed-badge" placeholder="t.ex. 🧲 TMR Elektromagnetisk" />
+                  <label class="field-label" for="ed-badge">Image Badge (optional)</label>
+                  <input type="text" id="ed-badge" placeholder="e.g. 🧲 TMR Elektromagnetisk" />
                   <div id="badge-presets" class="preset-chips"></div>
                 </div>
 
                 <div class="form-group">
-                  <label class="field-label" for="ed-condition">Skick (condition) *</label>
+                  <label class="field-label" for="ed-condition">Condition (Swedish default) *</label>
                   <input type="text" id="ed-condition" />
                   <div id="condition-presets" class="preset-chips"></div>
                 </div>
 
                 <div class="form-group">
-                  <label class="field-label" for="ed-warranty">Garanti (warranty) *</label>
+                  <label class="field-label" for="ed-warranty">Warranty (Swedish default) *</label>
                   <input type="text" id="ed-warranty" />
                   <div id="warranty-presets" class="preset-chips"></div>
                 </div>
@@ -936,7 +936,7 @@ const existingImagesJson = safeJson(existingImages);
                 <div class="form-group">
                   <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
                     <input type="checkbox" id="ed-archived" style="width:auto;" />
-                    <span>Arkiverad (dölj från butiken utan att ta bort)</span>
+                    <span>Archived (hide from storefront without deleting)</span>
                   </label>
                 </div>
               </div>
@@ -944,36 +944,36 @@ const existingImagesJson = safeJson(existingImages);
               <!-- TAB 2: DETAILS -->
               <div id="tab-details" class="tab-panel" hidden>
                 <div class="form-group">
-                  <label class="field-label" for="ed-short-desc">Kort beskrivning (visas på produktkortet) *</label>
+                  <label class="field-label" for="ed-short-desc">Short Description (shown on product card) *</label>
                   <textarea id="ed-short-desc" rows="3"></textarea>
-                  <div class="field-hint" id="ed-short-desc-count">0 tecken</div>
+                  <div class="field-hint" id="ed-short-desc-count">0 characters</div>
                 </div>
 
                 <div class="array-section">
                   <div class="array-section-header">
-                    <h3>Utförlig beskrivning (stycken) *</h3>
-                    <button type="button" id="btn-add-desc" class="btn btn-sm">+ Lägg till stycke</button>
+                    <h3>Full Description (paragraphs) *</h3>
+                    <button type="button" id="btn-add-desc" class="btn btn-sm">+ Add paragraph</button>
                   </div>
                   <div id="ed-desc-list" class="array-items"></div>
                 </div>
 
                 <div class="array-section">
                   <div class="array-section-header">
-                    <h3>Egenskaper / Vad som ingår (features) *</h3>
-                    <button type="button" id="btn-add-feature" class="btn btn-sm">+ Lägg till punkt</button>
+                    <h3>Features / What's Included *</h3>
+                    <button type="button" id="btn-add-feature" class="btn btn-sm">+ Add feature</button>
                   </div>
                   <div id="ed-features-list" class="array-items"></div>
                 </div>
 
                 <div class="array-section">
                   <div class="array-section-header">
-                    <h3>Specifikationstabell (specs)</h3>
+                    <h3>Specifications Table (specs)</h3>
                     <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                      <button type="button" class="btn btn-sm" data-spec-tpl="ps5">Mall: PS5</button>
-                      <button type="button" class="btn btn-sm" data-spec-tpl="xboxSeries">Mall: Xbox Series</button>
-                      <button type="button" class="btn btn-sm" data-spec-tpl="xbox360">Mall: Xbox 360</button>
-                      <button type="button" class="btn btn-sm" data-spec-tpl="part">Mall: Reservdel</button>
-                      <button type="button" id="btn-add-spec" class="btn btn-sm">+ Lägg till rad</button>
+                      <button type="button" class="btn btn-sm" data-spec-tpl="ps5">Template: PS5</button>
+                      <button type="button" class="btn btn-sm" data-spec-tpl="xboxSeries">Template: Xbox Series</button>
+                      <button type="button" class="btn btn-sm" data-spec-tpl="xbox360">Template: Xbox 360</button>
+                      <button type="button" class="btn btn-sm" data-spec-tpl="part">Template: Spare Part</button>
+                      <button type="button" id="btn-add-spec" class="btn btn-sm">+ Add row</button>
                     </div>
                   </div>
                   <div id="ed-specs-list" class="array-items"></div>
@@ -986,35 +986,35 @@ const existingImagesJson = safeJson(existingImages);
 
                 <div class="array-section">
                   <div class="array-section-header">
-                    <h3>Ladda upp nya bilder</h3>
+                    <h3>Upload New Images</h3>
                   </div>
                   <div class="form-grid-2" style="margin-bottom:10px;">
                     <div>
-                      <label class="field-label" for="ed-upload-folder">Målmapp under src/assets</label>
+                      <label class="field-label" for="ed-upload-folder">Target folder under src/assets</label>
                       <input type="text" id="ed-upload-folder" placeholder="/img/products/230" />
                     </div>
                     <div style="display:flex; align-items:flex-end; padding-bottom:6px;">
                       <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:13px;">
                         <input type="checkbox" id="ed-compress-images" checked style="width:auto;" />
-                        <span>Skala ner/komprimera stora bilder (max 1600px)</span>
+                        <span>Resize / compress large images (max 1600px)</span>
                       </label>
                     </div>
                   </div>
                   <div id="image-dropzone" class="dropzone" tabindex="0">
-                    <p style="margin:0 0 6px; font-weight:600;">Släpp bilder här eller klicka för att välja filer</p>
-                    <p style="margin:0; font-size:12px; color:var(--muted);">Stöder JPG, PNG, WebP (sparas i webbläsaren tills du publicerar eller exporterar)</p>
+                    <p style="margin:0 0 6px; font-weight:600;">Drop images here or click to choose files</p>
+                    <p style="margin:0; font-size:12px; color:var(--muted);">Supports JPG, PNG, WebP (saved in browser until you publish or export)</p>
                     <input type="file" id="ed-image-file-input" accept="image/*" multiple hidden />
                   </div>
                 </div>
 
                 <div class="array-section">
                   <div class="array-section-header">
-                    <h3>Lägg till befintlig bild eller sökväg</h3>
-                    <button type="button" id="btn-open-image-picker" class="btn btn-sm btn-primary">Bläddra i befintliga bilder</button>
+                    <h3>Add Existing Image or Path</h3>
+                    <button type="button" id="btn-open-image-picker" class="btn btn-sm btn-primary">Browse Existing Images</button>
                   </div>
                   <div class="inline-input-row">
-                    <input type="text" id="ed-manual-image-path" placeholder="/img/products/207/bild.jpg eller https://..." />
-                    <button type="button" id="btn-add-manual-image" class="btn">Lägg till sökväg</button>
+                    <input type="text" id="ed-manual-image-path" placeholder="/img/products/207/image.jpg or https://..." />
+                    <button type="button" id="btn-add-manual-image" class="btn">Add Path</button>
                   </div>
                 </div>
               </div>
@@ -1022,8 +1022,8 @@ const existingImagesJson = safeJson(existingImages);
               <!-- TAB 4: ENGLISH -->
               <div id="tab-en" class="tab-panel" hidden>
                 <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
-                  <span class="field-hint" style="margin:0;">Valfri engelsk översättning för <code>/en/produkter/...</code>. Tomma fält faller tillbaka på svenska.</span>
-                  <button type="button" id="btn-copy-sv-to-en" class="btn btn-sm">Kopiera svensk struktur till EN</button>
+                  <span class="field-hint" style="margin:0;">Optional English translation for <code>/en/produkter/...</code>. Blank fields fall back to the default product fields.</span>
+                  <button type="button" id="btn-copy-sv-to-en" class="btn btn-sm">Copy default structure to EN</button>
                 </div>
 
                 <div class="form-group">
@@ -1080,21 +1080,21 @@ const existingImagesJson = safeJson(existingImages);
 
             <!-- LIVE CARD PREVIEW -->
             <aside class="preview-panel">
-              <h3>Förhandsvisning (Butikskort)</h3>
+              <h3>Preview (Storefront Card)</h3>
               <div class="preview-card">
                 <div class="preview-img-wrap">
-                  <img id="prev-img" src="/favicon.svg" alt="Förhandsvisning" />
+                  <img id="prev-img" src="/favicon.svg" alt="Preview" />
                   <span id="prev-badge" class="preview-badge" hidden></span>
-                  <span id="prev-status" class="preview-status">I lager</span>
+                  <span id="prev-status" class="preview-status">In Stock</span>
                   <span id="prev-photos" class="preview-photos" hidden></span>
                 </div>
                 <div class="preview-body">
                   <div class="preview-meta">
-                    <span id="prev-category">Handkontroller</span>
+                    <span id="prev-category">Controllers</span>
                     <span id="prev-warranty"></span>
                   </div>
-                  <h4 id="prev-title" class="preview-title">Produktnamn</h4>
-                  <p id="prev-desc" class="preview-desc">Kort beskrivning visas här...</p>
+                  <h4 id="prev-title" class="preview-title">Product Name</h4>
+                  <p id="prev-desc" class="preview-desc">Short description will appear here...</p>
                   <div id="prev-price" class="preview-price">599 kr</div>
                 </div>
               </div>
@@ -1103,25 +1103,25 @@ const existingImagesJson = safeJson(existingImages);
         </div>
 
         <div class="modal-footer">
-          <button type="button" id="editor-cancel-btn" class="btn">Avbryt</button>
-          <button type="button" id="editor-save-btn" class="btn btn-primary">Spara produkt i utkast</button>
+          <button type="button" id="editor-cancel-btn" class="btn">Cancel</button>
+          <button type="button" id="editor-save-btn" class="btn btn-primary">Save Product to Draft</button>
         </div>
       </div>
     </div>
 
     <!-- EXISTING IMAGE PICKER MODAL -->
-    <div id="image-picker-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-label="Välj befintlig bild">
+    <div id="image-picker-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-label="Choose existing image">
       <div class="modal-dialog modal-md">
         <div class="modal-header">
-          <h2>Välj befintlig bild från projektet</h2>
-          <button type="button" id="picker-close-btn" class="btn btn-sm">Stäng</button>
+          <h2>Choose Existing Image from Project</h2>
+          <button type="button" id="picker-close-btn" class="btn btn-sm">Close</button>
         </div>
         <div class="modal-body">
           <div class="inline-input-row">
-            <input type="search" id="picker-search" placeholder="Filtrera mapp eller filnamn (t.ex. 207, parts, dualsense)..." />
+            <input type="search" id="picker-search" placeholder="Filter folder or filename (e.g. 207, parts, dualsense)..." />
             <label style="display:flex; align-items:center; gap:6px; white-space:nowrap; font-size:13px; cursor:pointer;">
               <input type="checkbox" id="picker-show-all" style="width:auto;" />
-              <span>Visa alla /img/</span>
+              <span>Show all /img/</span>
             </label>
           </div>
           <div id="picker-grid" class="picker-grid"></div>
@@ -1130,66 +1130,66 @@ const existingImagesJson = safeJson(existingImages);
     </div>
 
     <!-- DELETE CONFIRMATION MODAL -->
-    <div id="delete-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-label="Bekräfta borttagning">
+    <div id="delete-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-label="Confirm deletion">
       <div class="modal-dialog modal-sm">
         <div class="modal-header">
-          <h2>Ta bort produkt?</h2>
-          <button type="button" id="delete-cancel-x" class="btn btn-sm">Stäng</button>
+          <h2>Delete product?</h2>
+          <button type="button" id="delete-cancel-x" class="btn btn-sm">Close</button>
         </div>
         <div class="modal-body">
           <p id="delete-confirm-text" style="margin:0 0 10px;"></p>
           <p class="field-hint" style="margin:0;">
-            Tips: Om du bara vill dölja produkten tillfälligt kan du istället välja <strong>Arkivera</strong>.
+            Tip: If you only want to hide the product temporarily, choose <strong>Archive</strong> instead.
           </p>
         </div>
         <div class="modal-footer">
-          <button type="button" id="delete-cancel-btn" class="btn">Avbryt</button>
-          <button type="button" id="delete-confirm-btn" class="btn btn-danger">Ta bort produkt</button>
+          <button type="button" id="delete-cancel-btn" class="btn">Cancel</button>
+          <button type="button" id="delete-confirm-btn" class="btn btn-danger">Delete Product</button>
         </div>
       </div>
     </div>
 
     <!-- EXPORT JSON MODAL -->
-    <div id="export-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-label="Exportera products.json">
+    <div id="export-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-label="Export products.json">
       <div class="modal-dialog modal-md">
         <div class="modal-header">
-          <h2>Exportera products.json &amp; nya bilder</h2>
-          <button type="button" id="export-close-btn" class="btn btn-sm">Stäng</button>
+          <h2>Export products.json &amp; New Images</h2>
+          <button type="button" id="export-close-btn" class="btn btn-sm">Close</button>
         </div>
         <div class="modal-body">
           <p style="margin:0 0 12px; font-size:13px; color:var(--muted);">
-            Använd detta för manuell commit till <code>src/data/products.json</code> eller som backup.
+            Use this for a manual commit to <code>src/data/products.json</code> or as a backup.
           </p>
           <div id="export-uploads-section" class="array-section" hidden>
             <div class="array-section-header">
-              <h3>Nya uppladdade bilder att spara under <code>src/assets</code></h3>
+              <h3>New uploaded images to save under <code>src/assets</code></h3>
             </div>
             <div id="export-uploads-list" class="array-items"></div>
           </div>
           <textarea id="export-json-textarea" rows="16" readonly style="font-family:ui-monospace, monospace; font-size:12px;"></textarea>
         </div>
         <div class="modal-footer">
-          <button type="button" id="btn-copy-json" class="btn">Kopiera JSON</button>
-          <button type="button" id="btn-download-json" class="btn btn-primary">Ladda ner products.json</button>
+          <button type="button" id="btn-copy-json" class="btn">Copy JSON</button>
+          <button type="button" id="btn-download-json" class="btn btn-primary">Download products.json</button>
         </div>
       </div>
     </div>
 
     <!-- GITHUB SETTINGS MODAL -->
-    <div id="github-settings-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-label="GitHub-inställningar">
+    <div id="github-settings-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-label="GitHub Settings">
       <div class="modal-dialog modal-sm">
         <div class="modal-header">
-          <h2>GitHub-publicering</h2>
-          <button type="button" id="gh-settings-close-x" class="btn btn-sm">Stäng</button>
+          <h2>GitHub Publishing</h2>
+          <button type="button" id="gh-settings-close-x" class="btn btn-sm">Close</button>
         </div>
         <div class="modal-body">
           <p class="field-hint" style="margin:0 0 14px;">
-            Skapa en <strong>Fine-Grained Personal Access Token</strong> på GitHub med enbart behörighet
-            <strong>Contents: Read and write</strong> för ditt repo. Token sparas endast i din webbläsare.
+            Create a <strong>Fine-Grained Personal Access Token</strong> on GitHub with only
+            <strong>Contents: Read and write</strong> permission for your repo. The token is saved only in your browser.
           </p>
           <div class="form-grid-2">
             <div class="form-group">
-              <label class="field-label" for="gh-owner">Ägare (Owner)</label>
+              <label class="field-label" for="gh-owner">Owner</label>
               <input type="text" id="gh-owner" placeholder="mkfixYT" />
             </div>
             <div class="form-group">
@@ -1209,57 +1209,57 @@ const existingImagesJson = safeJson(existingImages);
           <div class="form-group">
             <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:13px;">
               <input type="checkbox" id="gh-encrypt-token" checked style="width:auto;" />
-              <span>Kryptera token med administratörslösenordet (AES-GCM)</span>
+              <span>Encrypt token with admin password (AES-GCM)</span>
             </label>
           </div>
           <div class="form-group" id="gh-encrypt-pw-group" hidden>
-            <label class="field-label" for="gh-encrypt-pw">Bekräfta administratörslösenord för kryptering/dekryptering</label>
-            <input type="password" id="gh-encrypt-pw" autocomplete="current-password" placeholder="Ange administratörslösenord..." />
+            <label class="field-label" for="gh-encrypt-pw">Confirm admin password for encryption/decryption</label>
+            <input type="password" id="gh-encrypt-pw" autocomplete="current-password" placeholder="Enter admin password..." />
           </div>
           <div id="gh-test-result" class="validation-box" hidden style="margin-bottom:0;"></div>
         </div>
         <div class="modal-footer" style="justify-content:space-between; flex-wrap:wrap;">
-          <button type="button" id="btn-gh-clear-token" class="btn btn-danger btn-sm">Rensa token</button>
+          <button type="button" id="btn-gh-clear-token" class="btn btn-danger btn-sm">Clear Token</button>
           <div style="display:flex; gap:8px;">
-            <button type="button" id="btn-gh-test" class="btn">Testa anslutning</button>
-            <button type="button" id="btn-gh-save" class="btn btn-primary">Spara</button>
+            <button type="button" id="btn-gh-test" class="btn">Test Connection</button>
+            <button type="button" id="btn-gh-save" class="btn btn-primary">Save</button>
           </div>
         </div>
       </div>
     </div>
 
     <!-- PUBLISH CONFIRMATION MODAL -->
-    <div id="publish-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-label="Publicera till GitHub">
+    <div id="publish-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-label="Publish to GitHub">
       <div class="modal-dialog modal-md">
         <div class="modal-header">
-          <h2>Publicera ändringar till GitHub</h2>
-          <button type="button" id="pub-close-x" class="btn btn-sm">Stäng</button>
+          <h2>Publish Changes to GitHub</h2>
+          <button type="button" id="pub-close-x" class="btn btn-sm">Close</button>
         </div>
         <div class="modal-body">
           <div id="pub-summary-box" class="array-section">
             <div class="array-section-header">
-              <h3>Sammanfattning av commit</h3>
+              <h3>Commit Summary</h3>
             </div>
             <p id="pub-summary-text" style="margin:0; font-size:14px;"></p>
           </div>
 
           <div class="form-group">
-            <label class="field-label" for="pub-commit-message">Commit-meddelande</label>
+            <label class="field-label" for="pub-commit-message">Commit Message</label>
             <input type="text" id="pub-commit-message" value="Update products via admin UI" />
           </div>
 
           <div id="pub-decrypt-group" class="form-group" hidden>
-            <label class="field-label" for="pub-decrypt-pw">Ange administratörslösenord för att låsa upp din krypterade GitHub-token</label>
-            <input type="password" id="pub-decrypt-pw" autocomplete="current-password" placeholder="Ange lösenord..." />
+            <label class="field-label" for="pub-decrypt-pw">Enter admin password to unlock your encrypted GitHub token</label>
+            <input type="password" id="pub-decrypt-pw" autocomplete="current-password" placeholder="Enter password..." />
           </div>
 
           <div id="pub-unused-images-box" class="array-section" hidden>
             <div class="array-section-header">
-              <h3>Oanvända produktbilder</h3>
-              <button type="button" id="btn-pub-select-all-unused" class="btn btn-sm">Markera alla</button>
+              <h3>Unused Product Images</h3>
+              <button type="button" id="btn-pub-select-all-unused" class="btn btn-sm">Select all</button>
             </div>
             <p class="field-hint" style="margin:0 0 8px;">
-              Dessa bilder under <code>src/assets/img/products/</code> används inte längre. Markera de du vill radera från repot i samma commit:
+              These images under <code>src/assets/img/products/</code> are no longer referenced. Check any you want to delete from the repo in this commit:
             </p>
             <div id="pub-unused-images-list" class="array-items"></div>
           </div>
@@ -1272,17 +1272,17 @@ const existingImagesJson = safeJson(existingImages);
 
           <div id="pub-success-box" class="array-section" hidden style="border-color: rgba(52, 211, 153, 0.45); background: var(--success-bg);">
             <p style="margin:0 0 8px; font-weight:700; color:var(--success);">
-              Publicerat! GitHub Actions bygger nu om sidan (~2–3 minuter).
+              Published! GitHub Actions is now rebuilding the live site (~2–3 minutes).
             </p>
             <div style="display:flex; gap:10px; flex-wrap:wrap;">
-              <a id="pub-commit-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-sm">Visa commit på GitHub</a>
-              <a id="pub-actions-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">Följ bygge i GitHub Actions</a>
+              <a id="pub-commit-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-sm">View Commit on GitHub</a>
+              <a id="pub-actions-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">Track Build in GitHub Actions</a>
             </div>
           </div>
         </div>
         <div class="modal-footer">
-          <button type="button" id="pub-cancel-btn" class="btn">Stäng</button>
-          <button type="button" id="pub-confirm-btn" class="btn btn-success">Skapa commit &amp; publicera</button>
+          <button type="button" id="pub-cancel-btn" class="btn">Close</button>
+          <button type="button" id="pub-confirm-btn" class="btn btn-success">Commit &amp; Publish</button>
         </div>
       </div>
     </div>
@@ -1408,15 +1408,15 @@ const existingImagesJson = safeJson(existingImages);
 
       if (pill) {
         if (diff.totalChanges === 0) {
-          pill.textContent = 'Synkad med live';
+          pill.textContent = 'Synced with live';
           pill.className = 'pill pill-success';
         } else {
           const parts: string[] = [];
-          if (diff.added) parts.push(`+${diff.added} nya`);
-          if (diff.edited) parts.push(`~${diff.edited} ändrade`);
-          if (diff.deleted) parts.push(`-${diff.deleted} borttagna`);
-          if (diff.reordered) parts.push('omordnad');
-          pill.textContent = `Utkast: ${parts.join(', ')}`;
+          if (diff.added) parts.push(`+${diff.added} new`);
+          if (diff.edited) parts.push(`~${diff.edited} edited`);
+          if (diff.deleted) parts.push(`-${diff.deleted} deleted`);
+          if (diff.reordered) parts.push('reordered');
+          pill.textContent = `Draft: ${parts.join(', ')}`;
           pill.className = 'pill pill-warning';
         }
       }
@@ -1431,7 +1431,7 @@ const existingImagesJson = safeJson(existingImages);
 
       if (uploadsPill) {
         if (pendingUploads.size > 0) {
-          uploadsPill.textContent = `${pendingUploads.size} nya bilder i kö`;
+          uploadsPill.textContent = `${pendingUploads.size} queued image(s)`;
           uploadsPill.removeAttribute('hidden');
         } else {
           uploadsPill.setAttribute('hidden', '');
@@ -1453,8 +1453,8 @@ const existingImagesJson = safeJson(existingImages);
       const isFiltered = Boolean(search) || catFilter !== 'all' || statusFilter !== 'all' || archiveFilter !== 'all';
       if (reorderHint) {
         reorderHint.textContent = isFiltered
-          ? 'Rensa filter för att ändra visningsordningen.'
-          : 'Ordningen i listan styr visningsordningen i butiken.';
+          ? 'Clear filters to reorder products.'
+          : 'List order controls display order in the shop.';
       }
 
       const initialBySlug = new Map(initialProducts.map((p) => [p.slug, JSON.stringify(cleanProductForSave(p))]));
@@ -1476,14 +1476,14 @@ const existingImagesJson = safeJson(existingImages);
       const activeTotal = draftProducts.filter((p) => !p.archived).length;
       const archivedTotal = draftProducts.length - activeTotal;
       if (summaryEl) {
-        summaryEl.textContent = `Visar ${indexed.length} av ${draftProducts.length} produkter (${activeTotal} aktiva, ${archivedTotal} arkiverade) · ${Object.keys(existingImages).length} indexerade bilder`;
+        summaryEl.textContent = `Showing ${indexed.length} of ${draftProducts.length} products (${activeTotal} active, ${archivedTotal} archived) · ${Object.keys(existingImages).length} indexed images`;
       }
 
       listEl.replaceChildren();
       if (indexed.length === 0) {
         const empty = document.createElement('div');
         empty.className = 'empty-state';
-        empty.textContent = 'Inga produkter matchar dina filter.';
+        empty.textContent = 'No products match your filters.';
         listEl.appendChild(empty);
         return;
       }
@@ -1504,7 +1504,7 @@ const existingImagesJson = safeJson(existingImages);
 
         const titleEl = document.createElement('div');
         titleEl.className = 'row-title';
-        titleEl.textContent = product.title || '(Namnlös produkt)';
+        titleEl.textContent = product.title || '(Untitled product)';
         main.appendChild(titleEl);
 
         const meta = document.createElement('div');
@@ -1520,7 +1520,7 @@ const existingImagesJson = safeJson(existingImages);
 
         const imgBadge = document.createElement('span');
         imgBadge.className = 'pill';
-        imgBadge.textContent = `${product.images.length} bilder`;
+        imgBadge.textContent = `${product.images.length} images`;
         meta.appendChild(imgBadge);
 
         const enStatus = getEnTranslationStatus(product);
@@ -1532,7 +1532,7 @@ const existingImagesJson = safeJson(existingImages);
         if (product.archived) {
           const archBadge = document.createElement('span');
           archBadge.className = 'pill pill-danger';
-          archBadge.textContent = 'Arkiverad';
+          archBadge.textContent = 'Archived';
           meta.appendChild(archBadge);
         }
 
@@ -1540,12 +1540,12 @@ const existingImagesJson = safeJson(existingImages);
         if (!initSerialized) {
           const newBadge = document.createElement('span');
           newBadge.className = 'pill pill-accent';
-          newBadge.textContent = 'Ny';
+          newBadge.textContent = 'New';
           meta.appendChild(newBadge);
         } else if (initSerialized !== JSON.stringify(cleanProductForSave(product))) {
           const modBadge = document.createElement('span');
           modBadge.className = 'pill pill-warning';
-          modBadge.textContent = 'Ändrad';
+          modBadge.textContent = 'Modified';
           meta.appendChild(modBadge);
         }
 
@@ -1554,7 +1554,7 @@ const existingImagesJson = safeJson(existingImages);
 
         // Inline Category Select
         const catSelect = document.createElement('select');
-        catSelect.setAttribute('aria-label', `Kategori för ${product.title}`);
+        catSelect.setAttribute('aria-label', `Category for ${product.title}`);
         for (const opt of CATEGORY_OPTIONS) {
           const optionEl = document.createElement('option');
           optionEl.value = opt.value;
@@ -1571,7 +1571,7 @@ const existingImagesJson = safeJson(existingImages);
 
         // Inline Status Select
         const statusSelect = document.createElement('select');
-        statusSelect.setAttribute('aria-label', `Lagerstatus för ${product.title}`);
+        statusSelect.setAttribute('aria-label', `Stock status for ${product.title}`);
         for (const opt of STATUS_OPTIONS) {
           const optionEl = document.createElement('option');
           optionEl.value = opt.value;
@@ -1605,7 +1605,7 @@ const existingImagesJson = safeJson(existingImages);
         upBtn.type = 'button';
         upBtn.className = 'btn btn-sm';
         upBtn.textContent = '↑';
-        upBtn.title = 'Flytta upp';
+        upBtn.title = 'Move up';
         upBtn.disabled = isFiltered || index === 0;
         upBtn.addEventListener('click', () => {
           const [moved] = draftProducts.splice(index, 1);
@@ -1619,7 +1619,7 @@ const existingImagesJson = safeJson(existingImages);
         downBtn.type = 'button';
         downBtn.className = 'btn btn-sm';
         downBtn.textContent = '↓';
-        downBtn.title = 'Flytta ner';
+        downBtn.title = 'Move down';
         downBtn.disabled = isFiltered || index === draftProducts.length - 1;
         downBtn.addEventListener('click', () => {
           const [moved] = draftProducts.splice(index, 1);
@@ -1632,27 +1632,27 @@ const existingImagesJson = safeJson(existingImages);
         const editBtn = document.createElement('button');
         editBtn.type = 'button';
         editBtn.className = 'btn btn-sm btn-primary';
-        editBtn.textContent = 'Redigera';
+        editBtn.textContent = 'Edit';
         editBtn.addEventListener('click', () => openEditor(index));
         actions.appendChild(editBtn);
 
         const dupBtn = document.createElement('button');
         dupBtn.type = 'button';
         dupBtn.className = 'btn btn-sm';
-        dupBtn.textContent = 'Duplicera';
+        dupBtn.textContent = 'Duplicate';
         dupBtn.addEventListener('click', () => {
           const copy = cloneProductWithUniqueSlug(product, draftProducts);
           draftProducts.splice(index + 1, 0, copy);
           persistDraft();
           renderProductList();
-          showToast(`Duplicerade "${product.title}"`);
+          showToast(`Duplicated "${product.title}"`);
         });
         actions.appendChild(dupBtn);
 
         const archBtn = document.createElement('button');
         archBtn.type = 'button';
         archBtn.className = 'btn btn-sm';
-        archBtn.textContent = product.archived ? 'Aktivera' : 'Arkivera';
+        archBtn.textContent = product.archived ? 'Activate' : 'Archive';
         archBtn.addEventListener('click', () => {
           draftProducts[index].archived = !draftProducts[index].archived;
           if (!draftProducts[index].archived) delete draftProducts[index].archived;
@@ -1664,7 +1664,7 @@ const existingImagesJson = safeJson(existingImages);
         const delBtn = document.createElement('button');
         delBtn.type = 'button';
         delBtn.className = 'btn btn-sm btn-danger';
-        delBtn.textContent = 'Ta bort';
+        delBtn.textContent = 'Delete';
         delBtn.addEventListener('click', () => openDeleteModal(index));
         actions.appendChild(delBtn);
 
@@ -1795,7 +1795,7 @@ const existingImagesJson = safeJson(existingImages);
 
         const labelIn = document.createElement('input');
         labelIn.type = 'text';
-        labelIn.placeholder = 'Etikett (t.ex. Plattform)';
+        labelIn.placeholder = 'Label (e.g. Platform)';
         labelIn.value = spec.label;
         labelIn.addEventListener('input', () => {
           specs[idx].label = labelIn.value;
@@ -1804,7 +1804,7 @@ const existingImagesJson = safeJson(existingImages);
 
         const valIn = document.createElement('input');
         valIn.type = 'text';
-        valIn.placeholder = 'Värde (t.ex. PS5, PC)';
+        valIn.placeholder = 'Value (e.g. PS5, PC)';
         valIn.value = spec.value;
         valIn.addEventListener('input', () => {
           specs[idx].value = valIn.value;
@@ -1870,7 +1870,7 @@ const existingImagesJson = safeJson(existingImages);
         empty.className = 'empty-state';
         empty.style.gridColumn = '1 / -1';
         empty.style.padding = '20px';
-        empty.textContent = 'Inga bilder tillagda ännu. Ladda upp nya eller välj bland befintliga nedan.';
+        empty.textContent = 'No images added yet. Upload new ones or browse existing images below.';
         grid.appendChild(empty);
         updateCardPreview();
         return;
@@ -1883,7 +1883,7 @@ const existingImagesJson = safeJson(existingImages);
         const img = document.createElement('img');
         img.className = 'image-card-thumb';
         img.src = resolvePreviewUrl(imgPath);
-        img.alt = `Produktbild ${idx + 1}`;
+        img.alt = `Product image ${idx + 1}`;
         card.appendChild(img);
 
         const body = document.createElement('div');
@@ -1897,13 +1897,13 @@ const existingImagesJson = safeJson(existingImages);
           if (idx === 0) {
             const pBadge = document.createElement('span');
             pBadge.className = 'pill pill-accent';
-            pBadge.textContent = '#1 Huvudbild';
+            pBadge.textContent = '#1 Main Image';
             badgesRow.appendChild(pBadge);
           }
           if (pendingUploads.has(imgPath)) {
             const uBadge = document.createElement('span');
             uBadge.className = 'pill pill-warning';
-            uBadge.textContent = 'Ny uppladdning';
+            uBadge.textContent = 'New Upload';
             badgesRow.appendChild(uBadge);
           }
           body.appendChild(badgesRow);
@@ -1945,7 +1945,7 @@ const existingImagesJson = safeJson(existingImages);
         delBtn.type = 'button';
         delBtn.className = 'btn btn-sm btn-danger';
         delBtn.style.marginLeft = 'auto';
-        delBtn.textContent = 'Ta bort';
+        delBtn.textContent = 'Remove';
         delBtn.addEventListener('click', () => {
           editorProduct.images.splice(idx, 1);
           renderEditorImages();
@@ -1985,7 +1985,7 @@ const existingImagesJson = safeJson(existingImages);
       }
       if (photosEl) {
         if (editorProduct.images.length > 1) {
-          photosEl.textContent = `${editorProduct.images.length} bilder`;
+          photosEl.textContent = `${editorProduct.images.length} images`;
           photosEl.removeAttribute('hidden');
         } else {
           photosEl.setAttribute('hidden', '');
@@ -1993,8 +1993,8 @@ const existingImagesJson = safeJson(existingImages);
       }
       if (catEl) catEl.textContent = categoryLabelMap.get(editorProduct.category) ?? editorProduct.category;
       if (warEl) warEl.textContent = editorProduct.warranty ? `✓ ${editorProduct.warranty}` : '';
-      if (titleEl) titleEl.textContent = editorProduct.title || 'Produktnamn';
-      if (descEl) descEl.textContent = editorProduct.shortDescription || 'Kort beskrivning visas här...';
+      if (titleEl) titleEl.textContent = editorProduct.title || 'Product Name';
+      if (descEl) descEl.textContent = editorProduct.shortDescription || 'Short description will appear here...';
       if (priceEl) {
         priceEl.replaceChildren();
         if (editorProduct.originalPrice && editorProduct.originalPrice > editorProduct.price) {
@@ -2015,7 +2015,7 @@ const existingImagesJson = safeJson(existingImages);
 
       const modalTitle = document.getElementById('editor-modal-title');
       if (modalTitle) {
-        modalTitle.textContent = index !== null ? `Redigera: ${editorProduct.title}` : 'Lägg till ny produkt';
+        modalTitle.textContent = index !== null ? `Edit: ${editorProduct.title}` : 'Add New Product';
       }
 
       const errorBox = document.getElementById('editor-errors');
@@ -2051,17 +2051,17 @@ const existingImagesJson = safeJson(existingImages);
       warIn.value = editorProduct.warranty;
       archIn.checked = Boolean(editorProduct.archived);
       shortDescIn.value = editorProduct.shortDescription;
-      if (shortCountEl) shortCountEl.textContent = `${shortDescIn.value.length} tecken`;
+      if (shortCountEl) shortCountEl.textContent = `${shortDescIn.value.length} characters`;
       folderIn.value = suggestImageFolder(editorProduct);
 
       renderPresetChips('badge-presets', BADGE_PRESETS, 'ed-badge', (v) => { editorProduct.badge = v; });
       renderPresetChips('condition-presets', CONDITION_PRESETS, 'ed-condition', (v) => { editorProduct.condition = v; });
       renderPresetChips('warranty-presets', WARRANTY_PRESETS, 'ed-warranty', (v) => { editorProduct.warranty = v; });
 
-      renderStringArrayBuilder('ed-desc-list', editorProduct.description, true, 'Stycke i produktbeskrivningen...', (next) => {
+      renderStringArrayBuilder('ed-desc-list', editorProduct.description, true, 'Product description paragraph...', (next) => {
         editorProduct.description = next;
       });
-      renderStringArrayBuilder('ed-features-list', editorProduct.features, false, 'Egenskap / vad som ingår...', (next) => {
+      renderStringArrayBuilder('ed-features-list', editorProduct.features, false, 'Feature / what is included...', (next) => {
         editorProduct.features = next;
       });
       renderSpecsBuilder('ed-specs-list', editorProduct.specs, (next) => {
@@ -2135,7 +2135,7 @@ const existingImagesJson = safeJson(existingImages);
       bindInput('ed-short-desc', (v) => {
         editorProduct.shortDescription = v;
         const cnt = document.getElementById('ed-short-desc-count');
-        if (cnt) cnt.textContent = `${v.length} tecken`;
+        if (cnt) cnt.textContent = `${v.length} characters`;
       });
 
       // English inputs
@@ -2159,11 +2159,11 @@ const existingImagesJson = safeJson(existingImages);
       // Dynamic list add buttons
       document.getElementById('btn-add-desc')?.addEventListener('click', () => {
         editorProduct.description.push('');
-        renderStringArrayBuilder('ed-desc-list', editorProduct.description, true, 'Stycke i produktbeskrivningen...', (n) => { editorProduct.description = n; });
+        renderStringArrayBuilder('ed-desc-list', editorProduct.description, true, 'Product description paragraph...', (n) => { editorProduct.description = n; });
       });
       document.getElementById('btn-add-feature')?.addEventListener('click', () => {
         editorProduct.features.push('');
-        renderStringArrayBuilder('ed-features-list', editorProduct.features, false, 'Egenskap / vad som ingår...', (n) => { editorProduct.features = n; });
+        renderStringArrayBuilder('ed-features-list', editorProduct.features, false, 'Feature / what is included...', (n) => { editorProduct.features = n; });
       });
       document.getElementById('btn-add-spec')?.addEventListener('click', () => {
         editorProduct.specs.push({ label: '', value: '' });
@@ -2213,7 +2213,7 @@ const existingImagesJson = safeJson(existingImages);
         renderStringArrayBuilder('ed-en-desc-list', en.description!, true, 'English paragraph...', (n) => { en.description = n; });
         renderStringArrayBuilder('ed-en-features-list', en.features!, false, 'English feature...', (n) => { en.features = n; });
         renderSpecsBuilder('ed-en-specs-list', en.specs!, (n) => { en.specs = n; });
-        showToast('Svensk struktur kopierad till EN');
+        showToast('Default structure copied to EN');
       });
 
       // Tabs
@@ -2275,7 +2275,7 @@ const existingImagesJson = safeJson(existingImages);
         if (addedCount > 0) {
           renderEditorImages();
           updateStatusPills();
-          showToast(`${addedCount} bild(er) köade för uppladdning`);
+          showToast(`${addedCount} image(s) queued for upload`);
         }
       }
 
@@ -2312,7 +2312,7 @@ const existingImagesJson = safeJson(existingImages);
           if (errorBox) {
             errorBox.replaceChildren();
             const heading = document.createElement('strong');
-            heading.textContent = 'Korrigera följande innan du sparar:';
+            heading.textContent = 'Please fix the following before saving:';
             errorBox.appendChild(heading);
             const ul = document.createElement('ul');
             for (const err of errors) {
@@ -2330,10 +2330,10 @@ const existingImagesJson = safeJson(existingImages);
         const cleaned = cleanProductForSave(editorProduct);
         if (editingIndex !== null) {
           draftProducts[editingIndex] = cleaned;
-          showToast(`Sparade "${cleaned.title}" i utkast`);
+          showToast(`Saved "${cleaned.title}" to draft`);
         } else {
           draftProducts.unshift(cleaned);
-          showToast(`Lade till "${cleaned.title}" i utkast`);
+          showToast(`Added "${cleaned.title}" to draft`);
         }
 
         persistDraft();
@@ -2359,7 +2359,7 @@ const existingImagesJson = safeJson(existingImages);
         const empty = document.createElement('div');
         empty.className = 'empty-state';
         empty.style.gridColumn = '1 / -1';
-        empty.textContent = 'Inga bilder matchar sökningen.';
+        empty.textContent = 'No images match your search.';
         grid.appendChild(empty);
         return;
       }
@@ -2400,7 +2400,7 @@ const existingImagesJson = safeJson(existingImages);
       const prod = draftProducts[index];
       const textEl = document.getElementById('delete-confirm-text');
       if (textEl) {
-        textEl.textContent = `Är du säker på att du vill ta bort "${prod.title}" (${prod.slug}) från produktlistan?`;
+        textEl.textContent = `Are you sure you want to delete "${prod.title}" (${prod.slug}) from the product list?`;
       }
       document.getElementById('delete-modal')?.removeAttribute('hidden');
     }
@@ -2438,7 +2438,7 @@ const existingImagesJson = safeJson(existingImages);
             const dlBtn = document.createElement('button');
             dlBtn.type = 'button';
             dlBtn.className = 'btn btn-sm';
-            dlBtn.textContent = 'Ladda ner bild';
+            dlBtn.textContent = 'Download image';
             dlBtn.addEventListener('click', () => {
               const a = document.createElement('a');
               a.href = upload.previewDataUrl;
@@ -2500,8 +2500,8 @@ const existingImagesJson = safeJson(existingImages);
           clearGitHubToken();
           (document.getElementById('gh-token') as HTMLInputElement).value = '';
           const statusEl = document.getElementById('gh-token-status');
-          if (statusEl) statusEl.textContent = 'Ingen token sparad.';
-          showToast('Sparad GitHub-token rensad');
+          if (statusEl) statusEl.textContent = 'No token saved.';
+          showToast('Saved GitHub token cleared');
         });
         document.getElementById('btn-gh-test')?.addEventListener('click', async () => {
           const resultBox = document.getElementById('gh-test-result');
@@ -2525,24 +2525,24 @@ const existingImagesJson = safeJson(existingImages);
               const resolved = await resolveStoredGitHubToken(stored, sessionAdminPassword ?? (manualPw || undefined));
               if (resolved.needsPasswordForEncryptedToken) {
                 document.getElementById('gh-encrypt-pw-group')?.removeAttribute('hidden');
-                throw new Error('Ange administratörslösenordet för att låsa upp den sparade krypterade token.');
+                throw new Error('Enter your admin password to unlock the saved encrypted token.');
               }
               tokenToUse = resolved.token ?? '';
             }
             if (!tokenToUse) {
-              throw new Error('Ange en GitHub Fine-Grained PAT för att testa.');
+              throw new Error('Enter a GitHub Fine-Grained PAT to test.');
             }
             const info = await testGitHubConnection({ owner, repo, branch }, tokenToUse);
             if (resultBox) {
               resultBox.style.background = 'var(--success-bg)';
               resultBox.style.borderColor = 'rgba(52, 211, 153, 0.45)';
               resultBox.style.color = 'var(--success)';
-              resultBox.textContent = `Anslutning OK: ${info.fullName} (${info.branchName} @ ${info.commitSha.slice(0, 7)})`;
+              resultBox.textContent = `Connection OK: ${info.fullName} (${info.branchName} @ ${info.commitSha.slice(0, 7)})`;
               resultBox.removeAttribute('hidden');
             }
           } catch (err) {
             if (resultBox) {
-              resultBox.textContent = err instanceof Error ? err.message : 'Kunde inte ansluta till GitHub.';
+              resultBox.textContent = err instanceof Error ? err.message : 'Could not connect to GitHub.';
               resultBox.removeAttribute('hidden');
             }
           }
@@ -2568,24 +2568,24 @@ const existingImagesJson = safeJson(existingImages);
               const candidatePw = sessionAdminPassword ?? manualPw;
               if (!candidatePw) {
                 document.getElementById('gh-encrypt-pw-group')?.removeAttribute('hidden');
-                throw new Error('Ange administratörslösenordet för att kryptera token.');
+                throw new Error('Enter your admin password to encrypt the token.');
               }
               const ok = await verifyAdminPassword(candidatePw, pwSalt, pwHash);
               if (!ok) {
-                throw new Error('Fel administratörslösenord.');
+                throw new Error('Incorrect admin password.');
               }
               sessionAdminPassword = candidatePw;
               pwForEncrypt = candidatePw;
             }
             await saveGitHubSettings({ owner, repo, branch }, tokenToSave, pwForEncrypt);
             document.getElementById('github-settings-modal')?.setAttribute('hidden', '');
-            showToast('GitHub-inställningar sparade');
+            showToast('GitHub settings saved');
           } catch (err) {
             if (resultBox) {
               resultBox.style.background = '';
               resultBox.style.borderColor = '';
               resultBox.style.color = '';
-              resultBox.textContent = err instanceof Error ? err.message : 'Kunde inte spara inställningar.';
+              resultBox.textContent = err instanceof Error ? err.message : 'Could not save settings.';
               resultBox.removeAttribute('hidden');
             }
           }
@@ -2615,14 +2615,14 @@ const existingImagesJson = safeJson(existingImages);
           errorBox?.setAttribute('hidden', '');
           successBox?.setAttribute('hidden', '');
           progressBox?.removeAttribute('hidden');
-          if (progressText) progressText.textContent = 'Förbereder publicering...';
+          if (progressText) progressText.textContent = 'Preparing publish...';
           confirmBtn.disabled = true;
 
           try {
             const settings = loadGitHubSettings();
             if (decryptPw && !sessionAdminPassword) {
               const ok = await verifyAdminPassword(decryptPw, pwSalt, pwHash);
-              if (!ok) throw new Error('Fel administratörslösenord.');
+              if (!ok) throw new Error('Incorrect admin password.');
               sessionAdminPassword = decryptPw;
             }
 
@@ -2632,10 +2632,10 @@ const existingImagesJson = safeJson(existingImages);
             );
             if (needsPasswordForEncryptedToken) {
               document.getElementById('pub-decrypt-group')?.removeAttribute('hidden');
-              throw new Error('Ange ditt administratörslösenord ovan för att låsa upp din krypterade token.');
+              throw new Error('Enter your admin password above to unlock your encrypted token.');
             }
             if (!token) {
-              throw new Error('Ingen GitHub-token konfigurerad. Öppna GitHub-inställningar först.');
+              throw new Error('No GitHub token configured. Open GitHub Settings first.');
             }
 
             const deleteImagePaths = Array.from(
@@ -2676,11 +2676,11 @@ const existingImagesJson = safeJson(existingImages);
             if (commitLink) commitLink.href = result.commitUrl;
             if (actionsLink) actionsLink.href = result.actionsUrl;
             successBox?.removeAttribute('hidden');
-            showToast('Ändringar publicerade till GitHub!');
+            showToast('Changes published to GitHub!');
           } catch (err) {
             progressBox?.setAttribute('hidden', '');
             if (errorBox) {
-              errorBox.textContent = err instanceof Error ? err.message : 'Publiceringen misslyckades.';
+              errorBox.textContent = err instanceof Error ? err.message : 'Publishing failed.';
               errorBox.removeAttribute('hidden');
             }
           } finally {
@@ -2689,14 +2689,14 @@ const existingImagesJson = safeJson(existingImages);
         });
 
         document.getElementById('btn-reset-draft')?.addEventListener('click', async () => {
-          if (!window.confirm('Återställa alla lokala ändringar och köade bilder till live-versionen?')) return;
+          if (!window.confirm('Reset all local changes and queued images back to the live version?')) return;
           clearProductsDraft();
           await clearAllPendingUploads();
           pendingUploads.clear();
           draftProducts = structuredClone(initialProducts);
           updateStatusPills();
           renderProductList();
-          showToast('Utkast återställt');
+          showToast('Draft reset');
         });
 
         document.getElementById('btn-open-image-picker')?.addEventListener('click', () => {
@@ -2725,7 +2725,7 @@ const existingImagesJson = safeJson(existingImages);
           closeDeleteModal();
           persistDraft();
           renderProductList();
-          showToast(`Tog bort "${removed.title}"`);
+          showToast(`Deleted "${removed.title}"`);
         });
 
         document.getElementById('export-close-btn')?.addEventListener('click', () => {
@@ -2734,7 +2734,7 @@ const existingImagesJson = safeJson(existingImages);
         document.getElementById('btn-copy-json')?.addEventListener('click', async () => {
           const text = (document.getElementById('export-json-textarea') as HTMLTextAreaElement).value;
           await navigator.clipboard.writeText(text);
-          showToast('products.json kopierad till urklipp');
+          showToast('products.json copied to clipboard');
         });
         document.getElementById('btn-download-json')?.addEventListener('click', () => {
           const text = (document.getElementById('export-json-textarea') as HTMLTextAreaElement).value;
@@ -2763,11 +2763,11 @@ const existingImagesJson = safeJson(existingImages);
       const statusEl = document.getElementById('gh-token-status');
       if (statusEl) {
         if (settings.tokenEncrypted) {
-          statusEl.textContent = 'Krypterad token sparad i webbläsaren (lämna fältet tomt för att behålla).';
+          statusEl.textContent = 'Encrypted token saved in browser (leave blank to keep existing).';
         } else if (settings.tokenPlain) {
-          statusEl.textContent = 'Token sparad i webbläsaren (lämna fältet tomt för att behålla).';
+          statusEl.textContent = 'Token saved in browser (leave blank to keep existing).';
         } else {
-          statusEl.textContent = 'Ingen token sparad ännu.';
+          statusEl.textContent = 'No token saved yet.';
         }
       }
 
@@ -2794,7 +2794,7 @@ const existingImagesJson = safeJson(existingImages);
       );
 
       if (!token && !needsPasswordForEncryptedToken) {
-        showToast('Konfigurera din GitHub-token först');
+        showToast('Configure your GitHub token first');
         await openGitHubSettingsModal();
         return;
       }
@@ -2803,14 +2803,14 @@ const existingImagesJson = safeJson(existingImages);
       const summaryEl = document.getElementById('pub-summary-text');
       if (summaryEl) {
         const parts: string[] = [];
-        if (diff.added) parts.push(`${diff.added} ny(a)`);
-        if (diff.edited) parts.push(`${diff.edited} ändrad(e)`);
-        if (diff.deleted) parts.push(`${diff.deleted} borttagen(a)`);
-        if (diff.reordered) parts.push('omordnad lista');
-        if (pendingUploads.size) parts.push(`${pendingUploads.size} ny(a) bild(er)`);
+        if (diff.added) parts.push(`${diff.added} new`);
+        if (diff.edited) parts.push(`${diff.edited} edited`);
+        if (diff.deleted) parts.push(`${diff.deleted} deleted`);
+        if (diff.reordered) parts.push('reordered list');
+        if (pendingUploads.size) parts.push(`${pendingUploads.size} new image(s)`);
         summaryEl.textContent = parts.length > 0
-          ? `Ändringar som committas till ${settings.owner}/${settings.repo} (${settings.branch}): ${parts.join(', ')}.`
-          : `Inga ändringar i utkastet ännu, men du kan ändå köra en synk-commit till ${settings.owner}/${settings.repo} (${settings.branch}).`;
+          ? `Changes to commit to ${settings.owner}/${settings.repo} (${settings.branch}): ${parts.join(', ')}.`
+          : `No draft changes yet, but you can still push a sync commit to ${settings.owner}/${settings.repo} (${settings.branch}).`;
       }
 
       const decryptGroup = document.getElementById('pub-decrypt-group');
@@ -2887,7 +2887,7 @@ const existingImagesJson = safeJson(existingImages);
       if (!passwordInput) return;
       const isHidden = passwordInput.type === 'password';
       passwordInput.type = isHidden ? 'text' : 'password';
-      togglePwBtn.textContent = isHidden ? 'Dölj' : 'Visa';
+      togglePwBtn.textContent = isHidden ? 'Hide' : 'Show';
     });
 
     gateForm?.addEventListener('submit', async (event) => {
@@ -2896,12 +2896,12 @@ const existingImagesJson = safeJson(existingImages);
 
       const entered = passwordInput.value;
       if (!entered) {
-        if (errorEl) errorEl.textContent = 'Ange ett lösenord.';
+        if (errorEl) errorEl.textContent = 'Please enter a password.';
         return;
       }
 
       submitBtn.disabled = true;
-      submitBtn.textContent = 'Verifierar...';
+      submitBtn.textContent = 'Verifying...';
       if (errorEl) errorEl.textContent = '';
 
       try {
@@ -2913,17 +2913,17 @@ const existingImagesJson = safeJson(existingImages);
           showApp();
         } else {
           await new Promise((resolve) => setTimeout(resolve, 600));
-          if (errorEl) errorEl.textContent = 'Fel lösenord. Försök igen.';
+          if (errorEl) errorEl.textContent = 'Incorrect password. Please try again.';
           passwordInput.value = '';
           passwordInput.focus();
         }
       } catch (err) {
         if (errorEl) {
-          errorEl.textContent = err instanceof Error ? err.message : 'Kunde inte verifiera lösenordet.';
+          errorEl.textContent = err instanceof Error ? err.message : 'Could not verify password.';
         }
       } finally {
         submitBtn.disabled = false;
-        submitBtn.textContent = 'Lås upp';
+        submitBtn.textContent = 'Unlock';
       }
     });
 
