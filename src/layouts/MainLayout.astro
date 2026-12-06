@@ -122,7 +122,7 @@ const schemas = jsonLd
         (function () {
           try {
             var pathname = window.location.pathname || "/";
-            if (pathname.indexOf("/affiliate") === 0 || pathname.indexOf("/tracker") === 0) return;
+            if (pathname.indexOf("/affiliate") === 0 || pathname.indexOf("/tracker") === 0 || pathname.indexOf("/admin") === 0) return;
 
             var ua = navigator.userAgent || "";
             if (navigator.webdriver || /(bot|crawl|spider|slurp|googlebot|bingbot|yandex|duckduckbot|baiduspider)/i.test(ua)) {

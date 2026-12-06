@@ -10,8 +10,9 @@ export const LANG_STORAGE_KEY = 'mkfix_lang';
  * Routes that intentionally stay outside the global sv/en routing and auto-redirect.
  * - /affiliate/ has its own country/language switcher in src/pages/affiliate.astro
  * - /tracker/ is an internal noindex utility
+ * - /admin/ is an internal noindex product admin utility
  */
-export const EXCLUDED_PREFIXES = ['/affiliate', '/tracker'] as const;
+export const EXCLUDED_PREFIXES = ['/affiliate', '/tracker', '/admin'] as const;
 
 const enPageModules = import.meta.glob('/src/pages/en/**/*.astro');
 

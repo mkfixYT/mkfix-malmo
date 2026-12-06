@@ -20,7 +20,8 @@ export default defineConfig({
                 return (
                     !page.includes('/tack') &&
                     !page.includes('/tracker') &&
-                    !page.includes('/affiliate')
+                    !page.includes('/affiliate') &&
+                    !page.includes('/admin')
                 );
             },
             i18n: {

@@ -4,6 +4,7 @@ Disallow: /tack/
 Disallow: /en/tack/
 Disallow: /tracker/
 Disallow: /affiliate/
+Disallow: /admin/
 
 Sitemap: https://mkfix.se/sitemap-index.xml
 Sitemap: https://mkfix.se/sitemap.xml
