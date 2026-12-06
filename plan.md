@@ -1,358 +1,222 @@
-# Implementationsplan: Tvåspråkig hemsida (Svenska & Engelska) för mkFix
+# Implementation Plan: Password-Protected Product Admin View (`/admin/produkter/`)
 
-Denna plan beskriver hur `mkfix.se` kan göras tvåspråkig (**svenska** och **engelska**) för alla sidor **förutom** `/affiliate/` (samt det interna verktyget `/tracker/`), med automatisk språkdetektering utifrån besökarens enhets-/webbläsarinställningar och en arkitektur som är enkel att underhålla utan att låsa in er.
-
----
-
-## 1. Utgångsläge & tekniska förutsättningar
-
-Baserat på nuvarande kodbas:
-- **Ramverk:** Astro v6 (`astro.config.mjs`, `site: 'https://mkfix.se'`, `trailingSlash: 'always'`, `astro-compress`).
-- **Hosting:** Statisk build som deployas till **GitHub Pages** via `.github/workflows/deploy.yml`.
-- **Viktig konsekvens av GitHub Pages:** Eftersom sajten är helt statisk finns det **ingen server** som kan läsa HTTP-headern `Accept-Language` vid sidladdning. Automatisk språkdetektering måste därför ske **i webbläsaren (klient-side)** via JavaScript (`navigator.languages` / `navigator.language`) i kombination med `localStorage`.
-- **Befintliga undantag:**
-  - `src/pages/affiliate.astro` + `src/data/affiliate.ts` har redan ett eget land- och språksystem (`sv`, `en`, `pl`) kopplat till Amazon/AliExpress-länkar och `localStorage`. Denna sida ska **inte** ändras eller utsättas för automatisk språkomdirigering.
-  - `src/pages/tracker.astro` är ett internt, lösenordsskyddat verktyg (`noindex, nofollow`) som redan är på engelska och bör undantas.
+This plan outlines step-by-step how to build an admin view for managing products on **mkfix.se** (hosted as a static Astro site on GitHub Pages) while keeping the password obfuscated/protected in a public GitHub repository and supporting all features currently in `src/data/products.ts` (slugs, images, pricing, categories, stock status, specs, features, and English `i18n.en` translations).
 
 ---
 
-## 2. Rekommenderad arkitektur: Varför inte ren JS-översättning?
+## 1. Key Architectural Reality (GitHub Pages + Static Astro)
 
-Det finns två huvudvägar för en statisk Astro-sajt:
+Before writing code, two constraints of the current setup shape the design:
 
-1. **Alternativ A – Ren klient-side DOM-översättning (`data-i18n` på en enda URL):**
-   - *Nackdel 1 (Flimmer / FOUC):* Sidan laddas på svenska och "blinkar" om till engelska efter att JS körts.
-   - *Nackdel 2 (Dålig SEO på engelska):* Google ser bara svensk HTML (`<html lang="sv">`, svenska `<title>` och JSON-LD).
-   - *Nackdel 3 (Låst och skört):* Blogginlägg, produktspecifikationer, FAQ:er och text med länkar/fetstil (`<strong>`, `<a>`) blir klumpiga att underhålla med `data-i18n`-attribut.
+1. **Static Site Generation (SSG):**
+   - `astro.config.mjs` builds a static site into `dist/` and `.github/workflows/deploy.yml` deploys it to GitHub Pages whenever commits are pushed to `main`.
+   - `src/pages/produkter/[slug].astro`, `src/pages/en/produkter/[slug].astro`, `src/views/ShopIndexView.astro`, `src/views/ProductDetailView.astro`, and `src/components/ProductPromo.astro` all read `products` from `src/data/products.ts` at **build time**.
+   - Because GitHub Pages has no backend server, browser JavaScript on the live site cannot write directly to `src/data/products.ts` on disk.
+   - **Solution:** Store raw product data in `src/data/products.json` (imported by `src/data/products.ts`) and let the admin view publish changes directly to GitHub via the **GitHub REST API** using a Fine-Grained Personal Access Token (PAT) stored only in the user's browser. Pushing a commit triggers `.github/workflows/deploy.yml`, rebuilding and updating the live store automatically in ~1–2 minutes. An **offline/manual fallback** (local draft + download/copy `products.json`) will also work without a token.
 
-2. **Alternativ B (Rekommenderad) – Astros inbyggda i18n-routing + Typade översättningsnycklar + Delade vy-komponenter:**
-   - **Två statiska språkversioner byggs vid build-tid:**
-     - Svenska på rot-URL:er: `/`, `/produkter/`, `/tjanster/tmr-sticks/`, `/blog/` (alla befintliga svenska URL:er och Google-rankningar behålls intakta).
-     - Engelska under `/en/`: `/en/`, `/en/produkter/`, `/en/tjanster/tmr-sticks/`, `/en/blog/`.
-   - **Delade vy-komponenter + översättningsnycklar:** Själva HTML-layouten och designen skrivs **en gång** (t.ex. i `src/views/HomeView.astro`) och tar `lang: 'sv' | 'en'` som parameter. Texterna hämtas från TypeScript-nycklar.
-   - **Varför detta är "enkelt men inte för låst":**
-     - Ni slipper duplicera design och CSS för två sajter.
-     - Ni får **typsäkerhet** (TypeScript varnar direkt om en engelsk nyckel saknas).
-     - Ni är **inte låsta till stela nycklar** för långa texter eller specialfall: datadrivet innehåll (`products.ts`, `posts.ts`, `buybackPrices.ts`) får valfria översättningsobjekt med automatisk svensk fallback, och på sidor med komplex HTML kan man fritt blanda nycklar med språkberoende block (`{lang === 'en' ? ... : ...}`) vid behov.
-     - Att lägga till ett tredje språk i framtiden (t.ex. danska `/da/` eller polska `/pl/`) kräver bara att man lägger till språkkoden i konfigurationen och översätter nyckelfilerna.
+2. **Client-Side Password Security in a Public Repo:**
+   - Currently, `src/pages/tracker.astro` stores `SECRET_ACCESS_KEY` in plaintext, which is readable by anyone viewing the public repository or compiled JS bundle.
+   - **Solution:**
+     - Never commit a plaintext password (and avoid reversible obfuscation like Base64/XOR, which is trivial to decode).
+     - Store only a **salted SHA-256 / PBKDF2 hash** of the password (verified in-browser with the native Web Crypto API `crypto.subtle`). Optionally inject the hash/salt from GitHub Repository Variables in `.github/workflows/deploy.yml` (the same pattern already used for `PUBLIC_SHOPIFY_*` env vars).
+     - Recognize the limit of client-side gates: any data already on `/produkter/` is public, so the **real write protection** is the GitHub Fine-Grained PAT (which is never committed to git and can optionally be stored AES-GCM encrypted in `localStorage` using the admin password).
 
 ---
 
-## 3. URL-struktur & Routing
+## 2. Step-by-Step Implementation Plan
 
-### 3.1 Konfiguration i `astro.config.mjs`
-Aktivera Astros inbyggda i18n-konfiguration (behåller `trailingSlash: 'always'`):
+### Step 1: Refactor `src/data/products.ts` to Separate Data (`products.json`) from Code
 
-```js
-export default defineConfig({
-  site: 'https://mkfix.se',
-  trailingSlash: 'always',
-  i18n: {
-    defaultLocale: 'sv',
-    locales: ['sv', 'en'],
-    routing: {
-      prefixDefaultLocale: false
-    }
-  },
-  integrations: [Compress()]
-});
-```
+Currently `src/data/products.ts` mixes TypeScript types/helpers, active products, commented-out products, and `resolveProductImage` calls in a 1,621-line `.ts` file. Editing a `.ts` file programmatically from the browser is fragile; JSON is clean, deterministic, and lossless.
 
-### 3.2 Samma slugs under `/en/` i första steget
-Rekommendationen är att behålla samma URL-slugs under `/en/` som på svenska (t.ex. `/tjanster/tmr-sticks/` → `/en/tjanster/tmr-sticks/`, `/produkter/` → `/en/produkter/`):
-- **Fördel:** Språkväxling mellan `sv` och `en` blir 100 % automatisk på alla sidor (bara lägg till eller ta bort `/en` i `pathname`) utan att ni behöver underhålla en manuell mappningstabell för 30+ URL:er.
-- **Inte låst för framtiden:** Om ni senare vill ha engelska URL-slugs (t.ex. `/en/services/tmr-sticks/` eller `/en/shop/`) kan ni enkelt lägga till en valfri `ROUTE_ALIASES`-tabell i `src/i18n/config.ts` utan att ändra resten av arkitekturen.
-
-### 3.3 Sidor som berörs och undantag
-- **Ingår i `sv` + `en`:**
-  - `index.astro`, `foretag.astro`, `vi-koper-kontroller.astro`, `tack.astro`
-  - `blog.astro`, `blog/[slug].astro`
-  - `produkter/index.astro`, `produkter/[slug].astro`
-  - Alla 15 innehållssidor under `src/pages/tjanster/` (`tmr-sticks`, `hdmi-port-byte`, `overhettning`, `konsolrengoring`, `joycon-reparation`, `custom-mods`, `cartridge-batteribyte`, `elektronikreparation`, `ps1-ps2-reparation`, `ps2-reparation`, `xbox-360-hall-effect`, `game-gear`, `gamecube-picoboot`, `skicka-in`, `gratis-reparation`)
-  - Redirect-sidor (`butik.astro`, `salj-kontroll.astro`, `tjanster/foretag.astro`) – kan lämnas som svenska legacy-redirects (och ev. ha motsvarande `/en/butik/` om gamla länkar delas, men behövs normalt ej).
-- **Undantas:**
-  - `/affiliate/` (`src/pages/affiliate.astro`) – behåller sitt egna system.
-  - `/tracker/` (`src/pages/tracker.astro`) – internt verktyg (`noindex`).
-
----
-
-## 4. Automatisk språkdetektering utifrån telefon/dator
-
-### 4.1 Prioritetsordning (kritiskt för bra UX)
-Språket ska väljas automatiskt vid första besöket, **men aldrig låsa ute användaren** från att själv byta språk:
-
-1. **Manuellt sparat val (`localStorage.getItem('mkfix_lang')`):**
-   - Om användaren tidigare klickat på språkväxlaren (`SV` / `EN`) i menyn har detta alltid högst prioritet.
-2. **Enhetens/webbläsarens språkinställningar (`navigator.languages`):**
-   - Läser `navigator.languages` (en prioriterad lista från telefonens/datorns OS, t.ex. `['en-US', 'sv-SE']`) med fallback till `[navigator.language]`.
-   - Gå igenom listan i prioritetsordning:
-     - Hitta det **första** språket som matchar `'sv'` (t.ex. `sv`, `sv-SE`, `sv-FI`) eller `'en'` (t.ex. `en`, `en-US`, `en-GB`).
-     - Om `'sv'` kommer först → välj `'sv'`.
-     - Om `'en'` kommer först, eller om användaren har ett helt annat språk (t.ex. `da`, `de`, `pl`) utan svenska högre upp → välj `'en'` (engelska som internationell standard).
-
-### 4.2 Hur och när omdirigeringen körs (utan sidflimmer)
-Lägg ett litet inline-script (`is:inline`) tidigt inne i `<head>` i `src/layouts/MainLayout.astro` så att eventuell omdirigering sker **innan webbläsaren ritar upp sidan**:
-
-```ts
-// Pseudokod för logiken i <head> (MainLayout.astro)
-// Körs ENDAST om sidan deltar i i18n (ej /affiliate/ och ej /tracker/)
-```
-
-Regler för scriptet:
-1. Avbryt direkt om `pathname` börjar med `/affiliate` eller `/tracker` (eller via prop `disableAutoLangRedirect={true}` i `MainLayout`).
-2. Avbryt för kända sökmotorbotar (t.ex. kontrollera `navigator.webdriver` eller `/(bot|crawl|spider|slurp|googlebot|bingbot)/i.test(navigator.userAgent)`), så Googlebot alltid kan indexera både `/` (svenska) och `/en/` (engelska) fritt oavsett botens eget språk!
-3. Läs `const saved = localStorage.getItem('mkfix_lang')`.
-   - Om `saved === 'sv'` eller `saved === 'en'`: använd `saved` som `targetLang`.
-   - Annars: räkna ut `targetLang` från `navigator.languages || [navigator.language]`. (Spara **inte** i `localStorage` förrän användaren själv gör ett aktivt val, så att ändrade OS-inställningar slår igenom nästa gång.)
-4. Jämför `targetLang` med nuvarande sidas språk (`currentLang`, som skickas från Astro till `<html lang={lang}>`):
-   - Om `targetLang === 'en'` och `currentLang === 'sv'` → `window.location.replace('/en' + pathname + search + hash)`.
-   - Om `targetLang === 'sv'` och `currentLang === 'en'` → bara om `saved === 'sv'` (eller vid direktlandning på `/en/` med svensk enhet utan sparat val) → `window.location.replace(pathnameWithoutEn + search + hash)`.
-5. **Viktig detalj för delade länkar:** Om någon med svensk telefon aktivt klickar på en direktlänk till `/en/...` eller om någon byter språk via språkväxlaren ska växlaren spara `localStorage.setItem('mkfix_lang', newLang)` innan navigering så scriptet inte studsar tillbaka.
-
-### 4.3 Språkväxlare i `Header.astro`
-Lägg en kompakt och tydlig växlare i `Header.astro` (bredvid `Malmö | Sverige` på desktop och högst upp/längst ner i mobilmenyn):
-- Visar `SV | EN` (med aktivt språk markerat).
-- Klick sparar `localStorage.setItem('mkfix_lang', targetLang)` och navigerar till motsvarande URL (`/en/...` eller `/...`).
-- **På `/affiliate/`:** Här kan språkväxlaren antingen döljas (eftersom `/affiliate/` har sin egen landsväljare) eller fortsätta styra header/footer/övrig sajt samtidigt som sidans egna landsknappar styr produktlänkarna. Enklast och tydligast för användaren är att **dölja sajt-språkväxlaren på `/affiliate/`** (eller visa en länk tillbaka till startsidan) så man inte har två olika språk-/landsknappar bredvid varandra.
-
----
-
-## 5. Struktur för översättningsnycklar & data
-
-För att koden ska vara ren, lättläst och flexibel delas översättningar upp i tre lager:
-
-### Lager 1: Hjälpfunktioner (`src/i18n/config.ts`)
-- `export type Locale = 'sv' | 'en';`
-- `export const DEFAULT_LOCALE: Locale = 'sv';`
-- `getLangFromUrl(url: URL): Locale` – returnerar `'en'` om `url.pathname.startsWith('/en/')`, annars `'sv'`.
-- `getLocalizedPath(path: string, lang: Locale): string` – säkerställer rätt prefix (`/en/...` eller `/...`) och trailing slash (`/`), samt hanterar hash-länkar som `/#tjanster` → `/en/#tjanster` och `/#boka` → `/en/#boka`.
-  - **OBS för `/affiliate/`:** `getLocalizedPath('/affiliate/', lang)` ska **alltid** returnera `'/affiliate/'` (utan `/en/`-prefix), eftersom `/affiliate/` är gemensam för alla språk.
-- `getAlternatePath(pathname: string, targetLang: Locale): string` – räknar ut motsvarande URL på andra språket (för `hreflang` och språkväxlaren).
-
-### Lager 2: Översättningsnycklar för UI & sidor (`src/i18n/`)
-Istället för en enda enorm JSON-fil delas nycklarna upp modulärt i TypeScript-filer så man får autocomplete och kompileringskoll:
-
-```text
-src/
-└── i18n/
-    ├── config.ts          # Locale-typer, URL-hjälpare, getLangFromUrl
-    ├── ui.ts              # Gemensamma nycklar: Header, Footer, knappar, formulär, garantier, ProductPromo
-    ├── pages/
-    │   ├── home.ts        # Texter för startsidan (index) + FAQ + villkor
-    │   ├── shop.ts        # Texter för butik & produktsida (produkter/index, produkter/[slug])
-    │   ├── buyback.ts     # Texter för vi-koper-kontroller
-    │   ├── b2b.ts         # Texter för foretag
-    │   ├── blog.ts        # Texter för blogglistning & BlogLayout
-    │   └── services.ts    # Texter för /tjanster/* (kan även delas per tjänst vid behov)
-    └── index.ts           # useTranslations(lang) helper
-```
-
-Exempel på hur typsäkra nycklar ser ut utan att kännas låsta:
-
-```ts
-// src/i18n/ui.ts
-export const ui = {
-  sv: {
-    'nav.services': 'Tjänster',
-    'nav.b2b': 'Företag / B2B',
-    'nav.blog': 'Blog, Nyheter & Case studies',
-    'nav.book': 'Boka Nu',
-    'nav.shop': 'Butik',
-    'product.inStock': 'I lager',
-    'product.fewLeft': 'Få kvar',
-    'product.madeToOrder': 'Beställningsvara',
-    'product.soldOut': 'Slut i lager',
-    'product.currency': 'kr',
-    'warranty.sixMonths': '6 månaders garanti',
-    // ...
-  },
-  en: {
-    'nav.services': 'Services',
-    'nav.b2b': 'Business / B2B',
-    'nav.blog': 'Blog, News & Case Studies',
-    'nav.book': 'Book Now',
-    'nav.shop': 'Shop',
-    'product.inStock': 'In stock',
-    'product.fewLeft': 'Few left',
-    'product.madeToOrder': 'Made to order',
-    'product.soldOut': 'Sold out',
-    'product.currency': 'SEK',
-    'warranty.sixMonths': '6 months warranty',
-    // ...
-  },
-} as const satisfies Record<'sv' | 'en', Record<string, string>>;
-```
-
-**Varför `as const satisfies ...` i TypeScript?**
-- Om ni lägger till en nyckel i `sv` men glömmer den i `en` får ni ett tydligt felmeddelande i editorn och vid `astro check`, istället för tom text i produktion.
-- Samtidigt kan ni enkelt ha hjälpfunktioner för strängar med variabler (t.ex. `t('product.smsTemplate', { title, price })`).
-
-### Lager 3: Datadrivet innehåll (`src/data/`)
-Ni använder redan mönstret `i18n?: { en?: ... }` i `src/data/affiliate.ts`. Samma bekväma mönster bör användas för era andra datafiler:
-
-1. **`src/data/products.ts`:**
-   - Lägg till ett valfritt fält på `Product`:
+1. **Create `src/data/products.json`:**
+   - Move every object from `rawProducts` in `src/data/products.ts` into `src/data/products.json` as an array of `RawProduct` objects.
+   - Optional enhancement: add an optional `archived?: boolean` field (default `false`) so previously commented-out products (e.g., `#102`, `cartridge-sparbatterier-cr2025-cr1616`) can live in JSON with `"archived": true` and be toggled in the admin UI instead of being lost in comments.
+2. **Update `src/data/products.ts`:**
+   - Define `RawProduct` (same shape as `Product`, except `images: string[]` and optional `archived?: boolean`).
+   - Import `rawProductsData` from `./products.json`.
+   - Filter out `archived === true` entries and map `images` through `resolveProductImage`:
      ```ts
-     i18n?: {
-       en?: {
-         title?: string;
-         badge?: string;
-         condition?: string;
-         warranty?: string;
-         shortDescription?: string;
-         description?: string[];
-         features?: string[];
-         specs?: ProductSpec[];
-       };
-     };
+     export const products: Product[] = (rawProductsData as RawProduct[])
+       .filter((p) => !p.archived)
+       .map((p) => ({
+         ...p,
+         images: p.images.map(resolveProductImage),
+       }));
      ```
-   - Skapa en helper `getLocalizedProduct(product, lang)` som returnerar de engelska fälten när `lang === 'en'` och faller tillbaka på de svenska fälten om något saknas. (Pris i nummer behålls gemensamt, enheten blir `kr` på svenska och `SEK` på engelska.)
-
-2. **`src/data/posts.ts`:**
-   - Lägg till `isoDate?: string` (t.ex. `'2026-05-05'`) så sortering inte behöver förlita sig på svenska månadsnamn i `Date.parse`, och formatera visat datum automatiskt med `Intl.DateTimeFormat(lang === 'en' ? 'en-US' : 'sv-SE', ...)`.
-   - Lägg till valfritt `i18n?: { en?: { title, description, ogTitle, ogDescription, badge, intro, sections } }` + helper `getLocalizedPost(post, lang)`.
-   - Om ett äldre blogginlägg inte översatts än kan man visa en liten diskret notis på engelska (*"This case study is currently only available in Swedish"*) eller översätta löpande.
-
-3. **`src/data/buybackPrices.ts`:**
-   - Lägg till engelsk översättning för `buybackCategories` (`labelEn` eller `i18n`) samt valfri `notesEn` på `BuybackItem`. Själva modellnamnen (`Sony DualSense Wireless Controller` etc.) är redan internationella.
+   - Keep **all existing exports unchanged** (`Product`, `ProductSpec`, `ProductLocalization`, `ProductCategory`, `ProductStatus`, `resolveProductImage`, `getAllProducts`, `getProductBySlug`, `getProductsByCategory`, `getLocalizedProduct`) so `ShopIndexView.astro`, `ProductDetailView.astro`, `ProductPromo.astro`, and both `[slug].astro` routes require zero changes.
 
 ---
 
-## 6. Uppdatering av layouter, komponenter & sidor
+### Step 2: Create the Admin Route & Exclude It from SEO / i18n Redirects
 
-### 6.1 Layouter (`src/layouts/`)
-- **`MainLayout.astro`:**
-  - Lägg till `lang?: Locale` i `Props` (default `'sv'`) samt `disableAutoLangRedirect?: boolean` (sätts till `true` på `/affiliate/` och `/tack/` efter behov).
-  - Sätt `<html lang={lang}>` dynamiskt (istället för hårdkodad `lang="sv"`).
-  - Byt ut hårdkodade svenska fallback-texter (`title`, `description`, `keywords`, `ogTitle`, `ogDescription`) till lokaliserade defaults via `lang`.
-  - Sätt `<meta property="og:locale" content={lang === 'en' ? 'en_US' : 'sv_SE'}>` och lägg till `<meta property="og:locale:alternate" content={lang === 'en' ? 'sv_SE' : 'en_US'}>`.
-  - **Lägg till `hreflang`-taggar i `<head>`** (utom när `noindex` eller `disableHreflang` är satt, som på `/affiliate/`):
-    ```html
-    <link rel="alternate" hreflang="sv" href={svUrl} />
-    <link rel="alternate" hreflang="en" href={enUrl} />
-    <link rel="alternate" hreflang="x-default" href={svUrl} />
-    ```
-  - Lokalisera `defaultSchema` (JSON-LD `ElectronicsRepairShop`) baserat på `lang` (`"Sweden"` vs `"Sverige"` etc.).
-  - Inkludera det tidiga språkdetekterings-scriptet i `<head>`.
-- **`BlogLayout.astro`:**
-  - Ta emot `lang?: Locale` från `frontmatter`/props och skicka vidare till `MainLayout`.
-  - Översätt hårdkodade texter (`"| mkFix Blog"`, `"Published:"`, `"Location: Malmö"`, CTA-kortet `"Need help with your device?"` och länken till `getLocalizedPath('/#boka', lang)`).
+Follow the project's existing `src/pages/*` → `src/views/*` pattern and internal-tool conventions (`tracker.astro` / `affiliate.astro`).
 
-### 6.2 Delade komponenter (`src/components/`)
-- **`Header.astro`:**
-  - Ta emot `lang?: Locale` (eller härled via `getLangFromUrl(Astro.url)`).
-  - Uppdatera **alla** länkar i navigation och dropdown med `getLocalizedPath(..., lang)` så en engelsk besökare stannar på `/en/...` när hen navigerar mellan tjänster, blogg och butik.
-  - Översätt `aria-label`, menytexter, dropdown-alternativ och `Malmö | Sweden` / `Malmö | Sverige`.
-  - Lägg in språkväxlaren (`SV | EN`) – dölj den automatiskt om `pathname.startsWith('/affiliate')`.
-- **`Footer.astro`:**
-  - Ta emot/härled `lang`.
-  - Översätt varumärkestext, öppettider, snabblänkar, social-rubrik, direktkontakt och copyright-rad.
-  - Använd `getLocalizedPath(..., lang)` för interna länkar (notera att `/affiliate/` alltid förblir `/affiliate/`).
-- **`ProductPromo.astro`:**
-  - Ta emot `lang?: Locale` (default `'sv'`).
-  - Översätt default-props, `"✓ 6 mån garanti"` / `"✓ 6 mo warranty"`, statusbadges, `"kr"` / `"SEK"`, `"Köp / Läs mer →"` / `"Buy / Read more →"`, och produktlänkar via `getLocalizedPath(`/produkter/${p.slug}/`, lang)`.
-  - Hämta lokaliserad produktdata via `getLocalizedProduct(p, lang)`.
-
-### 6.3 Vy-komponenter för sidor (`src/views/`)
-För att slippa duplicera 25+ `.astro`-sidor flyttas sidornas innehåll till `src/views/`, medan `src/pages/` och `src/pages/en/` bara blir tunna startpunkter:
-
-Exempel:
-- `src/views/HomeView.astro` (tar `{ lang }`)
-  - Används av `src/pages/index.astro` (`<HomeView lang="sv" />`)
-  - Används av `src/pages/en/index.astro` (`<HomeView lang="en" />`)
-- `src/views/ShopIndexView.astro` & `src/views/ProductDetailView.astro`
-  - Används av `src/pages/produkter/index.astro` & `src/pages/en/produkter/index.astro`
-  - Används av `src/pages/produkter/[slug].astro` & `src/pages/en/produkter/[slug].astro`
-- Samma princip för `BlogIndexView`, `BlogPostView`, `ForetagView`, `BuybackView`, `TackView` och tjänstesidorna under `src/views/tjanster/`.
+1. **Create `src/pages/admin/produkter.astro`** (accessible at `/admin/produkter/`):
+   - Render `<ProductAdminView />`.
+   - Ensure `<meta name="robots" content="noindex, nofollow" />` is set.
+2. **Exclude `/admin` from i18n auto-redirect & hreflang (`src/i18n/config.ts`):**
+   - Update `EXCLUDED_PREFIXES`:
+     ```ts
+     export const EXCLUDED_PREFIXES = ['/affiliate', '/tracker', '/admin'] as const;
+     ```
+3. **Exclude `/admin` from sitemap (`astro.config.mjs`):**
+   - Add `!page.includes('/admin')` to the `sitemap({ filter })` callback alongside `/tack`, `/tracker`, and `/affiliate`.
 
 ---
 
-## 7. Specifika detaljer & fallgropar att lösa i detta projekt
+### Step 3: Implement the Obfuscated Password Gate (`src/utils/adminAuth.ts`)
 
-1. **Formulär (`Forminit`) på 5 sidor (`index`, `skicka-in`, `foretag`, `vi-koper-kontroller`, `gratis-reparation`):**
-   - Idag redirectar JS efter inskickning hårdkodat till `window.location.href = "/tack"`.
-   - Ändra så att redirect-URL skickas in via `data-redirect={getLocalizedPath('/tack/', lang)}` på `<form>` (dvs. `/en/tack/` på engelska sidor).
-   - Översätt `"Skickar..."` / `"Sending..."` och felmeddelanden i samma inline-script (t.ex. via `data-sending-text` / `data-error-text` på `<form>`).
-   - Telefonnormaliseringen (`+46`-logiken) kan behållas som den är (den stöder redan utländska nummer som börjar med `+` eller `00`).
-
-2. **SMS & E-postbeställning på produktsidor (`produkter/[slug].astro`) & `skicka-in.astro`:**
-   - Förifyllda `smsBody`, `mailSubject` och `mailBody` måste genereras utifrån `lang` så en engelsktalande kund inte får en förifylld svensk text i sin SMS-/mejlapp.
-
-3. **Kategorifilter i Butik & Blogg (`data-filter`):**
-   - I `src/pages/produkter/index.astro` och `src/pages/blog.astro` matchar JavaScript knapparnas `data-filter` (`"all"`, `"kontroller"`, `"tmr"`, `"retro"`, `"guide"`, `"tips"`) mot kortens `data-category`.
-   - **Viktigt:** Översätt endast den synliga knapptexten (t.ex. `"Alla produkter"` → `"All products"`), men **behåll `data-filter`-värdena identiska** så att filtreringslogiken inte går sönder.
-
-4. **Valuta och priser:**
-   - Behåll alla priser i svenska kronor (samma belopp), men visa `SEK` istället för `kr` på engelska sidor (t.ex. `599 SEK` istället för `599 kr`) så utländska/engelsktalande kunder i Sverige direkt förstår valutan.
-
-5. **SEO & Sitemap (`public/sitemap.xml` och `public/robots.txt`):**
-   - Idag ligger en handskriven `public/sitemap.xml`. När antalet sidor fördubblas (inkl. `/en/` och alla dynamiska produkter/bloggposter) blir en manuell sitemap lätt utdaterad.
-   - **Rekommendation:** Installera `@astrojs/sitemap` och ta bort den statiska `public/sitemap.xml`. `@astrojs/sitemap` genererar automatiskt `sitemap-index.xml` med `i18n`-stöd (`xhtml:link rel="alternate" hreflang=...`), och man kan enkelt filtrera bort `/tack/`, `/en/tack/` och `/tracker/`.
-   - Uppdatera `public/robots.txt` med `Disallow: /en/tack`.
-
-6. **Affiliate-sidan (`src/pages/affiliate.astro`):**
-   - `affiliate.astro` använder `localStorage`-nyckeln för land (`mkfix_affiliate_country` eller liknande). Vår globala språknyckel ska heta något tydligt åtskilt, t.ex. `mkfix_lang`, så de aldrig krockar.
-   - `MainLayout` på `affiliate.astro` ska få `disableAutoLangRedirect={true}` och inga `hreflang`-taggar till `/en/affiliate/`.
+1. **Hash Generation Script (`scripts/hash-admin-password.mjs`):**
+   - Create a small local Node script (using built-in `node:crypto`) that prompts or accepts a password via stdin/CLI arg, generates a random 16-byte hex salt, computes a PBKDF2-SHA256 (e.g., 100,000 iterations) or salted SHA-256 digest, and prints the values to paste into `.env` / GitHub Actions Variables:
+     - `PUBLIC_ADMIN_PW_SALT`
+     - `PUBLIC_ADMIN_PW_HASH`
+   - Update `.github/workflows/deploy.yml` to pass `PUBLIC_ADMIN_PW_SALT` and `PUBLIC_ADMIN_PW_HASH` from `${{ vars.* }}` during build (with fallback constants in code if preferred, though GitHub Variables keep even the hash out of git history).
+2. **Browser Verification (`src/utils/adminAuth.ts`):**
+   - On submit, derive the hash of the entered password using `window.crypto.subtle` (`PBKDF2` + `SHA-256` with the configured salt) and compare in constant time against `PUBLIC_ADMIN_PW_HASH`.
+   - Store an unlocked session flag (or derived key in memory / `sessionStorage`) so refreshing `/admin/produkter/` keeps the user logged in for the tab session.
+   - Provide a **Lock / Log Out** button that clears session state and returns to the password screen.
+   - Add a small client-side delay (e.g., 600ms) on failed attempts and clear the input on error.
+3. **Encrypting the GitHub Token (Optional Convenience):**
+   - In the Settings modal, allow the user to save their GitHub Fine-Grained PAT into `localStorage`.
+   - Offer an option to encrypt the PAT with **AES-GCM** using a key derived from the admin password via `PBKDF2`, so the token at rest in `localStorage` is encrypted and automatically unlocked when the user logs in with the admin password.
 
 ---
 
-## 8. Steg-för-steg-plan för genomförande
+### Step 4: Pass Build-Time Catalog & Image Inventory to `ProductAdminView.astro`
 
-För att hålla projektet byggbart och testbart genom hela arbetet rekommenderas följande faser:
+`src/utils/images.ts` resolves `/img/...` paths from `src/assets/img/**/*` at build time using `import.meta.glob`. To let the admin UI preview existing product images and pick from existing files in `src/assets/img/products/`:
 
-### Fas 1: Grundinfrastruktur (Konfig, i18n-kärna & Layouter)
-1. Lägg till `i18n`-blocket i `astro.config.mjs`.
-2. Skapa `src/i18n/config.ts`, `src/i18n/ui.ts` och `src/i18n/index.ts`.
-3. Uppdatera `src/layouts/MainLayout.astro` med `lang`-prop, `hreflang`, `og:locale`, lokaliserad JSON-LD samt det tidiga auto-detekteringsscriptet i `<head>`.
-4. Uppdatera `src/components/Header.astro` (lokaliserade länkar + språkväxlare `SV | EN`) och `src/components/Footer.astro`.
-5. Uppdatera `src/pages/affiliate.astro` (och `tracker.astro`) så de sätter `disableAutoLangRedirect={true}` och inte får `/en/`-redirect.
-6. *Kontrollpunkt:* Kör `npm run build` och verifiera att befintliga svenska sidor fungerar exakt som innan.
-
-### Fas 2: Startsida, Tacksida & Kärnkomponenter
-1. Uppdatera `src/components/ProductPromo.astro` för `lang`-stöd.
-2. Skapa `src/i18n/pages/home.ts` och bryt ut startsidan till `src/views/HomeView.astro`.
-3. Skapa `src/pages/en/index.astro` samt uppdatera `src/pages/index.astro`.
-4. Gör motsvarande för `TackView.astro` (`src/pages/tack.astro` + `src/pages/en/tack.astro`).
-5. Uppdatera `Forminit`-scriptet på startsidan för lokaliserad redirect (`/en/tack/`) och statusmeddelanden.
-6. *Kontrollpunkt:* Testa startsidan på både `/` och `/en/`, testa språkväxlaren och verifiera auto-detektering med engelsk vs svensk webbläsarinställning.
-
-### Fas 3: Butik, Produkter & Buyback
-1. Lägg till `i18n`-stöd och `getLocalizedProduct()` i `src/data/products.ts` och översätt produkttexter (börja med aktiva produkter i lager, med svensk fallback för övriga).
-2. Bryt ut `src/views/ShopIndexView.astro` och `src/views/ProductDetailView.astro` med nycklar i `src/i18n/pages/shop.ts`.
-3. Skapa `src/pages/en/produkter/index.astro` och `src/pages/en/produkter/[slug].astro`.
-4. Uppdatera `src/data/buybackPrices.ts` och bryt ut `BuybackView.astro` (`src/pages/vi-koper-kontroller.astro` + `src/pages/en/vi-koper-kontroller.astro`) och `ForetagView.astro` (`src/pages/foretag.astro` + `src/pages/en/foretag.astro`).
-
-### Fas 4: Tjänstesidor (`src/pages/tjanster/`)
-1. Skapa översättningsfiler och vy-komponenter för de 15 tjänstesidorna (börja med de viktigaste: `tmr-sticks`, `hdmi-port-byte`, `overhettning`, `skicka-in`, `joycon-reparation`, `konsolrengoring`, sedan övriga).
-2. Skapa motsvarande tunna wrapper-sidor under `src/pages/en/tjanster/*.astro`.
-3. Verifiera att `skicka-in` och `gratis-reparation` skickar formulär till `/en/tack/` när man är på `/en/`.
-
-### Fas 5: Blogg & Case Studies
-1. Uppdatera `src/data/posts.ts` med `isoDate`, `i18n`-stöd och `getLocalizedPost()`.
-2. Uppdatera `src/layouts/BlogLayout.astro` för `lang`.
-3. Bryt ut `BlogIndexView.astro` och `BlogPostView.astro` och skapa `src/pages/en/blog.astro` och `src/pages/en/blog/[slug].astro`.
-
-### Fas 6: SEO, Sitemap & Slutverifiering
-1. Byt till `@astrojs/sitemap` (eller uppdatera `public/sitemap.xml`) och uppdatera `public/robots.txt`.
-2. Ta bort oanvänd `src/layouts/Layout.astro` om den inte längre behövs.
-3. Kör full verifiering enligt checklistan nedan.
+1. **In `src/views/ProductAdminView.astro` frontmatter:**
+   - Import `rawProducts` directly from `../data/products.json` so the admin view sees the raw string paths (e.g. `"/img/products/207/PXL_....jpg"`) as well as any `archived: true` products.
+   - Use `import.meta.glob<{ default: ImageMetadata }>('/src/assets/img/**/*.{jpeg,jpg,png,gif,webp,JPG,PNG,WEBP}', { eager: true })` to build an `existingImages` map:
+     - Key: public-style path (e.g. `"/img/products/207/PXL_....jpg"`)
+     - Value: compiled Astro asset URL (`mod.default.src`) for rendering real thumbnails in the admin UI.
+   - Pass `rawProducts` and `existingImages` to the client script (via `define:vars` or `<script type="application/json">` data blocks).
 
 ---
 
-## 9. Verifiering & testplan efter implementation
+### Step 5: Build the Product Management UI (`src/views/ProductAdminView.astro`)
 
-- **Byggtest:** `npm run build` och `npx astro check` ska gå igenom utan TypeScript- eller länkfel.
-- **Auto-detektering (mobil/desktop-simulering):**
-  - Rensa `localStorage`, ändra språk i webbläsaren/DevTools till `en-US` → besök `https://mkfix.se/` → ska omdirigera till `/en/` utan synligt flimmer.
-  - Ändra språk till `sv-SE` → besök `/` → stannar på `/`.
-  - Testa blandad lista `['en-GB', 'sv-SE']` → väljer `/en/`. Testa `['sv-SE', 'en-US']` → väljer `/`. Testa `['de-DE']` → väljer `/en/`.
-- **Manuellt val:**
-  - Klicka på `SV` i headern på `/en/produkter/` → ska spara `mkfix_lang = 'sv'` i `localStorage`, gå till `/produkter/`, och inte omdirigera tillbaka till `/en/` vid omladdning.
-- **Undantagstest:**
-  - Öppna `/affiliate/` med `en-US` inställt i webbläsaren → ska **inte** omdirigera till `/en/affiliate/`, och sidans egen land-modal ska fungera precis som tidigare.
-  - Öppna `/tracker/` → ska inte omdirigeras.
-- **Formulär & Beställning:**
-  - Kontrollera att bokningsformulär på `/en/` och `/en/tjanster/skicka-in/` visar engelska meddelanden och redirectar till `/en/tack/`.
-  - Kontrollera att SMS/mailto-länkar på `/en/produkter/[slug]/` har engelsk text och att priserna visar `SEK`.
-- **SEO-kontroll:**
-  - Inspektera HTML i `dist/index.html` och `dist/en/index.html` så att `<html lang="sv">` / `<html lang="en">`, `canonical`, `hreflang` och JSON-LD stämmer.
+Design a clean, responsive dashboard (matching mkFix's dark/accent styling or a crisp utilitarian admin layout) with the following panels:
+
+#### A. Top Toolbar & Status Bar
+- **Draft indicator:** Shows number of pending changes (Added / Edited / Deleted) compared to the live `products.json` snapshot.
+- **Action buttons:**
+  - `+ New Product`
+  - `Publish to GitHub` (primary CTA, enabled when GitHub PAT is configured and changes exist)
+  - `Export / Copy JSON` (offline fallback)
+  - `Discard Draft` (resets `localStorage` draft back to build-time `products.json`)
+  - `GitHub Settings` (modal for owner, repo, branch, PAT, and connection test)
+  - `Lock`
+
+#### B. Product Inventory List
+- **Search & Filter bar:** Search by `title` or `slug`; filter by `category` (`kontroller`, `reservdelar`, `konsoler`, `tillbehor`), `status` (`in_stock`, `few_left`, `made_to_order`, `sold_out`), or `archived`.
+- **Product cards / table rows:**
+  - Primary image thumbnail (`images[0]`) resolved via `existingImages` (or queued upload preview)
+  - `title` + `slug` (`/produkter/<slug>/`) + `EN` translation badge (complete / partial / missing)
+  - `category` & `status` quick-change dropdowns (so marking a controller `sold_out` takes 1 click)
+  - `price` (and `originalPrice` if discounted)
+  - Row actions: **Edit**, **Duplicate** (clones product with `-copy` slug for fast entry of similar numbered controllers), **Archive/Unarchive**, **Delete** (with confirmation dialog).
+  - Reordering controls (Move Up / Move Down) because array order in `products.json` controls display order in `ShopIndexView.astro` and `ProductPromo.astro`.
+
+#### C. Product Editor (Drawer / Modal / Split View)
+Supports **all** fields defined in `Product` in `src/data/products.ts`:
+
+1. **Core Details & Slug:**
+   - `title` (text input)
+   - `slug` (text input + **"Generate from title"** button that transliterates `å/ä/ö` → `a/a/o`, lowercases, hyphenates, and validates uniqueness against all other products and URL-safe characters `^[a-z0-9-]+$`)
+   - `price` (number, SEK) & `originalPrice` (optional number, SEK)
+   - `category` (`kontroller` | `reservdelar` | `konsoler` | `tillbehor`)
+   - `status` (`in_stock` | `few_left` | `made_to_order` | `sold_out`)
+   - `badge` (optional text + quick preset buttons e.g. `🧲 TMR Elektromagnetisk`, `⚡ Retro med Hall Effect`, `🎮 Nyinkommen`)
+   - `condition` (text input + default preset)
+   - `warranty` (text input + default preset `6 månaders full funktionsgaranti från mkFix`)
+   - `archived` (checkbox to hide from shop without deleting)
+
+2. **Descriptions, Features & Specs:**
+   - `shortDescription` (textarea with character count hint for card layout)
+   - `description` (dynamic list of paragraph textareas: Add paragraph, Remove, Move up/down)
+   - `features` (dynamic list of text inputs: Add feature, Remove, Move up/down)
+   - `specs` (dynamic list of `{ label, value }` pairs: Add row, Remove, Move up/down, plus optional template presets like "PS5 DualSense", "Xbox Series", "Reservdel")
+
+3. **Images Manager:**
+   - Visual grid of currently attached `images[]` (index `0` clearly badged as **Main / Card Image**).
+   - **Reorder** (Left/Right or Up/Down buttons) and **Remove** button on each image.
+   - **Add Existing Image:** Searchable modal/picker browsing `existingImages` grouped by folder (`/img/products/207/`, `/img/products/parts/...`, etc.).
+   - **Upload New Images:** File picker / drag-and-drop (`<input type="file" accept="image/*" multiple>`):
+     - Target folder selector (defaults to `/img/products/<extracted-id-or-slug>/`, e.g., `/img/products/230/`).
+     - Optional client-side resize/WebP-or-JPEG compression via `<canvas>` to keep repo size lean.
+     - Queues the binary/base64 file in an in-memory/IndexedDB `pendingUploads` map and inserts its `/img/products/...` path into `product.images`.
+   - **Add Custom Path / URL:** Manual input for external URLs or custom `/img/...` paths.
+
+4. **English Localization (`i18n.en`) Tab:**
+   - Toggle/section for `i18n.en` matching `ProductLocalization`:
+     - `title`, `badge`, `condition`, `warranty`, `shortDescription`, `description[]`, `features[]`, `specs[]`.
+   - Helper button: **"Copy Swedish structure to EN"** (pre-fills arrays/spec labels so only text needs translating).
+   - Automatic cleanup: omit empty `i18n.en` fields when saving so JSON stays clean and falls back to Swedish as `getLocalizedProduct` expects.
+
+5. **Validation & Live Preview:**
+   - Prevent saving a product with missing required fields (`slug`, `title`, `price`, `category`, `status`, `condition`, `warranty`, `shortDescription`, at least 1 image or fallback warning) or duplicate `slug`.
+   - Include a lightweight **Card Preview** mimicking `ShopIndexView.astro` so title length, badge, discount price, and main photo can be checked before publishing.
+
+---
+
+### Step 6: Implement Persistence, GitHub API Publishing & Offline Fallback (`src/utils/githubPublish.ts`)
+
+1. **Draft Persistence (`localStorage` + `IndexedDB`):**
+   - Store edited `products` array in `localStorage` (`mkfix_admin_products_draft`) so edits survive page refreshes.
+   - Store queued new image `Blob`/base64 payloads in `IndexedDB` (since `localStorage` has a ~5MB cap and product photos can exceed that).
+2. **GitHub Fine-Grained PAT Setup (One-Time User Step):**
+   - User creates a Fine-Grained PAT on GitHub scoped **only** to the `mkfix-malmo` repository with permission **Contents: Read and write**.
+   - Entered once in the Admin "GitHub Settings" modal (never committed to code).
+3. **Atomic Multi-File Commit via GitHub Git Data API:**
+   When clicking **Publish to GitHub**:
+   1. Validate all products (unique slugs, valid numbers, non-empty required fields).
+   2. `GET /repos/{owner}/{repo}/git/ref/heads/{branch}` → get latest `commitSha`.
+   3. `GET /repos/{owner}/{repo}/git/commits/{commitSha}` → get `baseTreeSha`.
+   4. For each queued new image referenced by the updated `products` list:
+      - `POST /repos/{owner}/{repo}/git/blobs` with `{ content: base64, encoding: "base64" }` → collect `{ path: "src/assets" + imgPath, mode: "100644", type: "blob", sha }`.
+   5. Serialize the updated `products` array (`JSON.stringify(products, null, 2) + "\n"`) and `POST /repos/{owner}/{repo}/git/blobs` → add `src/data/products.json` to the tree entries.
+   6. (Optional cleanup) If the user deleted a product and checked "Also delete unused images from repo", add `{ path, mode: "100644", type: "blob", sha: null }` for unreferenced images in `src/assets/img/products/`.
+   7. `POST /repos/{owner}/{repo}/git/trees` with `{ base_tree: baseTreeSha, tree: [...] }` → get `newTreeSha`.
+   8. `POST /repos/{owner}/{repo}/git/commits` with `{ message: "Update products via admin UI", tree: newTreeSha, parents: [commitSha] }`.
+   9. `PATCH /repos/{owner}/{repo}/git/refs/heads/{branch}` with `{ sha: newCommitSha }`.
+   10. Clear local draft & queued uploads, display commit link + GitHub Actions link (`https://github.com/{owner}/{repo}/actions`) so the user can watch the GitHub Pages rebuild finish.
+4. **Offline / Manual Export Fallback:**
+   - Provide **Download `products.json`** and **Copy `products.json`** buttons, plus a download button for any queued new images, so edits can still be committed manually with `git` if desired.
+
+---
+
+### Step 7: Verification & Testing Checklist
+
+1. **Build & Regression Check (after Step 1 & 2):**
+   - Run `npm run build` and verify all existing `/produkter/` and `/en/produkter/` pages build with identical output and images.
+   - Verify `dist/sitemap-index.xml` / `dist/sitemap.xml` does **not** include `/admin/`.
+   - Verify `dist/admin/produkter/index.html` contains `<meta name="robots" content="noindex, nofollow">` and contains **no** plaintext password or GitHub token.
+2. **Auth & Security Check (after Step 3):**
+   - Wrong password shows error and keeps admin UI hidden.
+   - Correct password unlocks the UI and persists for the session until "Lock" is clicked.
+   - Inspect built JS in `dist/` to confirm only the salted hash is present.
+3. **CRUD & Image Workflow Check (after Step 5 & 6):**
+   - **Add** a new product with custom slug, price, specs, features, `i18n.en`, and uploaded image(s) → publish → wait for `.github/workflows/deploy.yml` → verify new `/produkter/<slug>/` and `/en/produkter/<slug>/` pages are live.
+   - **Edit** an existing product (price, status, reorder images, update description) → publish → verify changes appear on `/produkter/` and product detail page.
+   - **Delete** a test product → publish → verify route is removed on rebuild.
+   - **Offline fallback:** Edit a product without a PAT, refresh page (draft persists), export `products.json`, and discard draft.
+
+---
+
+## 3. Summary of Files to Create / Modify
+
+| File | Action | Purpose |
+| --- | --- | --- |
+| `src/data/products.json` | Create | Canonical JSON storage for all products (extracted from `products.ts`) |
+| `src/data/products.ts` | Modify | Import `products.json`, keep types & `resolveProductImage` / helpers unchanged |
+| `src/i18n/config.ts` | Modify | Add `/admin` to `EXCLUDED_PREFIXES` |
+| `astro.config.mjs` | Modify | Exclude `/admin` from sitemap generation |
+| `.github/workflows/deploy.yml` | Modify | Pass `PUBLIC_ADMIN_PW_SALT` and `PUBLIC_ADMIN_PW_HASH` build vars |
+| `scripts/hash-admin-password.mjs` | Create | Local helper to generate salted password hash |
+| `src/utils/adminAuth.ts` | Create | Web Crypto PBKDF2/SHA-256 verification + optional AES-GCM PAT encryption |
+| `src/utils/githubPublish.ts` | Create | GitHub Git Data API multi-file atomic commit client + export helpers |
+| `src/views/ProductAdminView.astro` | Create | Password gate + product list, CRUD editor, image picker/uploader, EN editor |
+| `src/pages/admin/produkter.astro` | Create | Route wrapper for `/admin/produkter/` (`noindex, nofollow`) |
