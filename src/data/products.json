@@ -766,7 +766,8 @@
           }
         ]
       }
-    }
+    },
+    "archived": true
   },
   {
     "slug": "ps4-dualshock-4-wave-blue-tmr-usbc-208",
@@ -910,7 +911,8 @@
           }
         ]
       }
-    }
+    },
+    "archived": true
   },
   {
     "slug": "ps4-dualshock-4-jet-black-tmr-usbc-125",
@@ -1059,7 +1061,8 @@
           }
         ]
       }
-    }
+    },
+    "archived": true
   },
   {
     "slug": "xbox-360-wireless-green-HE-229",
