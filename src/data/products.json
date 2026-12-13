@@ -1,5 +1,128 @@
 [
   {
+    "slug": "ps5-dualsense-midnight-black-tmr-287",
+    "title": "Sony PS5 DualSense – Midnight Black – TMR-Joysticks (#287)",
+    "price": 599,
+    "category": "kontroller",
+    "status": "in_stock",
+    "badge": "🧲 TMR Elektromagnetisk",
+    "condition": "Professionellt renoverad & TMR-uppgraderad",
+    "warranty": "6 månaders full funktionsgaranti från mkFix",
+    "shortDescription": "Stilren Sony PlayStation 5 DualSense i Midnight Black (#287), grundligt rengjord, renoverad, kalibrerad och uppgraderad med elektromagnetiska K-Silver TMR-joysticks. Helt befriad från stick drift!",
+    "description": [
+      "Original Sony PlayStation 5 DualSense i klassiskt helsvart Midnight Black-utförande (modell CFI-ZCT1W, inventarienummer #287), professionellt renoverad och genomgången i vår verkstad i Malmö.",
+      "Båda de analoga styrspakarna har uppgraderats via mikrolödning till moderna elektromagnetiska K-Silver TMR-joysticks (Tunneling Magnetoresistive). TMR läser av spakarnas position kontaktlöst via magnetfält istället för slitande kolbanor, vilket ger överlägsen precision och skyddar mot framtida stick drift.",
+      "Kontrollen har demonterats och rengjorts grundligt både invändigt och utvändigt. Spakarna är hårdvarukalibrerade i testbänk med exakt centrering, och samtliga knappar, adaptiva triggers, haptisk feedback, inbyggd mikrofon och rörelsesensor är testade med full funktion."
+    ],
+    "features": [
+      "Splitternya elektromagnetiska K-Silver TMR-joysticks installerade via mikrolödning",
+      "Permanent skydd mot stick drift och mekaniskt slitage",
+      "Hårdvarukalibrerad och testad i testrigg för exakt centrering och respons",
+      "Grundligt rengjord invändigt och utvändigt (refurbished)",
+      "Full funktion i adaptiva triggers, haptisk feedback, gyro, pekplatta och mikrofon",
+      "Kompatibel med PlayStation 5, PC, Mac, iOS och Android",
+      "6 månaders full funktionsgaranti från mkFix"
+    ],
+    "specs": [
+      {
+        "label": "Plattform",
+        "value": "PlayStation 5, PC, Mac, iOS, Android"
+      },
+      {
+        "label": "Sensor-teknik",
+        "value": "K-Silver TMR (Tunneling Magnetoresistive)"
+      },
+      {
+        "label": "Modell",
+        "value": "Sony DualSense CFI-ZCT1W (#287)"
+      },
+      {
+        "label": "Färg",
+        "value": "Midnight Black (#287)"
+      },
+      {
+        "label": "Kalibrerad",
+        "value": "✅ Ja (hårdvarukalibrerad & testad)"
+      },
+      {
+        "label": "Anslutning",
+        "value": "USB-C & Bluetooth"
+      },
+      {
+        "label": "Headsetuttag",
+        "value": "3.5 mm stereojack"
+      },
+      {
+        "label": "Skick",
+        "value": "Renoverad & rengjord / TMR-uppgraderad"
+      }
+    ],
+    "images": [
+      "/img/products/287/PXL_20261213_152352843.jpg",
+      "/img/products/287/PXL_20261213_145054525.jpg",
+      "/img/products/287/PXL_20261213_152357489.jpg",
+      "/img/products/287/PXL_20261213_152407801.jpg",
+      "/img/products/287/PXL_20261213_152411957.jpg"
+    ],
+    "i18n": {
+      "en": {
+        "title": "Sony PS5 DualSense – Midnight Black – TMR Joysticks (#287)",
+        "badge": "🧲 TMR Electromagnetic",
+        "condition": "Professionally refurbished & TMR upgraded",
+        "warranty": "6 months full functional warranty from mkFix",
+        "shortDescription": "Sleek Sony PlayStation 5 DualSense in Midnight Black (#287), thoroughly cleaned, refurbished, calibrated, and upgraded with electromagnetic K-Silver TMR joysticks. Completely free from stick drift!",
+        "description": [
+          "Original Sony PlayStation 5 DualSense in sleek Midnight Black (model CFI-ZCT1W, inventory #287), professionally refurbished and inspected in our Malmö workshop.",
+          "Both analog sticks have been upgraded via micro-soldering to modern electromagnetic K-Silver TMR joysticks (Tunneling Magnetoresistive). TMR reads stick movement contactlessly using magnetic fields instead of wearing carbon tracks, delivering superior precision and lasting protection against stick drift.",
+          "The controller has been disassembled and thoroughly cleaned inside and out. Both sticks are hardware-calibrated on our test bench for accurate centering, and all buttons, adaptive triggers, haptic feedback, built-in microphone, and motion sensors are verified working."
+        ],
+        "features": [
+          "Brand-new electromagnetic K-Silver TMR joysticks installed via micro-soldering",
+          "Permanent protection against stick drift and mechanical wear",
+          "Hardware-calibrated and bench-tested for accurate centering and response",
+          "Thoroughly cleaned inside and out (refurbished)",
+          "Full functionality: adaptive triggers, haptic feedback, gyro, touchpad, and microphone",
+          "Compatible with PlayStation 5, PC, Mac, iOS, and Android",
+          "6 months full functional warranty from mkFix"
+        ],
+        "specs": [
+          {
+            "label": "Platform",
+            "value": "PlayStation 5, PC, Mac, iOS, Android"
+          },
+          {
+            "label": "Sensor Technology",
+            "value": "K-Silver TMR (Tunneling Magnetoresistive)"
+          },
+          {
+            "label": "Model",
+            "value": "Sony DualSense CFI-ZCT1W (#287)"
+          },
+          {
+            "label": "Color",
+            "value": "Midnight Black (#287)"
+          },
+          {
+            "label": "Calibrated",
+            "value": "✅ Yes (hardware-calibrated & tested)"
+          },
+          {
+            "label": "Connectivity",
+            "value": "USB-C & Bluetooth"
+          },
+          {
+            "label": "Headset Jack",
+            "value": "3.5 mm stereo jack"
+          },
+          {
+            "label": "Condition",
+            "value": "Refurbished & cleaned / TMR upgraded"
+          }
+        ]
+      }
+    }
+  },
+  {
     "slug": "xbox-360-wireless-black-HE-207",
     "title": "xBbox 360 Trådlös Handkontroll – Svart – TMR (#207)",
     "price": 399,
