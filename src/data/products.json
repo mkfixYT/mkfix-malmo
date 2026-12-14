@@ -123,6 +123,121 @@
     }
   },
   {
+    "slug": "ps5-dualsense-pink-tmr-285",
+    "title": "Sony PS5 DualSense – Rosa – TMR-Joysticks (#285)",
+    "price": 599,
+    "category": "kontroller",
+    "status": "in_stock",
+    "badge": "🧲 TMR Elektromagnetisk",
+    "condition": "Professionellt renoverad & TMR-uppgraderad",
+    "warranty": "6 månaders full funktionsgaranti från mkFix",
+    "shortDescription": "Stilren Sony PlayStation 5 DualSense Rosa (#285), grundligt rengjord, renoverad, kalibrerad och uppgraderad med elektromagnetiska K-Silver TMR-joysticks. Helt befriad från stick drift!",
+    "description": [
+      "Original Sony PlayStation 5 DualSense i rosa-utförande (inventarienummer #285), professionellt renoverad och genomgången i vår verkstad i Malmö.",
+      "Båda de analoga styrspakarna har uppgraderats via mikrolödning till moderna elektromagnetiska K-Silver TMR-joysticks (Tunneling Magnetoresistive). TMR läser av spakarnas position kontaktlöst via magnetfält istället för slitande kolbanor, vilket ger överlägsen precision och skyddar mot framtida stick drift.",
+      "Kontrollen har demonterats och rengjorts grundligt både invändigt och utvändigt. Spakarna är hårdvarukalibrerade i testbänk med exakt centrering, och samtliga knappar, adaptiva triggers, haptisk feedback, inbyggd mikrofon och rörelsesensor är testade med full funktion."
+    ],
+    "features": [
+      "Splitternya elektromagnetiska K-Silver TMR-joysticks installerade via mikrolödning",
+      "Permanent skydd mot stick drift och mekaniskt slitage",
+      "Hårdvarukalibrerad och testad i testrigg för exakt centrering och respons",
+      "Grundligt rengjord invändigt och utvändigt (refurbished)",
+      "Full funktion i adaptiva triggers, haptisk feedback, gyro, pekplatta och mikrofon",
+      "Kompatibel med PlayStation 5, PC, Mac, iOS och Android",
+      "6 månaders full funktionsgaranti från mkFix"
+    ],
+    "specs": [
+      {
+        "label": "Plattform",
+        "value": "PlayStation 5, PC, Mac, iOS, Android"
+      },
+      {
+        "label": "Sensor-teknik",
+        "value": "K-Silver TMR (Tunneling Magnetoresistive)"
+      },
+      {
+        "label": "Färg",
+        "value": "Rosa"
+      },
+      {
+        "label": "Kalibrerad",
+        "value": "✅ Ja (hårdvarukalibrerad & testad)"
+      },
+      {
+        "label": "Anslutning",
+        "value": "USB-C & Bluetooth"
+      },
+      {
+        "label": "Headsetuttag",
+        "value": "3.5 mm stereojack"
+      },
+      {
+        "label": "Skick",
+        "value": "Renoverad & rengjord / TMR-uppgraderad"
+      }
+    ],
+    "images": [
+      "/img/products/285/PXL_20261214_151120421.MP.jpg",
+      "/img/products/285/PXL_20261213_162706281.jpg",
+      "/img/products/285/PXL_20261214_151127173.jpg",
+      "/img/products/285/PXL_20261214_151131335.jpg",
+      "/img/products/285/PXL_20261214_151136112.jpg"
+    ],
+    "i18n": {
+      "en": {
+        "title": "Sony PS5 DualSense – Pink – TMR Joysticks (#285)",
+        "badge": "🧲 TMR Electromagnetic",
+        "condition": "Professionally refurbished & TMR upgraded",
+        "warranty": "6 months full functional warranty from mkFix",
+        "shortDescription": "Sleek Sony PlayStation 5 DualSense in pink (#285), thoroughly cleaned, refurbished, calibrated, and upgraded with electromagnetic K-Silver TMR joysticks. Completely free from stick drift!",
+        "description": [
+          "Original Sony PlayStation 5 DualSense in sleek pink (inventory #285), professionally refurbished and inspected in our Malmö workshop.",
+          "Both analog sticks have been upgraded via micro-soldering to modern electromagnetic K-Silver TMR joysticks (Tunneling Magnetoresistive). TMR reads stick movement contactlessly using magnetic fields instead of wearing carbon tracks, delivering superior precision and lasting protection against stick drift.",
+          "The controller has been disassembled and thoroughly cleaned inside and out. Both sticks are hardware-calibrated on our test bench for accurate centering, and all buttons, adaptive triggers, haptic feedback, built-in microphone, and motion sensors are verified working."
+        ],
+        "features": [
+          "Brand-new electromagnetic K-Silver TMR joysticks installed via micro-soldering",
+          "Permanent protection against stick drift and mechanical wear",
+          "Hardware-calibrated and bench-tested for accurate centering and response",
+          "Thoroughly cleaned inside and out (refurbished)",
+          "Full functionality: adaptive triggers, haptic feedback, gyro, touchpad, and microphone",
+          "Compatible with PlayStation 5, PC, Mac, iOS, and Android",
+          "6 months full functional warranty from mkFix"
+        ],
+        "specs": [
+          {
+            "label": "Platform",
+            "value": "PlayStation 5, PC, Mac, iOS, Android"
+          },
+          {
+            "label": "Sensor Technology",
+            "value": "K-Silver TMR (Tunneling Magnetoresistive)"
+          },
+          {
+            "label": "Color",
+            "value": "Pink (#285)"
+          },
+          {
+            "label": "Calibrated",
+            "value": "✅ Yes (hardware-calibrated & tested)"
+          },
+          {
+            "label": "Connectivity",
+            "value": "USB-C & Bluetooth"
+          },
+          {
+            "label": "Headset Jack",
+            "value": "3.5 mm stereo jack"
+          },
+          {
+            "label": "Condition",
+            "value": "Refurbished & cleaned / TMR upgraded"
+          }
+        ]
+      }
+    }
+  },
+  {
     "slug": "xbox-360-wireless-black-HE-207",
     "title": "xBbox 360 Trådlös Handkontroll – Svart – TMR (#207)",
     "price": 399,
