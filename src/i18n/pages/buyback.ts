@@ -313,7 +313,7 @@ export function getBuybackContent(lang: Locale): BuybackPageContent {
       },
       email: {
         title: isEn ? 'Send form via email' : 'Maila formulär',
-        desc: isEn ? 'Use our simple form below or write directly to <strong>kontakt@mkfix.se</strong>.' : 'Använd vårt enkla mailformulär nedan eller skriv till <strong>kontakt@mkfix.se</strong>.',
+        desc: isEn ? 'Use our simple form below or write directly to <strong>support.mkfix@gmail.com</strong>.' : 'Använd vårt enkla mailformulär nedan eller skriv till <strong>support.mkfix@gmail.com</strong>.',
         action: isEn ? 'Go to email form ↓' : 'Gå till mailformuläret ↓',
       },
       phone: {
