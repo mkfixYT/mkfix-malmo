@@ -1008,6 +1008,137 @@
     "archived": true
   },
   {
+    "slug": "ps4-dualshock-4-jet-black-tmr-290",
+    "title": "Sony PlayStation 4 DualShock 4 – Jet Black – TMR (#290)",
+    "price": 499,
+    "category": "kontroller",
+    "status": "in_stock",
+    "condition": "Professionellt renoverad & TMR-uppgraderad",
+    "warranty": "6 månaders full funktionsgaranti från mkFix",
+    "shortDescription": "Klassisk Sony PlayStation 4 DualShock 2 i Jet Black (#290). Uppgraderad med elektromagnetiska K-Silver TMR-joysticks och hårdvarukalibrerad till fantastiska 9.0% / 9.4% felmarginal. Helt immun mot stick drift!",
+    "description": [
+      "Original Sony PlayStation 4 DualShock 4 i stilrent Jet Black-utförande (inventarienummer #290), professionellt genomgången och förädlad i vår Malmö-verkstad.",
+      "Kontrollen har fått båda sina analoga spakar utbytta mot banbrytande K-Silver TMR-joysticks (Tunneling Magnetoresistive). TMR är marknadens mest avancerade sensorteknik som läser av spakrörelser kontaktlöst via magnetfält istället för fysiska kolbanor. Detta ger silkeslen precision och gör kontrollen fullständigt immun mot mekaniskt slitage och stick drift.",
+      "Spakarna är hårdvarukalibrerade i testbänk till exceptionella 9.0% (vänster) och 9.4% (höger) cirkuläritetsfelmarginal med perfekt återgång till center (grön centrering). Kontrollen har genomgått full service, rengjorts grundligt och hårdvarutestats inför försäljning."
+    ],
+    "features": [
+      "Splitternya elektromagnetiska K-Silver TMR-joysticks installerade via mikrolödning",
+      "Helt immun mot framtida stick drift och mekaniskt slitage",
+      "Hårdvarukalibrerad till enastående 9.0% / 9.4% felmarginal",
+      "DualShock 4 med ljuslist i touchplattan",
+      "Full funktionalitet: Touchpad, gyro/rörelsesensor, 3.5 mm headsetuttag och vibration",
+      "Total invändig och utvändig rengöring samt funktionskontroll",
+      "Kompatibel med PlayStation 4, PC (Steam/Windows), Mac, iOS och Android",
+      "6 månaders full funktionsgaranti från mkFix"
+    ],
+    "specs": [
+      {
+        "label": "Plattform",
+        "value": "PlayStation 4, PC (Steam/Windows), Mac, iOS, Android"
+      },
+      {
+        "label": "Sensor-teknik",
+        "value": "K-Silver TMR (Tunneling Magnetoresistive)"
+      },
+      {
+        "label": "Modell",
+        "value": "Sony DualShock 4 (#190)"
+      },
+      {
+        "label": "Färg",
+        "value": "Jet Black (Svart)"
+      },
+      {
+        "label": "Kalibrering",
+        "value": "9.0% vänster / 9.4% höger felmarginal"
+      },
+      {
+        "label": "Anslutning",
+        "value": "Bluetooth & Micro-USB"
+      },
+      {
+        "label": "Headsetuttag",
+        "value": "3.5 mm stereojack"
+      },
+      {
+        "label": "Skick",
+        "value": "Mycket fint skick / Nyuppgraderad med TMR"
+      }
+    ],
+    "images": [
+      "/img/products/290/PS4 TMR upgraded controller front.jpg",
+      "/img/products/290/PS4 TMR upgraded controller back.jpg",
+      "/img/products/290/PS4 TMR upgraded controller bottom view.jpg",
+      "/img/products/290/PS4 TMR upgraded controller motherboard.jpg",
+      "/img/products/290/PS4 TMR upgraded controller top view.jpg",
+      "/img/products/290/PS4 TMR controller calibration.png"
+    ],
+    "badge": "🧲 TMR Elektromagnetisk",
+    "i18n": {
+      "en": {
+        "title": "Sony PlayStation 4 DualShock 4 – Jet Black – TMR (#290)",
+        "badge": "🧲 TMR Electromagnetic",
+        "condition": "Professionally refurbished & TMR upgraded",
+        "warranty": "6 months full warranty from mkFix",
+        "shortDescription": "Classic Sony PlayStation 4 DualShock 4 in Jet Black (#290). Upgraded with electromagnetic K-Silver TMR joysticks and hardware-calibrated to an amazing 9.0% / 9.4% error rate. 100% immune to stick drift!",
+        "description": [
+          "Original Sony PlayStation 4 DualShock 4 in sleek Jet Black (inventory item 290), professionally inspected and refined in our Malmö workshop.",
+          "Both analog sticks have been replaced with cutting-edge K-Silver TMR joysticks (Tunneling Magnetoresistive). TMR uses contactless magnetic field sensing rather than physical carbon tracks, providing silky smooth accuracy and completely eliminating mechanical wear and stick drift.",
+          "Hardware-calibrated on our test bench to an exceptional 9.0% (left) and 9.4% (right) circularity error rate with perfect center return. Fully serviced, cleaned, and tested."
+        ],
+        "features": [
+          "Brand new K-Silver TMR electromagnetic joysticks installed via micro-soldering",
+          "Completely immune to future stick drift and mechanical wear",
+          "Hardware-calibrated to outstanding 9.0% / 9.4% error rate",
+          "DualShock 4 with lightbar in the touchpad",
+          "Full functionality: Touchpad, gyro, 3.5mm headset jack, and vibration",
+          "Complete internal and external cleaning and quality check",
+          "Compatible with PlayStation 4, PC (Steam/Windows), Mac, iOS, and Android",
+          "6 months full warranty from mkFix"
+        ],
+        "specs": [
+          {
+            "label": "Platform",
+            "value": "PlayStation 4, PC (Steam/Windows), Mac, iOS, Android"
+          },
+          {
+            "label": "Sensor Tech",
+            "value": "K-Silver TMR (Tunneling Magnetoresistive)"
+          },
+          {
+            "label": "Model",
+            "value": "Sony DualShock 4(#120)"
+          },
+          {
+            "label": "Color",
+            "value": "Jet Black"
+          },
+          {
+            "label": "Calibration",
+            "value": "9.0% left / 9.4% right error rate"
+          },
+          {
+            "label": "Connection",
+            "value": "Bluetooth & Micro-USB"
+          },
+          {
+            "label": "Headset Jack",
+            "value": "3.5 mm stereo audio jack"
+          },
+          {
+            "label": "Condition",
+            "value": "Great condition / Newly upgraded with TMR"
+          },
+          {
+            "label": "Warranty",
+            "value": "6 months from mkFix"
+          }
+        ]
+      }
+    },
+    "archived": false
+  },
+  {
     "slug": "ps4-dualshock-4-wave-blue-tmr-usbc-208",
     "title": "Sony PlayStation 4 DualShock 4 – Wave Blue – TMR, USB-C & 2500mAh (#208)",
     "price": 899,
