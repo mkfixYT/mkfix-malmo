@@ -123,6 +123,121 @@
     }
   },
   {
+    "slug": "ps5-dualsense-vit-tmr-291",
+    "title": "Sony PS5 DualSense – Vit – TMR-Joysticks (#291)",
+    "price": 599,
+    "category": "kontroller",
+    "status": "in_stock",
+    "badge": "🧲 TMR Elektromagnetisk",
+    "condition": "Professionellt renoverad & TMR-uppgraderad",
+    "warranty": "6 månaders full funktionsgaranti från mkFix",
+    "shortDescription": "Stilren Sony PlayStation 5 DualSense (#291), grundligt rengjord, renoverad, kalibrerad och uppgraderad med elektromagnetiska K-Silver TMR-joysticks. Helt befriad från stick drift!",
+    "description": [
+      "Original Sony PlayStation 5 DualSense (inventarienummer #291), professionellt renoverad och genomgången i vår verkstad i Malmö.",
+      "Båda de analoga styrspakarna har uppgraderats via mikrolödning till moderna elektromagnetiska K-Silver TMR-joysticks (Tunneling Magnetoresistive). TMR läser av spakarnas position kontaktlöst via magnetfält istället för slitande kolbanor, vilket ger överlägsen precision och skyddar mot framtida stick drift.",
+      "Kontrollen har demonterats och rengjorts grundligt både invändigt och utvändigt. Spakarna är hårdvarukalibrerade i testbänk med exakt centrering, och samtliga knappar, adaptiva triggers, haptisk feedback, inbyggd mikrofon och rörelsesensor är testade med full funktion."
+    ],
+    "features": [
+      "Splitternya elektromagnetiska K-Silver TMR-joysticks installerade via mikrolödning",
+      "Permanent skydd mot stick drift och mekaniskt slitage",
+      "Hårdvarukalibrerad och testad i testrigg för exakt centrering och respons",
+      "Grundligt rengjord invändigt och utvändigt (refurbished)",
+      "Full funktion i adaptiva triggers, haptisk feedback, gyro, pekplatta och mikrofon",
+      "Kompatibel med PlayStation 5, PC, Mac, iOS och Android",
+      "6 månaders full funktionsgaranti från mkFix"
+    ],
+    "specs": [
+      {
+        "label": "Plattform",
+        "value": "PlayStation 5, PC, Mac, iOS, Android"
+      },
+      {
+        "label": "Sensor-teknik",
+        "value": "K-Silver TMR (Tunneling Magnetoresistive)"
+      },
+      {
+        "label": "Färg",
+        "value": "Vit (#291)"
+      },
+      {
+        "label": "Kalibrerad",
+        "value": "✅ Ja (hårdvarukalibrerad & testad)"
+      },
+      {
+        "label": "Anslutning",
+        "value": "USB-C & Bluetooth"
+      },
+      {
+        "label": "Headsetuttag",
+        "value": "3.5 mm stereojack"
+      },
+      {
+        "label": "Skick",
+        "value": "Renoverad & rengjord / TMR-uppgraderad"
+      }
+    ],
+    "images": [
+      "/img/products/291/ps5 TMR controller front.jpg",
+      "/img/products/291/ps5 TMR controller under.jpg",
+      "/img/products/291/ps5 TMR controller back.jpg",
+      "/img/products/291/ps5 TMR controller over.jpg",
+      "/img/products/291/PS5 controller calibration.png"
+    ],
+    "i18n": {
+      "en": {
+        "title": "Sony PS5 DualSense – White – TMR Joysticks (#291)",
+        "badge": "🧲 TMR Electromagnetic",
+        "condition": "Professionally refurbished & TMR upgraded",
+        "warranty": "6 months full functional warranty from mkFix",
+        "shortDescription": "Sleek Sony PlayStation 5 DualSense in (#291), thoroughly cleaned, refurbished, calibrated, and upgraded with electromagnetic K-Silver TMR joysticks. Completely free from stick drift!",
+        "description": [
+          "Original Sony PlayStation 5 DualSense in sleek White (inventory #291), professionally refurbished and inspected in our Malmö workshop.",
+          "Both analog sticks have been upgraded via micro-soldering to modern electromagnetic K-Silver TMR joysticks (Tunneling Magnetoresistive). TMR reads stick movement contactlessly using magnetic fields instead of wearing carbon tracks, delivering superior precision and lasting protection against stick drift.",
+          "The controller has been disassembled and thoroughly cleaned inside and out. Both sticks are hardware-calibrated on our test bench for accurate centering, and all buttons, adaptive triggers, haptic feedback, built-in microphone, and motion sensors are verified working."
+        ],
+        "features": [
+          "Brand-new electromagnetic K-Silver TMR joysticks installed via micro-soldering",
+          "Permanent protection against stick drift and mechanical wear",
+          "Hardware-calibrated and bench-tested for accurate centering and response",
+          "Thoroughly cleaned inside and out (refurbished)",
+          "Full functionality: adaptive triggers, haptic feedback, gyro, touchpad, and microphone",
+          "Compatible with PlayStation 5, PC, Mac, iOS, and Android",
+          "6 months full functional warranty from mkFix"
+        ],
+        "specs": [
+          {
+            "label": "Platform",
+            "value": "PlayStation 5, PC, Mac, iOS, Android"
+          },
+          {
+            "label": "Sensor Technology",
+            "value": "K-Silver TMR (Tunneling Magnetoresistive)"
+          },
+          {
+            "label": "Color",
+            "value": "White (#291)"
+          },
+          {
+            "label": "Calibrated",
+            "value": "✅ Yes (hardware-calibrated & tested)"
+          },
+          {
+            "label": "Connectivity",
+            "value": "USB-C & Bluetooth"
+          },
+          {
+            "label": "Headset Jack",
+            "value": "3.5 mm stereo jack"
+          },
+          {
+            "label": "Condition",
+            "value": "Refurbished & cleaned / TMR upgraded"
+          }
+        ]
+      }
+    }
+  },
+  {
     "slug": "ps5-dualsense-pink-tmr-285",
     "title": "Sony PS5 DualSense – Rosa – TMR-Joysticks (#285)",
     "price": 599,
@@ -1149,7 +1264,7 @@
     "shortDescription": "Specialbyggd Sony PlayStation 4 DualShock 4 i läcker Wave Blue (#208). Uppgraderad med elektromagnetiska TMR-joysticks (4.6% / 4.0% felmarginal), modern USB-C laddningsport samt ett nytt 2500mAh högkapacitetsbatteri!",
     "description": [
       "En unik och kraftigt uppgraderad Sony PlayStation 4 DualShock 4 i snyggt Wave Blue-utförande (#208 i vårt inventarium), skräddarsydd och förädlad i vår Malmö-verkstad.",
-      "Kontrollen har fått den gamla slitkänsliga Micro-USB-porten utbytt mot en modern USB-C-laddningsport. Nu slipper du krångla med förlegade sladdar och kan ladda kontrollen med samma moderna USB-C-kabel som du använder till mobilen, datorn eller PS5.",
+      "Kontrollen har fått den gamla slitkänsliga Micro-USB-porten utbytt mot en modern USB-C-laddningsport. Nu slipper du krångla med förlegade sladdar och kan ladda kontrollen med samma moderna USB-C-kabel som du använder till mobilen, datorn eller PS4.",
       "För att maximera speltiden har originalbatteriet ersatts av ett splitternytt högkapacitetsbatteri på hela 2500mAh (LIP1522). Det är mer än dubbelt så stor kapacitet jämfört med Sonys originalbatteri (som oftast ligger på 800–1000mAh), vilket ger dig oerhört många timmars trådlös gaming på en enda laddning.",
       "Båda analogspakarna har bytts ut mot banbrytande K-Silver TMR-joysticks (Tunneling Magnetoresistive). TMR är marknadens mest avancerade sensorteknik och läser av spakrörelser kontaktlöst via magnetfält istället för fysiska kolbanor. Den är hårdvarukalibrerad i testbänk till fantastiska 4.6% (vänster) och 4.0% (höger) felmarginal – 100% säkrad mot framtida stick drift!"
     ],
