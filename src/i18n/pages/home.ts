@@ -60,6 +60,7 @@ export interface HomePageContent {
     subCta: string;
   };
   servicesTitle: string;
+  servicesSubtitle: string;
   platformGroups: PlatformGroup[];
   buyback: {
     badge: string;
@@ -223,7 +224,9 @@ export function getHomeContent(lang: Locale): HomePageContent {
         ctaBtn: "SEE BULK PRICING & OFFERS →",
         subCta: "Or text 079-032 06 05 directly",
       },
-      servicesTitle: "Our Services",
+      servicesTitle: "REPAIR SERVICES & PRICING",
+      servicesSubtitle:
+        "Specialist Console & Controller Repairs | Fast Turnaround | 6-Month Warranty",
       platformGroups: [
         {
           icon: "🎮",
@@ -930,7 +933,9 @@ export function getHomeContent(lang: Locale): HomePageContent {
       ctaBtn: "SE BULKPRISER & ERBJUDANDE →",
       subCta: "Eller SMS:a 079-032 06 05 direkt",
     },
-    servicesTitle: "Våra Tjänster",
+    servicesTitle: "REPARATIONSTJÄNSTER & PRISER",
+    servicesSubtitle:
+      "Specialister på konsol- & kontrollreparationer | Snabb hantering | 6 månaders garanti",
     platformGroups: [
       {
         icon: "🎮",
