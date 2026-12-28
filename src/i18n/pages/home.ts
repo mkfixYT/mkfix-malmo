@@ -150,7 +150,9 @@ export interface HomePageContent {
   terms: {
     summary: string;
     clickToRead: string;
+    intro: string;
     sections: { title: string; html: string }[];
+    contact: { title: string; html: string };
   };
 }
 
@@ -831,38 +833,48 @@ export function getHomeContent(lang: Locale): HomePageContent {
         ],
       },
       terms: {
-        summary: "Repair Terms & GDPR (MKFix)",
+        summary: "Repair Terms & GDPR (mkFix)",
         clickToRead: "Click to read",
+        intro:
+          "By ordering a repair from mkFix, you agree to the terms below. Please read through them before shipping or dropping off your device.",
         sections: [
           {
             title: "1. Warranty",
-            html: "<p>We provide a <strong>6-month functional warranty</strong> on the specific work performed (e.g. TMR sensor replacement). The warranty covers material and installation defects. It does not cover damage caused by external factors (drops, liquid, physical force, or if the device has been opened by a third party).</p>",
+            html: "<p>We provide a <strong>6-month functional warranty</strong> on the specific work we have performed, such as upgrading to TMR sensors or repairing a USB port.</p><p>The warranty covers material defects and installation defects related to the work performed.</p><p>The warranty does not cover faults caused by:</p><ul><li>Drop damage, impact, or other external force.</li><li>Liquid damage or corrosion occurring after the repair.</li><li>Improper use or abnormal wear and tear.</li><li>The device being opened, modified, or repaired by a third party after our work.</li><li>Other faults unrelated to the repair performed.</li></ul><p>This warranty does not affect your statutory rights under the Swedish Consumer Services Act (konsumenttjänstlagen). If you believe the work was improperly performed, you always have the right to file a complaint under applicable law.</p>",
           },
           {
-            title: "2. Liability & Pre-existing Faults",
-            html: "<p>MKFix is only responsible for the specific repair ordered. We are not liable for hidden pre-existing defects discovered during repair or data loss on consoles. If we discover additional faults during work, we will contact you before proceeding.</p>",
+            title: "2. Liability, Pre-existing Faults & Repair Risks",
+            html: "<p>mkFix is responsible for the work ordered and shall perform repairs professionally.</p><p>Electronics repairs always involve certain risks, particularly with older, damaged, or previously repaired devices.</p><p>Examples of such risks include:</p><ul><li>Plastic clips, connectors, and mounts may be brittle and break during disassembly.</li><li>Corrosion and liquid damage can cause additional issues.</li><li>Previous repair attempts may have weakened circuit boards, solder joints, or components.</li><li>Pre-existing faults may turn out to be more extensive than initially detectable.</li><li>Additional defective components may be discovered during the repair.</li></ul><p>The customer is aware of these technical risks and accepts the risks associated with the device's existing condition and the agreed repair work.</p><p>This does not waive mkFix's liability for damage caused by negligence or improperly performed work.</p><p>We are not responsible for faults that already existed in the device and are unrelated to the work performed.</p><p>If we discover additional faults or if the repair risks costing more than agreed, we will contact the customer before proceeding.</p><p><strong>Data and Backups</strong></p><p>The customer is responsible for backing up important information before submitting the device.</p><p>We recommend protecting sensitive information and any accounts before shipping or dropping off the device.</p><p>mkFix is not responsible for data loss caused by pre-existing faults or circumstances beyond our control. This does not limit our liability under applicable law.</p>",
           },
           {
-            title: "3. Drop-off & Shipping",
-            html: "<p>For mail-in repairs, the customer is responsible for packaging the item securely. We always recommend <strong>tracked shipping</strong>. MKFix is responsible for the item from the moment it is received until it is handed over to the carrier for return shipping.</p>",
+            title: "3. Diagnostics, Bench Fee & Repair Costs",
+            html: "<p>A diagnostic fee of <strong>199 SEK (Bench Fee)</strong> is charged for troubleshooting and diagnostics.</p><p>This fee covers, among other things:</p><ul><li>Time spent on troubleshooting and diagnostics.</li><li>Measurements and electrical testing.</li><li>Inspection of components and circuit boards.</li><li>Disassembly required to identify the problem.</li></ul><p><strong>If the customer approves the repair, the 199 SEK fee is deducted from the agreed total price.</strong></p><p>If the customer chooses not to proceed with the repair, or if the device cannot be repaired, only the 199 SEK Bench Fee is charged, provided no other costs have been approved separately.</p><p>After diagnostics, the customer is informed about what needs to be done and the estimated cost of the repair.</p><p>Additional work, replacement parts, or costs not included in the original agreement require the customer's approval before being performed or ordered.</p><p>If a repair cannot be completed, already performed and billable diagnostic work is not refunded.</p>",
           },
           {
-            title: "4. Unclaimed Items",
-            html: "<p>Repaired items that are not picked up or paid for within <strong>6 months</strong> after completion become the property of MKFix as compensation for labor and parts (in accordance with the Swedish Consumer Services Act).</p>",
+            title: "4. Drop-off & Shipping",
+            html: "<p>For mail-in shipments, the customer is responsible for ensuring the device is properly packaged and protected during transit.</p><p>We always recommend <strong>tracked shipping</strong> and sufficient packaging to protect sensitive electronics.</p><p>mkFix is responsible for the device from the time it is received until it is handed over to the carrier for return shipping.</p><p>When the device is returned, mkFix is responsible for packaging it appropriately. Shipping damage is handled in accordance with applicable rules and the carrier's terms.</p><p>The customer is responsible for providing accurate contact and delivery details.</p>",
           },
           {
-            title: "5. Privacy Policy (GDPR)",
-            html: "<p>We only store your name, phone number, and address in order to process your repair order. We never sell your information and will delete it upon request after the warranty period ends. We also keep your personal details confidential during livestreams.</p>",
+            title: "5. Unclaimed Items",
+            html: "<p>The customer is responsible for picking up their device and paying agreed costs after being notified that the work is complete.</p><p>The customer is contacted via both SMS and email when the device is ready for pickup.</p><p>If the device is not collected, mkFix may, after complying with applicable legal requirements, have the right to sell it under:</p><p><strong>The Swedish Act on Traders' Right to Sell Unclaimed Goods — Lag (1985:982) om näringsidkares rätt att sälja saker som inte har hämtats.</strong></p><p>Among other things, this means the customer must receive a formal notice to collect the device and be informed that it may otherwise be sold.</p><p>The customer must be given a deadline of at least three months from the date of the notice.</p><p>The notice is sent by registered mail to the address provided by the customer or otherwise known to mkFix.</p><p>Any outstanding debts must be stated in the notice. If the device is sold for more than mkFix's claim and selling costs, any surplus is handled according to law.</p><p>The device does therefore not automatically become the property of mkFix after a certain period of time.</p>",
           },
           {
-            title: "6. Extra Costs",
-            html: "<p>If a device arrives in a genuinely unsanitary condition, we will not work on it without cleaning it first. This adds a fee of 99 SEK which the customer is notified about before work begins. If declined, the device is returned and MKFix does not cover shipping costs incurred.</p>",
+            title: "6. Extra Costs & Cleaning",
+            html: "<p>If a device arrives in a very dirty or unhygienic condition, mkFix reserves the right to require cleaning before work begins.</p><p>This may apply, for example, to devices with:</p><ul><li>Heavy dirt or grease.</li><li>Food residue or other organic residue.</li><li>Hair, dust, or grime that hinders the work.</li><li>Other hygiene issues that make the device unsuitable to handle.</li></ul><p><strong>Extra cleaning fee: 99 SEK.</strong></p><p>The customer is always informed of the fee before cleaning begins.</p><p>If the customer does not approve the cleaning, no repair work is performed and the device is returned. The customer is then informed of any return shipping cost before the return is carried out.</p>",
           },
           {
-            title: "7. Cookies",
-            html: "<p>We use Google Analytics to understand how visitors use the site. This happens anonymously using cookies.</p>",
+            title: "7. Privacy Policy (GDPR)",
+            html: "<p>mkFix processes personal data to handle orders, repairs, payments, and customer communications.</p><p>The information that may be collected includes, for example:</p><ul><li>Name.</li><li>Phone number.</li><li>Email address.</li><li>Postal address.</li><li>Information about orders and repair cases.</li><li>Payment and invoicing details when necessary.</li></ul><p>Data is used solely for purposes relevant to the business and is not shared with unauthorized parties.</p><p>Data may be shared with, for example, shipping carriers and payment providers when required to fulfill an order.</p><p>We retain personal data for as long as necessary for the respective purpose or as long as required by law, such as accounting regulations or for handling warranty claims and legal claims.</p><p>You have the right to request information about what personal data we process and to request rectification or erasure where the conditions for doing so are met.</p><p><strong>Streams and Video Recordings</strong></p><p>mkFix occasionally publishes repair work on YouTube and other streaming platforms.</p><p>Customer details, contact information, serial numbers, and other identifying information are kept confidential and shall not be shown or read aloud in streams or published videos.</p><p>Submitting a device does not mean the customer consents to appearing in a stream or video.</p>",
+          },
+          {
+            title: "8. Cookies",
+            html: "<p>mkFix uses Google Analytics to analyze how visitors use the website and to improve the user experience.</p><p>Analytics tools may collect information such as pages visited, visit duration, and how visitors navigate the website.</p><p>Non-essential cookies, including analytics cookies, are only used after the visitor has given their consent.</p><p>The visitor can change or withdraw their consent at any time via the website's cookie settings.</p><p>More information about how Google processes data can be found in Google's privacy policy.</p>",
           },
         ],
+        contact: {
+          title: "Contact",
+          html: "<p>If you have any questions about a repair, warranty, or how we process your personal data, please contact mkFix using the contact details on our website.</p>",
+        },
       },
     };
   }
@@ -1182,7 +1194,7 @@ export function getHomeContent(lang: Locale): HomePageContent {
           {
             cardClass: "service-card",
             name: "Joystick swap till original Alps (PS2)",
-            price: "199",
+            price: "249",
             priceUnit: "kr",
             descHtml: `Vi byter ut dina driftiga joysticks mot originella Alps-spakar för att återfå den klassiska känslan. <br><br><a href="${l("/tjanster/ps2-reparation/")}" style="color: var(--accent); font-weight: bold;">Läs mer här →</a>`,
           },
@@ -1289,7 +1301,7 @@ export function getHomeContent(lang: Locale): HomePageContent {
           {
             cardClass: "service-card",
             name: "PS1 Joystick byte",
-            price: "299",
+            price: "249",
             priceUnit: "kr",
             descHtml: `Driftar din PlayStation 1-kontroll? Vi byter ut dina joysticks mot nya. <br><br><a href="${l("/tjanster/ps1-ps2-reparation/")}" style="color: var(--accent); font-weight: bold;">Läs mer här →</a>`,
           },
@@ -1353,14 +1365,6 @@ export function getHomeContent(lang: Locale): HomePageContent {
             priceText: "Pris på förfrågan",
             priceStyle: "font-size: 1.3rem; letter-spacing: 0;",
             descHtml: `Back buttons, USB-C moddar och mer. Gör din handkontroll personlig och bättre. <br><br><a href="${l("/tjanster/custom-mods/")}" style="color: var(--accent); font-weight: bold;">Läs mer här →</a>`,
-          },
-          {
-            cardClass: "service-card featured",
-            name: "Kostnadsfri felsökning",
-            priceText: "Gratis",
-            priceStyle: "color: #22c55e;",
-            descHtml:
-              "Osäker på felet? Vi hittar det gratis och berättar vad som bör göras. Väljer du att inte fortsätta betalar du ingenting.",
           },
           {
             cardClass: "service-card bundle",
@@ -1540,38 +1544,48 @@ export function getHomeContent(lang: Locale): HomePageContent {
       ],
     },
     terms: {
-      summary: "Villkor för reparation & GDPR (MKFix)",
+      summary: "Villkor för reparation & GDPR (mkFix)",
       clickToRead: "Klicka för att läsa",
+      intro:
+        "Genom att beställa en reparation hos mkFix godkänner du nedanstående villkor. Läs igenom dem innan du skickar eller lämnar in din enhet.",
       sections: [
         {
           title: "1. Garanti",
-          html: "<p>Vi lämnar <strong>6 månaders funktionsgaranti</strong> på det specifika arbete vi utfört (t.ex. byte till TMR-sensorer). Garantin täcker materialfel och monteringsfel. Den täcker inte fel som uppstått genom yttre påverkan (tappskador, vätska, våld eller om kontrollen öppnats av annan part).</p>",
+          html: "<p>Vi lämnar <strong>6 månaders funktionsgaranti</strong> på det specifika arbete vi utfört, exempelvis byte till TMR-sensorer eller reparation av en USB-port.</p><p>Garantin täcker materialfel och monteringsfel som är relaterade till det utförda arbetet.</p><p>Garantin täcker inte fel som uppstått genom:</p><ul><li>Tappskador, slag eller annan yttre påverkan.</li><li>Vätskeskador eller korrosion som uppstått efter reparationen.</li><li>Felaktig användning eller onormalt slitage.</li><li>Att enheten öppnats, modifierats eller reparerats av annan part efter vårt arbete.</li><li>Andra fel som inte har samband med den utförda reparationen.</li></ul><p>Garantin påverkar inte dina lagstadgade rättigheter enligt konsumenttjänstlagen. Om du anser att arbetet är felaktigt utfört har du alltid rätt att reklamera enligt gällande lagstiftning.</p>",
         },
         {
-          title: "2. Ansvar & Befintliga fel",
-          html: "<p>MKFix ansvarar endast för den reparation som beställts. Vi ansvarar inte för dolda fel som upptäcks under reparationen eller förlust av data på konsoler. Om vi upptäcker andra fel under arbetets gång kontaktar vi dig innan vi går vidare.</p>",
+          title: "2. Ansvar, befintliga fel och reparationsrisker",
+          html: "<p>mkFix ansvarar för det arbete som beställts och ska utföra reparationer fackmässigt.</p><p>Elektronikreparationer innebär alltid vissa risker, särskilt när det gäller äldre, skadade eller tidigare reparerade enheter.</p><p>Exempel på sådana risker:</p><ul><li>Plastclips, kontakter och fästen kan vara spröda och gå sönder vid demontering.</li><li>Korrosion och vätskeskador kan orsaka ytterligare problem.</li><li>Tidigare reparationsförsök kan ha försvagat kretskort, lödpunkter eller komponenter.</li><li>Befintliga fel kan visa sig vara mer omfattande än vad som först gick att upptäcka.</li><li>Ytterligare defekta komponenter kan upptäckas under arbetets gång.</li></ul><p>Kunden är medveten om dessa tekniska risker och accepterar riskerna som är förknippade med enhetens befintliga skick och det överenskomna reparationsarbetet.</p><p>Detta innebär inte att mkFix frånsäger sig ansvar för skador som orsakas genom vårdslöshet eller felaktigt utfört arbete.</p><p>Vi ansvarar inte för fel som redan fanns i enheten och som inte har samband med det utförda arbetet.</p><p>Om vi upptäcker ytterligare fel eller om reparationen riskerar att bli dyrare än överenskommet kontaktar vi kunden innan vi går vidare.</p><p><strong>Data och säkerhetskopiering</strong></p><p>Kunden ansvarar för att säkerhetskopiera viktig information innan enheten lämnas in.</p><p>Vi rekommenderar att känslig information och eventuella konton skyddas innan enheten skickas eller lämnas in.</p><p>mkFix ansvarar inte för dataförlust som beror på befintliga fel eller omständigheter utanför vår kontroll. Detta begränsar inte vårt ansvar enligt gällande lag.</p>",
         },
         {
-          title: "3. Inlämning & Frakt",
-          html: "<p>Vid postfrakt ansvarar kunden för att varan paketeras väl. Vi rekommenderar alltid <strong>spårbar frakt</strong>. MKFix ansvarar för varan från att den tagits emot till att den lämnats in hos ombud för returfrakt.</p>",
+          title: "3. Felsökning, Bench Fee och reparationskostnader",
+          html: "<p>En undersökningsavgift på <strong>199 kr (Bench Fee)</strong> debiteras för felsökning och diagnostisering.</p><p>Avgiften täcker bland annat:</p><ul><li>Tid för felsökning och diagnostisering.</li><li>Mätningar och elektriska tester.</li><li>Undersökning av komponenter och kretskort.</li><li>Demontering som krävs för att identifiera problemet.</li></ul><p><strong>Om kunden godkänner reparationen dras de 199 kronorna av från det överenskomna totalpriset.</strong></p><p>Om kunden väljer att inte gå vidare med reparationen, eller om enheten inte går att reparera, debiteras endast Bench Fee på 199 kr, förutsatt att inga andra kostnader har godkänts separat.</p><p>Efter felsökning informeras kunden om vad som behöver göras och vad reparationen beräknas kosta.</p><p>Ytterligare arbete, reservdelar eller kostnader som inte ingår i den ursprungliga överenskommelsen kräver kundens godkännande innan de utförs eller beställs.</p><p>Om en reparation inte kan genomföras återbetalas inte redan utförd och debiterbar felsökning.</p>",
         },
         {
-          title: "4. Ej uthämtade varor",
-          html: "<p>Reparerade varor som ej hämtats ut eller betalats inom <strong>6 månader</strong> efter färdigställd reparation tillfaller MKFix som kompensation för arbetskostnad och delar (enligt konsumenttjänstlagen).</p>",
+          title: "4. Inlämning och frakt",
+          html: "<p>Vid postfrakt ansvarar kunden för att enheten är ordentligt emballerad och skyddad under transporten.</p><p>Vi rekommenderar alltid <strong>spårbar frakt</strong> och tillräckligt emballage för att skydda känslig elektronik.</p><p>mkFix ansvarar för enheten från det att den mottagits till dess att den lämnats över till transportören för returfrakt.</p><p>När enheten skickas tillbaka ansvarar mkFix för att den emballeras på ett lämpligt sätt. Transportskador hanteras enligt tillämpliga regler och transportörens villkor.</p><p>Kunden ansvarar för att ange korrekta kontakt- och leveransuppgifter.</p>",
         },
         {
-          title: "5. Integritetspolicy (GDPR)",
-          html: "<p>Vi sparar endast ditt namn, telefonnummer och adress för att kunna hantera din beställning. Vi säljer aldrig dina uppgifter vidare och raderar dem om du så önskar efter avslutad garantiperiod. Vi håller även din information konfidentiell under streams.</p>",
+          title: "5. Ej uthämtade varor",
+          html: "<p>Kunden ansvarar för att hämta sin enhet och betala överenskomna kostnader efter att ha fått besked om att arbetet är färdigt.</p><p>Kunden kontaktas via både SMS och e-post när enheten är redo för uthämtning.</p><p>Om enheten inte hämtas kan mkFix, efter att ha följt tillämpliga lagkrav, ha rätt att sälja den enligt:</p><p><strong>Lag (1985:982) om näringsidkares rätt att sälja saker som inte har hämtats.</strong></p><p>Detta innebär bland annat att kunden ska få en formell anmaning att hämta enheten och informeras om att den annars kan komma att säljas.</p><p>Kunden ska ges en tidsfrist på minst tre månader från anmaningen.</p><p>Anmaningen skickas med rekommenderat brev till den adress kunden har uppgett eller som annars är känd för mkFix.</p><p>Eventuella utestående skulder ska anges i anmaningen. Om enheten säljs för mer än mkFix fordran och försäljningskostnaderna hanteras överskottet enligt lag.</p><p>Enheten tillfaller alltså inte automatiskt mkFix efter en viss tid.</p>",
         },
         {
-          title: "6. Extra kostnader",
-          html: "<p>Om en enhet ankommer i ett rent ut sagt äckligt skick så jobbar vi inte på den utan att rengöra den. Det tillför en kostnad på 99kr som kunden blir meddelad om innan arbetet påbörjas. Om detta inte accepteras av kunden skickas enheten tillbaka. MkFix står inte för pengar förlorade på att frakta enheten om så är fallet.</p>",
+          title: "6. Extra kostnader och rengöring",
+          html: "<p>Om en enhet anländer i ett mycket smutsigt eller ohygieniskt skick förbehåller sig mkFix rätten att kräva rengöring innan arbetet påbörjas.</p><p>Detta kan exempelvis gälla enheter med:</p><ul><li>Kraftig smuts eller fett.</li><li>Matrester eller andra organiska rester.</li><li>Hår, damm eller smuts som försvårar arbetet.</li><li>Andra hygieniska problem som gör enheten olämplig att hantera.</li></ul><p><strong>Extra rengöringsavgift: 99 kr.</strong></p><p>Kunden informeras alltid om avgiften innan rengöringen påbörjas.</p><p>Om kunden inte godkänner rengöringen utförs inget reparationsarbete och enheten skickas tillbaka. Kunden informeras då om eventuell returfraktkostnad innan returen genomförs.</p>",
         },
         {
-          title: "7. Kakor",
-          html: "<p>Vi använder Google Analytics för att se hur besökare använder sidan. Detta sker anonymt via cookies.</p>",
+          title: "7. Integritetspolicy (GDPR)",
+          html: "<p>mkFix behandlar personuppgifter för att kunna hantera beställningar, reparationer, betalningar och kundkontakt.</p><p>De uppgifter som kan samlas in är exempelvis:</p><ul><li>Namn.</li><li>Telefonnummer.</li><li>E-postadress.</li><li>Postadress.</li><li>Information om beställningar och reparationsärenden.</li><li>Betalnings- och fakturauppgifter när det behövs.</li></ul><p>Uppgifterna används endast för ändamål som är relevanta för verksamheten och delas inte med obehöriga.</p><p>Uppgifter kan delas med exempelvis transportörer och betaltjänster när det krävs för att genomföra beställningen.</p><p>Vi sparar personuppgifter så länge de behövs för respektive ändamål eller så länge vi är skyldiga att göra det enligt lag, exempelvis bokföringsregler eller för att hantera garantiärenden och rättsliga anspråk.</p><p>Du har rätt att begära information om vilka personuppgifter vi behandlar och att begära rättelse eller radering när förutsättningarna för detta är uppfyllda.</p><p><strong>Streams och videoinspelningar</strong></p><p>mkFix publicerar ibland reparationsarbete på YouTube och andra streamingplattformar.</p><p>Kunduppgifter, kontaktinformation, serienummer och annan identifierande information behandlas konfidentiellt och ska inte visas eller läsas upp i streams eller publicerade videor.</p><p>Att lämna in en enhet innebär inte att kunden samtycker till att medverka i en stream eller video.</p>",
+        },
+        {
+          title: "8. Kakor (Cookies)",
+          html: "<p>mkFix använder Google Analytics för att analysera hur besökare använder webbplatsen och för att förbättra användarupplevelsen.</p><p>Analysverktyg kan samla in information om exempelvis besökta sidor, besökstid och hur besökare navigerar på webbplatsen.</p><p>Icke nödvändiga kakor, inklusive analyskakor, används endast efter att besökaren har lämnat sitt samtycke.</p><p>Besökaren kan när som helst ändra eller återkalla sitt samtycke via webbplatsens cookieinställningar.</p><p>Mer information om Googles behandling av uppgifter finns i Googles integritetspolicy.</p>",
         },
       ],
+      contact: {
+        title: "Kontakt",
+        html: "<p>Har du frågor om en reparation, garanti eller hur vi behandlar dina personuppgifter är du välkommen att kontakta mkFix via kontaktuppgifterna på vår webbplats.</p>",
+      },
     },
   };
 }

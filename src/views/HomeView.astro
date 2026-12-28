@@ -601,13 +601,19 @@ const faqSchema = {
           <span style="font-size: 0.8rem; opacity: 0.6;">{content.terms.clickToRead}</span>
         </summary>
 
-        <div style="margin-top: 1.5rem; text-align: left; font-size: 0.95rem; line-height: 1.7; color: #e0e0e0; cursor: default;">
-          {content.terms.sections.map((sec, idx) => (
-            <div style={idx === content.terms.sections.length - 1 ? "margin-bottom: 0.5rem;" : "margin-bottom: 1.5rem;"}>
-              <h4 style="color: #fff; margin-bottom: 0.5rem;">{sec.title}</h4>
+        <div class="terms-body" style="margin-top: 1.5rem; text-align: left; font-size: 0.95rem; line-height: 1.7; color: #e0e0e0; cursor: default;">
+          <p class="terms-intro">{content.terms.intro}</p>
+          {content.terms.sections.map((sec) => (
+            <div class="terms-section">
+              <h4>{sec.title}</h4>
               <div set:html={sec.html} />
             </div>
           ))}
+          <hr class="terms-divider" />
+          <div class="terms-contact">
+            <h4>{content.terms.contact.title}</h4>
+            <div set:html={content.terms.contact.html} />
+          </div>
         </div>
       </details>
     </section>
@@ -838,6 +844,52 @@ const faqSchema = {
     font-size: 0.84rem;
     line-height: 1.5;
     color: var(--text-dim);
+  }
+
+  .terms-body .terms-intro {
+    margin: 0 0 1.5rem;
+    color: #e0e0e0;
+  }
+
+  .terms-body .terms-section {
+    margin-bottom: 1.75rem;
+  }
+
+  .terms-body h4 {
+    color: #fff;
+    margin: 0 0 0.65rem;
+    font-size: 1.02rem;
+  }
+
+  .terms-body :global(p) {
+    margin: 0 0 0.75rem;
+  }
+
+  .terms-body :global(p:last-child) {
+    margin-bottom: 0;
+  }
+
+  .terms-body :global(ul) {
+    margin: 0 0 0.85rem;
+    padding-left: 1.35rem;
+  }
+
+  .terms-body :global(li) {
+    margin-bottom: 0.35rem;
+  }
+
+  .terms-body :global(strong) {
+    color: #fff;
+  }
+
+  .terms-body .terms-divider {
+    border: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    margin: 1.75rem 0 1.25rem;
+  }
+
+  .terms-body .terms-contact {
+    margin-bottom: 0.25rem;
   }
 
   @media (max-width: 768px) {
