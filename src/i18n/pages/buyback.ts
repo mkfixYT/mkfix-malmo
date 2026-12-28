@@ -43,8 +43,7 @@ export interface BuybackPageContent {
     allModels: string;
     popularBadge: string;
     otherBadge: string;
-    boxBroken: { label: string; sub: string; payout: string };
-    boxWorking: { label: string; sub: string; payout: string };
+    boxBuyback: { label: string; sub: string; payout: string };
     boxTradein: { label: string; sub: string; payout: string };
     discussPayout: string;
     currency: string;
@@ -220,14 +219,9 @@ export function getBuybackContent(lang: Locale): BuybackPageContent {
       allModels: isEn ? 'All models' : 'Alla modeller',
       popularBadge: isEn ? '🔥 High Demand' : '🔥 Mycket efterfrågad',
       otherBadge: isEn ? '💬 Custom quote' : '💬 Diskutera pris',
-      boxBroken: {
-        label: isEn ? 'Defective' : 'Defekt',
-        sub: isEn ? '(Stick drift / wear)' : '(Stick drift / sliten)',
-        payout: isEn ? 'Cash / Transfer' : 'Kontant / Swish',
-      },
-      boxWorking: {
-        label: isEn ? 'Working' : 'Fungerande',
-        sub: isEn ? '(Good condition)' : '(Bra bruksskick)',
+      boxBuyback: {
+        label: isEn ? 'Defective / Working' : 'Defekt / Fungerande',
+        sub: isEn ? '(Buyback price)' : '(Inköpspris)',
         payout: isEn ? 'Cash / Transfer' : 'Kontant / Swish',
       },
       boxTradein: {
@@ -274,8 +268,8 @@ export function getBuybackContent(lang: Locale): BuybackPageContent {
           text: isEn ? 'Minor scratches or normal gamer wear is completely fine.' : 'Mindre repor eller normalt spelarslitage är helt okej.',
         },
         {
-          bold: isEn ? 'Fully working gear:' : 'Fungerande enheter:',
-          text: isEn ? 'Controllers in mint condition yield the highest payout.' : 'Kontroller i toppskick ger högsta möjliga utbetalning.',
+          bold: isEn ? 'Working units:' : 'Fungerande enheter:',
+          text: isEn ? 'Controllers in good condition are of course welcome too.' : 'Kontroller i bra skick är självklart också välkomna.',
         },
       ],
       rejectTitle: isEn ? 'We cannot buy (or only pay parts scrap value):' : 'Det här kan vi inte köpa (eller ger reservdelspris):',
@@ -403,7 +397,7 @@ export function getBuybackContent(lang: Locale): BuybackPageContent {
             },
             {
               question: 'How does trade-in credit work in your shop?',
-              answer: 'If you want to purchase a pre-modded TMR controller or parts in our shop, you get an extra high valuation for your old controller (often 50–100 SEK higher than cash payout). You get an immediate discount on your order!',
+              answer: 'If you want to purchase a pre-modded TMR controller or parts in our shop, you get an extra high valuation for your old controller (often 25–100 SEK higher than cash payout). You get an immediate discount on your order!',
             },
             {
               question: 'What is considered a "defective" controller?',
@@ -437,7 +431,7 @@ export function getBuybackContent(lang: Locale): BuybackPageContent {
             },
             {
               question: 'Hur fungerar inbytesvärde i butiken (Trade-in)?',
-              answer: 'Om du vill köpa en färdigmoddad TMR-kontroll eller reservdelar i vår butik får du ett extra högt värde för din gamla kontroll (ofta 50–100 kr mer än kontantpriset). Du får ett avdrag direkt på ditt köp!',
+              answer: 'Om du vill köpa en färdigmoddad TMR-kontroll eller reservdelar i vår butik får du ett extra högt värde för din gamla kontroll (ofta 25–100 kr mer än kontantpriset). Du får ett avdrag direkt på ditt köp!',
             },
             {
               question: "Vad menas med en 'defekt' kontroll?",

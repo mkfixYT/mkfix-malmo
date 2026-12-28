@@ -9,8 +9,7 @@ export interface BuybackItem {
   model: string;
   platform: string;
   icon: string;
-  brokenPrice: number | string;    // Pris för defekt kontroll i SEK eller '?'
-  workingPrice: number | string;   // Pris för fullt fungerande kontroll i SEK eller '?'
+  buybackPrice: number | string;   // Inköpspris (defekt / fungerande) i SEK eller '?'
   tradeInValue: number | string;   // Inbytesvärde i butiken i SEK eller '?'
   notes: string;
   notesEn?: string;
@@ -35,9 +34,8 @@ export const buybackItems: BuybackItem[] = [
     model: 'Sony DualSense Wireless Controller',
     platform: 'PlayStation 5',
     icon: '🎮',
-    brokenPrice: 125,
-    workingPrice: 150,
-    tradeInValue: 175,
+    buybackPrice: 125,
+    tradeInValue: 150,
     notes: '',
     popular: true
   },
@@ -48,9 +46,8 @@ export const buybackItems: BuybackItem[] = [
     model: 'Sony DualSense Edge Pro Controller',
     platform: 'PlayStation 5',
     icon: '⚡',
-    brokenPrice: 300,
-    workingPrice: 400,
-    tradeInValue: 450,
+    buybackPrice: 300,
+    tradeInValue: 400,
     notes: '',
     popular: true
   },
@@ -63,9 +60,8 @@ export const buybackItems: BuybackItem[] = [
     model: 'Xbox Trådlös Handkontroll (Modell 1914)',
     platform: 'Xbox Series X/S & PC',
     icon: '🟢',
-    brokenPrice: 125,
-    workingPrice: 150,
-    tradeInValue: 175,
+    buybackPrice: 125,
+    tradeInValue: 150,
     notes: '',
     popular: true
   },
@@ -76,9 +72,8 @@ export const buybackItems: BuybackItem[] = [
     model: 'Xbox One Trådlös Kontroll (Modell 1708)',
     platform: 'Xbox One & PC',
     icon: '🟢',
-    brokenPrice: 100,
-    workingPrice: 125,
-    tradeInValue: 150,
+    buybackPrice: 100,
+    tradeInValue: 125,
     notes: 'Modellen med inbyggd Bluetooth och 3.5mm-jack. Batterilucka krävs för fullt pris.',
     popular: false
   },
@@ -89,9 +84,8 @@ export const buybackItems: BuybackItem[] = [
     model: 'Xbox Elite Wireless Controller Series 1',
     platform: 'Xbox & PC Pro',
     icon: '🏆',
-    brokenPrice: 250,
-    workingPrice: 350,
-    tradeInValue: 400,
+    buybackPrice: 250,
+    tradeInValue: 350,
     notes: '',
     popular: false
   },
@@ -102,9 +96,8 @@ export const buybackItems: BuybackItem[] = [
     model: 'Xbox Elite Wireless Controller Series 2',
     platform: 'Xbox & PC Pro',
     icon: '🏆',
-    brokenPrice: 300,
-    workingPrice: 400,
-    tradeInValue: 450,
+    buybackPrice: 300,
+    tradeInValue: 400,
     notes: '',
     popular: true
   },
@@ -117,9 +110,8 @@ export const buybackItems: BuybackItem[] = [
     model: 'Joy-Con Par (Vänster + Höger)',
     platform: 'Nintendo Switch',
     icon: '🔴',
-    brokenPrice: 100,
-    workingPrice: 150,
-    tradeInValue: 200,
+    buybackPrice: 100,
+    tradeInValue: 150,
     notes: 'Klassisk Joy-Con drift eller glappande spärrar. Måste vara äkta Nintendo.',
     popular: false
   },
@@ -130,9 +122,8 @@ export const buybackItems: BuybackItem[] = [
     model: 'Enkel Joy-Con (Vänster eller Höger)',
     platform: 'Nintendo Switch',
     icon: '🔴',
-    brokenPrice: 50,
-    workingPrice: 75,
-    tradeInValue: 100,
+    buybackPrice: 50,
+    tradeInValue: 75,
     notes: 'Sälj bara den defekta sidan om du vill behålla den andra.',
     popular: false
   },
@@ -143,9 +134,8 @@ export const buybackItems: BuybackItem[] = [
     model: 'Nintendo Switch Pro Controller',
     platform: 'Nintendo Switch',
     icon: '🕹️',
-    brokenPrice: 125,
-    workingPrice: 150,
-    tradeInValue: 175,
+    buybackPrice: 125,
+    tradeInValue: 150,
     notes: 'Original Nintendo trådlös Pro Controller. Ej tredjepartskopior.',
     popular: false
   },
@@ -158,9 +148,8 @@ export const buybackItems: BuybackItem[] = [
     model: 'Sony DualShock 4 (V1 / V2)',
     platform: 'PlayStation 4',
     icon: '🟦',
-    brokenPrice: 100,
-    workingPrice: 125,
-    tradeInValue: 150,
+    buybackPrice: 100,
+    tradeInValue: 125,
     notes: 'Stick drift, utslitna spakar eller dåligt batteri. Måste vara original Sony.',
     popular: true
   },
@@ -173,9 +162,8 @@ export const buybackItems: BuybackItem[] = [
     model: 'Scuf Reflex / Pro Kontroll (PS5)',
     platform: 'PlayStation 5 & PC',
     icon: '⚡',
-    brokenPrice: 250,
-    workingPrice: 350,
-    tradeInValue: 400,
+    buybackPrice: 250,
+    tradeInValue: 350,
     notes: 'Scuf Reflex med bakpaddlar. Även med stick drift eller slitna spakar.',
     popular: true
   },
@@ -186,9 +174,8 @@ export const buybackItems: BuybackItem[] = [
     model: 'Scuf Instinct / Pro Kontroll (Xbox)',
     platform: 'Xbox Series & PC',
     icon: '⚡',
-    brokenPrice: 250,
-    workingPrice: 350,
-    tradeInValue: 400,
+    buybackPrice: 250,
+    tradeInValue: 350,
     notes: 'Scuf Instinct eller Instinct Pro med bakpaddlar och trigger stops.',
     popular: false
   },
@@ -199,9 +186,8 @@ export const buybackItems: BuybackItem[] = [
     model: 'AimControllers (PS5 / Xbox Series)',
     platform: 'PS5 & Xbox Series',
     icon: '🎯',
-    brokenPrice: 250,
-    workingPrice: 350,
-    tradeInValue: 400,
+    buybackPrice: 250,
+    tradeInValue: 350,
     notes: 'Original AimControllers med bakpaddlar och smart triggers.',
     popular: true
   },
@@ -212,9 +198,8 @@ export const buybackItems: BuybackItem[] = [
     model: 'Scuf / Aim Pro Kontroll (PS4)',
     platform: 'PlayStation 4 & PC',
     icon: '⚡',
-    brokenPrice: 150,
-    workingPrice: 225,
-    tradeInValue: 250,
+    buybackPrice: 150,
+    tradeInValue: 225,
     notes: 'Scuf Infinity 4PS, Scuf Impact eller Aim PS4.',
     popular: false
   },
@@ -227,9 +212,8 @@ export const buybackItems: BuybackItem[] = [
     model: 'Nintendo GameCube Kontroll (Original)',
     platform: 'GameCube / Wii / Smash',
     icon: '🟣',
-    brokenPrice: 75,
-    workingPrice: 100,
-    tradeInValue: 125,
+    buybackPrice: 75,
+    tradeInValue: 100,
     notes: 'Original trådbunden med Nintendo-logotyp. Defekta spakar/sladdar välkomna.',
     popular: true
   },
@@ -240,9 +224,8 @@ export const buybackItems: BuybackItem[] = [
     model: 'Nintendo 64 Kontroll (Original)',
     platform: 'Nintendo 64',
     icon: '🕹️',
-    brokenPrice: 75,
-    workingPrice: 100,
-    tradeInValue: 125,
+    buybackPrice: 75,
+    tradeInValue: 100,
     notes: 'Även med helt slapp eller glapp joystick – vi renoverar och bygger om dem!',
     popular: false
   },
@@ -253,9 +236,8 @@ export const buybackItems: BuybackItem[] = [
     model: 'PlayStation 2 DualShock 2 (Original Sony)',
     platform: 'PlayStation 2',
     icon: '🖤',
-    brokenPrice: 50,
-    workingPrice: 75,
-    tradeInValue: 100,
+    buybackPrice: 50,
+    tradeInValue: 75,
     notes: 'Även med defekt flexkrets eller spakar. Svart eller specialfärger.',
     popular: false
   },
@@ -266,9 +248,8 @@ export const buybackItems: BuybackItem[] = [
     model: 'Xbox 360 Trådlös Handkontroll',
     platform: 'Xbox 360 & PC',
     icon: '⚪',
-    brokenPrice: 50,
-    workingPrice: 75,
-    tradeInValue: 100,
+    buybackPrice: 50,
+    tradeInValue: 75,
     notes: 'Original Microsoft trådlös. Slitna spakar eller drift gör ingenting.',
     popular: false
   },
@@ -280,8 +261,7 @@ export const buybackItems: BuybackItem[] = [
     model: 'Annat / Övriga enheter & Samlingar',
     platform: 'Konsoler, specialkontroller & retro',
     icon: '❓',
-    brokenPrice: '?',
-    workingPrice: '?',
+    buybackPrice: '?',
     tradeInValue: '?',
     notes: 'Har du en annan handkontroll, konsol eller tillbehör som inte finns med i listan? Hör av dig med bilder och info så diskuterar vi fram ett bra pris tillsammans!',
     notesEn: 'Have another controller, console, or accessory not on the list? Get in touch with photos and info and we will discuss a fair price!',
@@ -311,7 +291,7 @@ export const buybackFaq = [
   },
   {
     question: "Hur fungerar inbytesvärde i butiken (Trade-in)?",
-    answer: "Om du vill köpa en färdigmoddad TMR-kontroll eller reservdelar i vår butik får du ett extra högt värde för din gamla kontroll (ofta 50–100 kr mer än kontantpriset). Du får ett avdrag direkt på ditt köp!"
+    answer: "Om du vill köpa en färdigmoddad TMR-kontroll eller reservdelar i vår butik får du ett extra högt värde för din gamla kontroll (ofta 25–100 kr mer än kontantpriset). Du får ett avdrag direkt på ditt köp!"
   },
   {
     question: "Vad menas med en 'defekt' kontroll?",
