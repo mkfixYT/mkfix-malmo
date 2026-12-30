@@ -194,36 +194,20 @@ const faqSchema = {
             </div>
 
             <div class="prices-comparison">
-              <!-- Defekt Box -->
-              <div class="price-box box-broken">
-                <div class="box-label">
-                  <span>{content.pricing.boxBroken.label}</span>
-                  <small>{content.pricing.boxBroken.sub}</small>
-                </div>
-                <div class="box-amount">
-                  {item.brokenPrice === '?' || item.brokenPrice === 0 ? (
-                    <span class="price-question">?</span>
-                  ) : (
-                    <>{item.brokenPrice} <span>{content.pricing.currency}</span></>
-                  )}
-                </div>
-                <span class="box-payout">{item.id === 'other' ? content.pricing.discussPayout : content.pricing.boxBroken.payout}</span>
-              </div>
-
-              <!-- Fungerande Box -->
+              <!-- Defekt / Fungerande Box -->
               <div class="price-box box-working">
                 <div class="box-label">
-                  <span>{content.pricing.boxWorking.label}</span>
-                  <small>{content.pricing.boxWorking.sub}</small>
+                  <span>{content.pricing.boxBuyback.label}</span>
+                  <small>{content.pricing.boxBuyback.sub}</small>
                 </div>
                 <div class="box-amount">
-                  {item.workingPrice === '?' || item.workingPrice === 0 ? (
+                  {item.buybackPrice === '?' || item.buybackPrice === 0 ? (
                     <span class="price-question">?</span>
                   ) : (
-                    <>{item.workingPrice} <span>{content.pricing.currency}</span></>
+                    <>{item.buybackPrice} <span>{content.pricing.currency}</span></>
                   )}
                 </div>
-                <span class="box-payout">{item.id === 'other' ? content.pricing.discussPayout : content.pricing.boxWorking.payout}</span>
+                <span class="box-payout">{item.id === 'other' ? content.pricing.discussPayout : content.pricing.boxBuyback.payout}</span>
               </div>
 
               <!-- Trade-in Box (Highlighted) -->
@@ -1078,8 +1062,8 @@ const faqSchema = {
 
   .prices-comparison {
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 8px;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
     margin-bottom: 1.25rem;
   }
 
