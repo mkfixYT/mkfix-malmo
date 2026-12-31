@@ -1,0 +1,247 @@
+---
+// src/views/TermsView.astro
+import MainLayout from "../layouts/MainLayout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { getHomeContent } from "../i18n/pages/home";
+import { getLocalizedPath, type Locale } from "../i18n/config";
+
+interface Props {
+  lang?: Locale;
+}
+
+const { lang = "sv" } = Astro.props;
+const l = (path: string) => getLocalizedPath(path, lang);
+const { terms } = getHomeContent(lang);
+
+const isEn = lang === "en";
+const canonicalUrl = `https://mkfix.se${l("/villkor/")}`;
+
+const metaTitle = isEn
+  ? "Repair Terms & GDPR | mkFix Malmö"
+  : "Villkor för reparation & GDPR | mkFix Malmö";
+const metaDescription = isEn
+  ? "Read mkFix repair terms, 6-month warranty, 199 SEK bench fee, shipping, unclaimed goods, GDPR privacy policy, and cookie notice before submitting your device."
+  : "Läs mkFix villkor för reparation, 6 månaders garanti, Bench Fee 199 kr, frakt, ej uthämtade varor, integritetspolicy (GDPR) och kakor innan du lämnar eller skickar in din enhet.";
+const metaKeywords = isEn
+  ? "mkfix terms, repair terms malmo, warranty policy, bench fee, gdpr mkfix, controller repair terms"
+  : "mkfix villkor, reparationsvillkor, garanti reparation, bench fee, gdpr mkfix, villkor reparation malmö";
+---
+
+<MainLayout
+  lang={lang}
+  title={metaTitle}
+  description={metaDescription}
+  keywords={metaKeywords}
+  ogTitle={metaTitle}
+  ogDescription={metaDescription}
+  canonicalUrl={canonicalUrl}
+>
+  <Header lang={lang} />
+
+  <main class="container terms-page">
+    <nav
+      class="terms-breadcrumb"
+      aria-label={isEn ? "Breadcrumbs" : "Brödsmulor"}
+    >
+      <a href={l("/")}>{isEn ? "Home" : "Hem"}</a>
+      <span class="sep">/</span>
+      <span>{terms.summary}</span>
+    </nav>
+
+    <section class="hero terms-hero">
+      <div class="trust-box">
+        <span class="trust-badge">
+          {isEn ? "TERMS & GDPR" : "VILLKOR & GDPR"}
+        </span>
+        <span>
+          {isEn ? "mkFix Repair Workshop Malmö" : "mkFix Verkstad Malmö"}
+        </span>
+      </div>
+
+      <h1>{terms.summary}</h1>
+    </section>
+
+    <section class="terms-document-card">
+      <p class="terms-intro-box">{terms.intro}</p>
+
+      {terms.sections.map((sec) => (
+        <article class="terms-doc-section">
+          <h2>{sec.title}</h2>
+          <div class="terms-doc-content" set:html={sec.html} />
+        </article>
+      ))}
+
+      <hr class="terms-doc-divider" />
+
+      <article class="terms-doc-section terms-doc-contact">
+        <h2>{terms.contact.title}</h2>
+        <div class="terms-doc-content" set:html={terms.contact.html} />
+      </article>
+
+      <div class="terms-cta-row">
+        <a href={l("/#boka")} class="terms-book-btn">
+          {isEn ? "Book Your Repair →" : "Boka din reparation →"}
+        </a>
+        <a href={l("/")} class="terms-home-btn">
+          {isEn ? "Back to Home" : "Tillbaka till startsidan"}
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <Footer lang={lang} />
+</MainLayout>
+
+<style>
+  .terms-page {
+    max-width: 900px;
+    padding-bottom: 5rem;
+  }
+
+  .terms-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    color: var(--text-dim);
+    margin-top: 1.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .terms-breadcrumb a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .terms-breadcrumb a:hover {
+    text-decoration: underline;
+  }
+
+  .terms-hero {
+    padding: 2.5rem 0 2rem;
+  }
+
+  .terms-hero h1 {
+    font-size: clamp(2rem, 5vw, 2.75rem);
+    margin-bottom: 1rem;
+  }
+
+  .terms-lead {
+    font-size: 1.05rem;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  .terms-document-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 2.5rem;
+    line-height: 1.75;
+    color: #e2e8f0;
+  }
+
+  .terms-intro-box {
+    background: rgba(56, 189, 248, 0.07);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 2rem;
+    color: var(--text-main);
+    font-weight: 500;
+  }
+
+  .terms-doc-section {
+    margin-bottom: 2.25rem;
+  }
+
+  .terms-doc-section h2 {
+    color: var(--accent);
+    font-size: 1.35rem;
+    margin-bottom: 0.85rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .terms-doc-content :global(p) {
+    margin-bottom: 0.85rem;
+    color: #cbd5e1;
+  }
+
+  .terms-doc-content :global(ul) {
+    margin: 0.5rem 0 1rem 1.5rem;
+    color: #cbd5e1;
+  }
+
+  .terms-doc-content :global(li) {
+    margin-bottom: 0.4rem;
+    color: #cbd5e1;
+  }
+
+  .terms-doc-content :global(strong) {
+    color: #ffffff;
+  }
+
+  .terms-doc-divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 2rem 0;
+  }
+
+  .terms-doc-contact {
+    margin-bottom: 1.5rem;
+  }
+
+  .terms-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .terms-book-btn {
+    background: var(--accent);
+    color: var(--bg);
+    font-weight: 800;
+    padding: 12px 22px;
+    border-radius: 10px;
+    text-decoration: none;
+    transition:
+      opacity 0.2s,
+      transform 0.2s;
+  }
+
+  .terms-book-btn:hover {
+    opacity: 0.92;
+    transform: translateY(-2px);
+  }
+
+  .terms-home-btn {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--border);
+    color: var(--text-main);
+    font-weight: 600;
+    padding: 12px 22px;
+    border-radius: 10px;
+    text-decoration: none;
+    transition: border-color 0.2s;
+  }
+
+  .terms-home-btn:hover {
+    border-color: var(--accent);
+  }
+
+  @media (max-width: 640px) {
+    .terms-document-card {
+      padding: 1.5rem 1.25rem;
+    }
+
+    .terms-cta-row a {
+      width: 100%;
+      text-align: center;
+    }
+  }
+</style>
