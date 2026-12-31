@@ -50,7 +50,10 @@ const rawCanonical = propCanonicalUrl || Astro.url.href;
 const canonicalUrl = (() => {
   try {
     const parsed = new URL(rawCanonical, "https://mkfix.se");
-    if (!parsed.pathname.endsWith("/") && !parsed.pathname.split("/").pop()?.includes(".")) {
+    if (
+      !parsed.pathname.endsWith("/") &&
+      !parsed.pathname.split("/").pop()?.includes(".")
+    ) {
       parsed.pathname = `${parsed.pathname}/`;
     }
     return parsed.href;
@@ -67,117 +70,142 @@ const enPath = getLocalizedPath(Astro.url.pathname, "en");
 const svUrl = new URL(svPath, "https://mkfix.se").href;
 const enUrl = new URL(enPath, "https://mkfix.se").href;
 
-const shouldEmitHreflang = !disableHreflang && !noindex && !isExcluded && enExists;
-const shouldAutoRedirect = !disableAutoLangRedirect && !isExcluded && (lang === "en" || enExists);
+const shouldEmitHreflang =
+  !disableHreflang && !noindex && !isExcluded && enExists;
+const shouldAutoRedirect =
+  !disableAutoLangRedirect && !isExcluded && (lang === "en" || enExists);
 
 const defaultSchema = {
   "@context": "https://schema.org",
   "@type": "ElectronicsRepairShop",
-  "name": t("schema.shopName"),
-  "image": ogImage,
-  "url": lang === "en" ? "https://mkfix.se/en/" : "https://mkfix.se/",
-  "telephone": "+46790320605",
-  "priceRange": "SEK",
-  "address": {
+  name: t("schema.shopName"),
+  image: ogImage,
+  url: lang === "en" ? "https://mkfix.se/en/" : "https://mkfix.se/",
+  telephone: "+46790320605",
+  priceRange: "SEK",
+  address: {
     "@type": "PostalAddress",
-    "addressLocality": "Malmö",
-    "addressCountry": "SE"
+    addressLocality: "Malmö",
+    addressCountry: "SE",
   },
-  "geo": {
+  geo: {
     "@type": "GeoCoordinates",
-    "addressCountry": "SE"
+    addressCountry: "SE",
   },
-  "areaServed": [
+  areaServed: [
     {
       "@type": "City",
-      "name": "Malmö"
+      name: "Malmö",
     },
     {
       "@type": "Country",
-      "name": t("schema.countryName")
-    }
+      name: t("schema.countryName"),
+    },
   ],
-  "sameAs": [
+  sameAs: [
     "https://www.youtube.com/@mkFix-pl",
     "https://www.instagram.com/mkfix.yt",
     "https://www.facebook.com/profile.php?id=61584151330442",
     "https://x.com/mkfix_yt",
-    "https://discord.gg/s75Kww368a"
-  ]
+    "https://discord.gg/s75Kww368a",
+  ],
 };
 
 const schemas = jsonLd
-  ? (Array.isArray(jsonLd) ? [defaultSchema, ...jsonLd] : [defaultSchema, jsonLd])
+  ? Array.isArray(jsonLd)
+    ? [defaultSchema, ...jsonLd]
+    : [defaultSchema, jsonLd]
   : [defaultSchema];
 ---
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang={lang}>
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    {shouldAutoRedirect && (
-      <script is:inline define:vars={{ currentLang: lang, storageKey: LANG_STORAGE_KEY, svTarget: svPath, enTarget: enPath }}>
-        (function () {
+    {shouldAutoRedirect && <script
+      is:inline
+      define:vars={{
+        currentLang: lang,
+        storageKey: LANG_STORAGE_KEY,
+        svTarget: svPath,
+        enTarget: enPath,
+      }}
+    >
+      (function () {
+        try {
+          var pathname = window.location.pathname || "/";
+          if (
+            pathname.indexOf("/affiliate") === 0 ||
+            pathname.indexOf("/tracker") === 0 ||
+            pathname.indexOf("/admin") === 0
+          )
+            return;
+
+          var ua = navigator.userAgent || "";
+          if (
+            navigator.webdriver ||
+            /(bot|crawl|spider|slurp|googlebot|bingbot|yandex|duckduckbot|baiduspider)/i.test(
+              ua,
+            )
+          ) {
+            return;
+          }
+
+          var saved = null;
           try {
-            var pathname = window.location.pathname || "/";
-            if (pathname.indexOf("/affiliate") === 0 || pathname.indexOf("/tracker") === 0 || pathname.indexOf("/admin") === 0) return;
+            saved = window.localStorage.getItem(storageKey);
+          } catch (e) {}
 
-            var ua = navigator.userAgent || "";
-            if (navigator.webdriver || /(bot|crawl|spider|slurp|googlebot|bingbot|yandex|duckduckbot|baiduspider)/i.test(ua)) {
-              return;
-            }
-
-            var saved = null;
-            try {
-              saved = window.localStorage.getItem(storageKey);
-            } catch (e) {}
-
-            var targetLang = null;
-            if (saved === "sv" || saved === "en") {
-              targetLang = saved;
-            } else {
-              var langs = (navigator.languages && navigator.languages.length)
+          var targetLang = null;
+          if (saved === "sv" || saved === "en") {
+            targetLang = saved;
+          } else {
+            var langs =
+              navigator.languages && navigator.languages.length
                 ? navigator.languages
                 : [navigator.language || "sv"];
 
-              for (var i = 0; i < langs.length; i++) {
-                var code = String(langs[i] || "").toLowerCase().split("-")[0];
-                if (code === "sv") {
-                  targetLang = "sv";
-                  break;
-                }
-                if (code === "en") {
-                  targetLang = "en";
-                  break;
-                }
+            for (var i = 0; i < langs.length; i++) {
+              var code = String(langs[i] || "")
+                .toLowerCase()
+                .split("-")[0];
+              if (code === "sv") {
+                targetLang = "sv";
+                break;
               }
-
-              if (!targetLang) {
+              if (code === "en") {
                 targetLang = "en";
+                break;
               }
             }
 
-            if (targetLang === currentLang) return;
-
-            var targetPath = targetLang === "en" ? enTarget : svTarget;
-            if (targetPath && targetPath !== pathname) {
-              window.location.replace(targetPath + window.location.search + window.location.hash);
+            if (!targetLang) {
+              targetLang = "en";
             }
-          } catch (e) {}
-        })();
-      </script>
-    )}
+          }
+
+          if (targetLang === currentLang) return;
+
+          var targetPath = targetLang === "en" ? enTarget : svTarget;
+          if (targetPath && targetPath !== pathname) {
+            window.location.replace(
+              targetPath + window.location.search + window.location.hash,
+            );
+          }
+        } catch (e) {}
+      })();
+    </script>}
 
     <title>{title}</title>
-    <meta name="description" content={description}>
+    <meta name="description" content={description} />
     {noindex ? (
       <meta name="robots" content="noindex, nofollow" />
     ) : (
       <meta name="robots" content="index, follow" />
     )}
-    <link rel="canonical" href={canonicalUrl}>
+    <link rel="canonical" href={canonicalUrl} />
     {shouldEmitHreflang && (
       <>
         <link rel="alternate" hreflang="sv" href={svUrl} />
@@ -186,36 +214,49 @@ const schemas = jsonLd
       </>
     )}
 
-    <link rel="icon" type="image/png" href="https://mkfix.se/assets/favicon.png">
-    <meta name="trustpilot-one-time-domain-verification-id" content="a30096a5-8452-441b-b35b-20d2dc50bdbe" />
-    {keywords && <meta name="keywords" content={keywords}>}
-    <meta name="author" content="mkFix">
+    <link
+      rel="icon"
+      type="image/png"
+      href="https://mkfix.se/assets/favicon.png"
+    />
+    <meta
+      name="trustpilot-one-time-domain-verification-id"
+      content="a30096a5-8452-441b-b35b-20d2dc50bdbe"
+    />
+    {keywords && <meta name="keywords" content={keywords} />}
+    <meta name="author" content="mkFix" />
 
-    <meta property="og:type" content={ogType}>
-    <meta property="og:url" content={canonicalUrl}>
-    <meta property="og:title" content={ogTitle}>
-    <meta property="og:description" content={ogDescription}>
-    <meta property="og:image" content={ogImage}>
-    <meta property="og:site_name" content="mkFix">
-    <meta property="og:locale" content={lang === "en" ? "en_US" : "sv_SE"}>
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={ogTitle} />
+    <meta property="og:description" content={ogDescription} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:site_name" content="mkFix" />
+    <meta property="og:locale" content={lang === "en" ? "en_US" : "sv_SE"} />
     {shouldEmitHreflang && (
-      <meta property="og:locale:alternate" content={lang === "en" ? "sv_SE" : "en_US"} />
+      <meta
+        property="og:locale:alternate"
+        content={lang === "en" ? "sv_SE" : "en_US"}
+      />
     )}
 
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content={canonicalUrl}>
-    <meta property="twitter:title" content={ogTitle}>
-    <meta property="twitter:description" content={ogDescription}>
-    <meta property="twitter:image" content={ogImage}>
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content={canonicalUrl} />
+    <meta property="twitter:title" content={ogTitle} />
+    <meta property="twitter:description" content={ogDescription} />
+    <meta property="twitter:image" content={ogImage} />
 
-    {schemas.map(schema => (
-      <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)}></script>
+    {schemas.map((schema) => (
+      <script
+        type="application/ld+json"
+        is:inline
+        set:html={JSON.stringify(schema)}
+      ></script>
     ))}
 
-    <link rel="stylesheet" href="/global.css">
-</head>
-<body>
-        <slot /> 
-
-    </body>
+    <link rel="stylesheet" href="/global.css" />
+  </head>
+  <body>
+    <slot />
+  </body>
 </html>
