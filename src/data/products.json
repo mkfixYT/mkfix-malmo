@@ -5,7 +5,6 @@
     "price": 599,
     "category": "kontroller",
     "status": "in_stock",
-    "badge": "🧲 TMR Elektromagnetisk",
     "condition": "Professionellt renoverad & TMR-uppgraderad",
     "warranty": "6 månaders full funktionsgaranti från mkFix",
     "shortDescription": "Stilren Sony PlayStation 5 DualSense i Midnight Black (#287), grundligt rengjord, renoverad, kalibrerad och uppgraderad med elektromagnetiska K-Silver TMR-joysticks. Helt befriad från stick drift!",
@@ -64,6 +63,7 @@
       "/img/products/287/PXL_20261213_152407801.jpg",
       "/img/products/287/PXL_20261213_152411957.jpg"
     ],
+    "badge": "🧲 TMR Elektromagnetisk",
     "i18n": {
       "en": {
         "title": "Sony PS5 DualSense – Midnight Black – TMR Joysticks (#287)",
@@ -126,10 +126,8 @@
     "slug": "ps5-dualsense-vit-tmr-291",
     "title": "Sony PS5 DualSense – Vit – TMR-Joysticks (#291)",
     "price": 599,
-    "archived": true,
     "category": "kontroller",
     "status": "in_stock",
-    "badge": "🧲 TMR Elektromagnetisk",
     "condition": "Professionellt renoverad & TMR-uppgraderad",
     "warranty": "6 månaders full funktionsgaranti från mkFix",
     "shortDescription": "Stilren Sony PlayStation 5 DualSense (#291), grundligt rengjord, renoverad, kalibrerad och uppgraderad med elektromagnetiska K-Silver TMR-joysticks. Helt befriad från stick drift!",
@@ -184,6 +182,7 @@
       "/img/products/291/ps5 TMR controller over.jpg",
       "/img/products/291/PS5 controller calibration.png"
     ],
+    "badge": "🧲 TMR Elektromagnetisk",
     "i18n": {
       "en": {
         "title": "Sony PS5 DualSense – White – TMR Joysticks (#291)",
@@ -236,7 +235,8 @@
           }
         ]
       }
-    }
+    },
+    "archived": true
   },
   {
     "slug": "ps5-dualsense-pink-tmr-285",
@@ -244,7 +244,6 @@
     "price": 599,
     "category": "kontroller",
     "status": "in_stock",
-    "badge": "🧲 TMR Elektromagnetisk",
     "condition": "Professionellt renoverad & TMR-uppgraderad",
     "warranty": "6 månaders full funktionsgaranti från mkFix",
     "shortDescription": "Stilren Sony PlayStation 5 DualSense Rosa (#285), grundligt rengjord, renoverad, kalibrerad och uppgraderad med elektromagnetiska K-Silver TMR-joysticks. Helt befriad från stick drift!",
@@ -299,6 +298,7 @@
       "/img/products/285/PXL_20261214_151131335.jpg",
       "/img/products/285/PXL_20261214_151136112.jpg"
     ],
+    "badge": "🧲 TMR Elektromagnetisk",
     "i18n": {
       "en": {
         "title": "Sony PS5 DualSense – Pink – TMR Joysticks (#285)",
@@ -580,7 +580,8 @@
           }
         ]
       }
-    }
+    },
+    "archived": true
   },
   {
     "slug": "ps5-dualsense-cosmic-red-tmr-102",
@@ -645,7 +646,6 @@
     "archived": true
   },
   {
-    "archived": true,
     "slug": "ps5-dualsense-white-tmr-clicky-mod-174",
     "title": "Sony PS5 DualSense – Original Vit – TMR-Joysticks och clicky button mod från extreme rate (#174)",
     "price": 899,
@@ -760,7 +760,8 @@
           }
         ]
       }
-    }
+    },
+    "archived": true
   },
   {
     "slug": "xbox-360-wireless-black-HE-205",
@@ -991,7 +992,8 @@
           }
         ]
       }
-    }
+    },
+    "archived": true
   },
   {
     "slug": "ps4-dualshock-4-jet-black-tmr-190",
@@ -1252,8 +1254,7 @@
           }
         ]
       }
-    },
-    "archived": false
+    }
   },
   {
     "slug": "ps4-dualshock-4-wave-blue-tmr-usbc-208",
